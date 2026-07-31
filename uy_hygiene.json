@@ -1,12 +1,12 @@
 {
-  "generated": "2026-07-30T21:02:06Z",
+  "generated": "2026-07-31T20:58:44Z",
   "total_domains": 1783,
   "overall": {
     "total": 1783,
     "with_spf": 1027,
-    "spf_enforced": 413,
+    "spf_enforced": 412,
     "with_dmarc": 624,
-    "dmarc_enforced": 284
+    "dmarc_enforced": 285
   },
   "by_bucket": {
     "com.uy": {
@@ -28,7 +28,7 @@
       "with_spf": 116,
       "spf_enforced": 79,
       "with_dmarc": 95,
-      "dmarc_enforced": 66
+      "dmarc_enforced": 67
     },
     "net.uy": {
       "total": 61,
@@ -40,7 +40,7 @@
     "org.uy": {
       "total": 408,
       "with_spf": 242,
-      "spf_enforced": 65,
+      "spf_enforced": 64,
       "with_dmarc": 120,
       "dmarc_enforced": 29
     }
