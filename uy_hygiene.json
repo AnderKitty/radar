@@ -1,34 +1,34 @@
 {
-  "generated": "2026-08-12T23:50:49Z",
+  "generated": "2026-08-13T21:02:43Z",
   "total_domains": 1931,
   "overall": {
     "total": 1931,
-    "with_spf": 1103,
-    "spf_enforced": 464,
-    "with_dmarc": 686,
-    "dmarc_enforced": 327
+    "with_spf": 1108,
+    "spf_enforced": 463,
+    "with_dmarc": 687,
+    "dmarc_enforced": 329
   },
   "by_bucket": {
     "com.uy": {
       "total": 791,
-      "with_spf": 397,
-      "spf_enforced": 186,
+      "with_spf": 399,
+      "spf_enforced": 184,
       "with_dmarc": 272,
-      "dmarc_enforced": 145
+      "dmarc_enforced": 146
     },
     "edu.uy": {
       "total": 359,
-      "with_spf": 227,
-      "spf_enforced": 71,
-      "with_dmarc": 122,
+      "with_spf": 228,
+      "spf_enforced": 72,
+      "with_dmarc": 123,
       "dmarc_enforced": 42
     },
     "gub.uy": {
       "total": 292,
-      "with_spf": 184,
+      "with_spf": 185,
       "spf_enforced": 128,
-      "with_dmarc": 146,
-      "dmarc_enforced": 103
+      "with_dmarc": 145,
+      "dmarc_enforced": 104
     },
     "net.uy": {
       "total": 81,
@@ -39,9 +39,9 @@
     },
     "org.uy": {
       "total": 408,
-      "with_spf": 242,
+      "with_spf": 243,
       "spf_enforced": 66,
-      "with_dmarc": 124,
+      "with_dmarc": 125,
       "dmarc_enforced": 31
     }
   }
