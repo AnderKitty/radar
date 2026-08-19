@@ -1,19 +1,19 @@
 {
-  "generated": "2026-08-18T21:00:45Z",
+  "generated": "2026-08-19T21:03:03Z",
   "total_domains": 1931,
   "overall": {
     "total": 1931,
     "with_spf": 1117,
-    "spf_enforced": 466,
-    "with_dmarc": 688,
+    "spf_enforced": 464,
+    "with_dmarc": 689,
     "dmarc_enforced": 328
   },
   "by_bucket": {
     "com.uy": {
       "total": 791,
       "with_spf": 401,
-      "spf_enforced": 187,
-      "with_dmarc": 272,
+      "spf_enforced": 185,
+      "with_dmarc": 273,
       "dmarc_enforced": 145
     },
     "edu.uy": {
