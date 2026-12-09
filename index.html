@@ -3,29 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zarpa · Cuánto de Uruguay está expuesto en internet</title>
-<meta name="description" content="Zarpa (Kitty Labs) — observatorio público de exposición de Uruguay: cuántos activos y servicios uruguayos quedan accesibles desde internet. Solo estadísticas agregadas: nunca IPs, hostnames ni datos de un equipo concreto.">
+<title>Ciberseguridad en Uruguay: qué está expuesto en internet · Zarpa</title>
+<meta name="description" content="Observatorio de ciberseguridad de Uruguay: cámaras, routers, bases de datos y servicios expuestos en internet, por departamento y operador. Solo datos agregados.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1b2736">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://radar.anderkitty.com/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
 <meta property="og:site_name" content="Zarpa · Kitty Labs">
 <meta property="og:url" content="https://radar.anderkitty.com/">
-<meta property="og:title" content="Zarpa · Cuánto de Uruguay está expuesto en internet">
-<meta property="og:description" content="Observatorio OSINT pasivo de Uruguay: detectamos qué activos y servicios quedan accesibles desde internet. Solo estadísticas agregadas — nunca IPs ni datos de un equipo.">
-<meta property="og:image" content="https://radar.anderkitty.com/og.png?v=3">
+<meta property="og:title" content="Ciberseguridad en Uruguay: qué está expuesto en internet · Zarpa">
+<meta property="og:description" content="Observatorio abierto de ciberseguridad de Uruguay: qué cámaras, routers, bases de datos y servicios quedan accesibles desde internet. Solo estadísticas agregadas, nunca IPs ni datos de un equipo.">
+<meta property="og:image" content="https://radar.anderkitty.com/og.png?v=4">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="Zarpa — Cuánto de Uruguay está expuesto en internet. Mapa de exposición por departamento.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zarpa — Cuánto de Uruguay está expuesto en internet. Mapa de Uruguay por departamento.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zarpa · Cuánto de Uruguay está expuesto en internet">
-<meta name="twitter:description" content="Observatorio OSINT pasivo de Uruguay. Medición pasiva, solo estadísticas agregadas — nunca IPs ni datos de un equipo.">
-<meta name="twitter:image" content="https://radar.anderkitty.com/og.png?v=3">
+<meta name="twitter:title" content="Ciberseguridad en Uruguay: qué está expuesto en internet · Zarpa">
+<meta name="twitter:description" content="Observatorio abierto de ciberseguridad de Uruguay: qué cámaras, routers, bases de datos y servicios quedan accesibles desde internet. Solo estadísticas agregadas, nunca IPs ni datos de un equipo.">
+<meta name="twitter:image" content="https://radar.anderkitty.com/og.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://radar.anderkitty.com/#org",
+      "name": "Zarpa · Kitty Labs",
+      "url": "https://radar.anderkitty.com/",
+      "logo": "https://radar.anderkitty.com/favicon.svg",
+      "email": "contacto@anderkitty.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://radar.anderkitty.com/#website",
+      "url": "https://radar.anderkitty.com/",
+      "name": "Zarpa",
+      "alternateName": "Zarpa · Observatorio de ciberseguridad de Uruguay",
+      "inLanguage": "es-UY",
+      "publisher": { "@id": "https://radar.anderkitty.com/#org" }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Exposición de Uruguay en internet: estadísticas agregadas",
+      "description": "Conteos agregados a nivel país de los activos de Uruguay accesibles desde internet, por criticidad, tipo de dispositivo, marca, operador, puerto, departamento y estado de autenticación, con su evolución entre barridos, más la higiene de correo (SPF y DMARC) de los dominios .uy. Medición pasiva. No incluye IPs, nombres de host ni datos de un equipo concreto.",
+      "url": "https://radar.anderkitty.com/",
+      "keywords": ["ciberseguridad", "Uruguay", "exposición en internet", "dispositivos expuestos", "cámaras IP", "IoT", "bases de datos expuestas", "SPF", "DMARC", "OSINT", "datos abiertos"],
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "spatialCoverage": { "@type": "Place", "name": "Uruguay" },
+      "creator": { "@id": "https://radar.anderkitty.com/#org" },
+      "publisher": { "@id": "https://radar.anderkitty.com/#org" },
+      "distribution": [
+        { "@type": "DataDownload", "name": "stats.json", "encodingFormat": "application/json", "contentUrl": "https://radar.anderkitty.com/stats.json" },
+        { "@type": "DataDownload", "name": "uy_hygiene.json", "encodingFormat": "application/json", "contentUrl": "https://radar.anderkitty.com/uy_hygiene.json" }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
