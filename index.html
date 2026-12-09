@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zarpa · Cuánto de Uruguay está expuesto en internet</title>
-<meta name="description" content="Zarpa (Kitty Labs) — observatorio público de exposición de Uruguay: cuántos dispositivos y servicios uruguayos quedan accesibles desde internet. Solo estadísticas agregadas: nunca IPs, hostnames ni datos de un equipo concreto.">
+<meta name="description" content="Zarpa (Kitty Labs) — observatorio público de exposición de Uruguay: cuántos activos y servicios uruguayos quedan accesibles desde internet. Solo estadísticas agregadas: nunca IPs, hostnames ni datos de un equipo concreto.">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b2736">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://radar.anderkitty.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zarpa · Kitty Labs">
 <meta property="og:url" content="https://radar.anderkitty.com/">
 <meta property="og:title" content="Zarpa · Cuánto de Uruguay está expuesto en internet">
-<meta property="og:description" content="Observatorio OSINT pasivo de Uruguay: detectamos qué dispositivos y servicios quedan accesibles desde internet. Solo estadísticas agregadas — nunca IPs ni datos de un equipo.">
+<meta property="og:description" content="Observatorio OSINT pasivo de Uruguay: detectamos qué activos y servicios quedan accesibles desde internet. Solo estadísticas agregadas — nunca IPs ni datos de un equipo.">
 <meta property="og:image" content="https://radar.anderkitty.com/og.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
@@ -23,393 +25,271 @@
 <meta name="twitter:image" content="https://radar.anderkitty.com/og.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a href="#numeros" class="skip">Saltar a los números</a>
-<div class="page">
-  <!-- ══ NAV ══ -->
-  <nav class="nav">
-    <div class="nav-in">
-      <div class="nav-links nav-left" id="navLinks">
-        <a href="#numeros" class="on">Números</a>
-        <a href="#panorama">Panorama</a>
-        <a href="#higiene">Higiene</a>
-      </div>
-      <a href="#top" class="brand">Zarpa<span class="brand-cursor">_</span></a>
-      <div class="nav-links nav-right">
-        <a href="#legal">Legalidad</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/AnderKitty/radar/blob/master/stats.json" target="_blank" rel="noopener" class="nav-cta">Datos abiertos ↗</a>
-      </div>
-      <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-    </div>
-  </nav>
 
-  <!-- ══ AVISO: barridos en pausa ══ -->
-  <div class="notice" role="status">
-    <div class="notice-in">
-      <span class="notice-ic" aria-hidden="true">⏸</span>
-      <p class="notice-tx"><b>Barridos en pausa por tiempo indefinido.</b> Zarpa no está ejecutando nuevos escaneos. Los datos que ves corresponden al último barrido del <b>7 de septiembre de 2026</b> y se mantienen como referencia; el ciclo se reanudará cuando la infraestructura vuelva a estar disponible.</p>
-    </div>
+<!-- ══ NAV ══ -->
+<header class="nav" id="nav">
+  <div class="nav-in wrap">
+    <a href="#top" class="logo" aria-label="Zarpa, inicio">
+      <svg class="logo-mark" width="30" height="30" viewBox="2 2 60 60" fill="currentColor" aria-hidden="true"><path d="M30 6 C24 22 16 40 4 58 C24 46 34 28 30 6 Z"/><path d="M45 3 C39 21 31 41 18 61 C38 47 49 27 45 3 Z"/><path d="M58 6 C52 22 44 40 32 58 C52 46 62 28 58 6 Z"/></svg>
+      <span class="logo-z">ZARPA</span>
+    </a>
+    <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav-menu" id="navMenu" aria-label="Secciones">
+      <a href="#numeros" class="c-coral">Números</a>
+      <a href="#evolucion" class="c-sky">Evolución</a>
+      <a href="#panorama" class="c-lilac">Panorama</a>
+      <a href="#correo" class="c-amber">Correo</a>
+      <a href="#tecnico">Cómo medimos</a>
+      <a href="#faq">Preguntas</a>
+      <a href="https://github.com/AnderKitty/radar/blob/master/stats.json" target="_blank" rel="noopener" class="nav-cta">Datos abiertos&nbsp;↗</a>
+    </nav>
   </div>
+</header>
 
-  <!-- ══ HERO ══ -->
-  <header class="hero" id="top">
-    <div class="wrap hero-in">
-      <span class="stamp paused"><span class="live"></span> Barridos en pausa · datos al <b><span class="updated">—</span></b></span>
+<main id="top">
+<!-- ══ AVISO ══ -->
+<div class="notice" id="stale-notice" role="status" hidden>
+  <div class="wrap notice-in">
+    <span class="notice-dot" aria-hidden="true"></span>
+    <p><b>Barridos en pausa</b> · los datos son del último barrido, el <span class="js-scan-date-long">—</span>, y se mantienen como referencia.</p>
+  </div>
+</div>
+
+<div id="load-error" class="wrap" role="alert" hidden>No pudimos cargar los datos del último barrido. Probá recargar en un rato.</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-map">
+      <p class="map-hint" aria-hidden="true">Tocá un departamento</p>
+      <svg id="uy-map" viewBox="0 0 600 651.3" role="img" aria-label="Mapa de Uruguay por departamento, coloreado según el porcentaje de activos"></svg>
+      <p class="map-readout" id="map-readout" role="status" aria-live="polite">&nbsp;</p>
+      <div class="legend" aria-label="Leyenda del mapa">
+        <span>menos</span>
+        <span class="legend-sw" aria-hidden="true"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i></span>
+        <span>más</span>
+      </div>
+      <p class="fine">% de activos por departamento (escala log.). Ubicación aproximada por GeoIP, nunca la de un equipo.</p>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow c-mint">Observatorio de internet del Uruguay</p>
       <h1>Cuánto de Uruguay está <span class="accent">expuesto</span> en internet</h1>
-      <p class="lede">Cámaras, routers, bases de datos y paneles de todo el país quedan accesibles desde internet, muchas veces sin que nadie lo note. Zarpa lo mide de forma <strong>pasiva</strong> —sin tocar ningún equipo— y publica solo <strong>estadísticas agregadas</strong>: nunca una IP ni datos de un equipo puntual.</p>
+      <p class="lede">Cámaras, routers, bases de datos y paneles de todo el país quedan accesibles desde internet. Zarpa lo mide de forma <strong>pasiva</strong> y publica solo <strong>estadísticas agregadas</strong>: nunca una IP ni datos de un equipo puntual. No solo observamos Internet: entendemos cómo evoluciona.</p>
+      <dl class="hero-kpis">
+        <div><dt>IP analizadas por ciclo</dt><dd class="kpi-n" id="kpi-ips">Sin dato</dd></div>
+        <div><dt>activos con puertos abiertos</dt><dd class="kpi-n c-mint" id="kpi-total">—</dd></div>
+        <div><dt>accesibles sin autenticación</dt><dd class="kpi-n c-coral" id="kpi-exposed">—</dd></div>
+      </dl>
+      <p class="fine">La cantidad de IP analizadas no está en los datos publicados; antes se mostraba un valor fijo y lo retiramos. Un activo es una dirección con al menos un servicio accesible, no un dispositivo físico.</p>
+      <p class="fine" id="updated-line" hidden></p>
       <div class="hero-btns">
         <a href="#numeros" class="btn btn-primary">Ver los números</a>
         <a href="#alcance" class="btn btn-ghost">Qué hace y qué no</a>
       </div>
-      <div class="hero-stats">
-        <div class="hstat"><p class="hstat-n" data-kpi="ips">0</p><p class="hstat-l">IP analizadas por ciclo</p></div>
-        <div class="hstat-div"></div>
-        <div class="hstat"><p class="hstat-n" data-kpi="alive">0</p><p class="hstat-l">equipos vivos con puertos abiertos</p></div>
-        <div class="hstat-div"></div>
-        <div class="hstat"><p class="hstat-n" data-kpi="nocreds">0</p><p class="hstat-l">servicios accesibles sin autenticación</p></div>
-      </div>
     </div>
-  </header>
+  </div>
+  <div class="wrap explore">
+    <h2 class="eyebrow-plain" id="explore-h">Explorá por departamento</h2>
+    <ul class="chips" id="dept-chips" aria-labelledby="explore-h"></ul>
+  </div>
+</section>
 
+<!-- ══ LOS NÚMEROS ══ -->
+<section class="band band-wine" id="numeros">
+  <div class="wrap">
+    <p class="eyebrow c-coral">Los números</p>
+    <h2>Cómo se reparten los <span class="js-total">—</span> activos</h2>
+    <p class="section-lede">La criticidad la asigna un motor de reglas según qué servicio responde y qué deja ver. Ordena prioridades; no es un riesgo confirmado. “Persistentes” son los que ya se habían visto en barridos anteriores.</p>
+    <div class="critbar" id="critbar" role="img" aria-label="Reparto por criticidad"></div>
+    <div class="crit-cards" id="crit-cards"></div>
+    <p class="fine" id="noise-note"></p>
 
-  <!-- ══ NÚMEROS ══ -->
-  <section id="numeros">
-    <div class="wrap">
-      <div id="load-error">No pudimos cargar los datos del último barrido. Probá recargar en un rato.</div>
-
-      <div class="crit-board">
-        <div class="crit-grid">
-          <div class="crit-cell c">
-            <span class="crit-tag">Crítico</span>
-            <div class="crit-num" data-kpi="crit">0</div>
-            <div class="crit-delta" id="crit-delta"></div>
-            <div class="crit-persist" id="crit-persist"></div>
-            <div class="crit-desc">Servicios accesibles sin autenticación: cámaras, bases de datos, control industrial.</div>
-          </div>
-          <div class="crit-cell h">
-            <span class="crit-tag">Alto</span>
-            <div class="crit-num" data-kpi="high">0</div>
-            <div class="crit-delta" id="high-delta"></div>
-            <div class="crit-persist" id="high-persist"></div>
-            <div class="crit-desc">Paneles de administración, accesos remotos y bases protegidas pero expuestas.</div>
-          </div>
-          <div class="crit-cell m">
-            <span class="crit-tag">Medio</span>
-            <div class="crit-num" data-kpi="med">0</div>
-            <div class="crit-delta" id="med-delta"></div>
-            <div class="crit-persist" id="med-persist"></div>
-            <div class="crit-desc">Routers, servidores web e impresoras identificados en la red pública.</div>
-          </div>
-          <div class="crit-cell l">
-            <span class="crit-tag">Bajo</span>
-            <div class="crit-num" data-kpi="low">0</div>
-            <div class="crit-delta" id="low-delta"></div>
-            <div class="crit-persist" id="low-persist"></div>
-            <div class="crit-desc">Hosts vivos con algún puerto abierto, sin riesgo adicional detectado.</div>
-          </div>
-        </div>
-        <div class="crit-foot">
-          <span class="meta" id="crit-foot-meta">—</span>
-          <a href="https://github.com/AnderKitty/radar/blob/master/stats.json" target="_blank" rel="noopener" class="dl">Descargar los datos (JSON) ↗</a>
-        </div>
-      </div>
-
-      <p class="aggregate-note">Todos los valores son conteos agregados a nivel país. Ningún número puede vincularse a una persona, dirección o equipo. <a href="https://github.com/AnderKitty/radar/blob/master/stats.json" target="_blank" rel="noopener">Descargar los datos (JSON) en GitHub ↗</a></p>
+    <div class="funnel-head">
+      <h3>De lo que responde a lo que está expuesto</h3>
+      <p class="fine">Cada paso está contenido en el anterior · un puerto abierto no es una vulnerabilidad</p>
     </div>
-  </section>
-  <!-- ══ GEOGRAFÍA ══ -->
-  <section id="geografia">
-    <div class="wrap">
-      <div class="geo-grid">
-        <div class="geo-text">
-          <span class="eyebrow">La geografía</span>
-          <h2 class="section-title">Dónde se concentra la exposición</h2>
-          <p class="section-lede">Cada punto es la capital de un departamento. El color marca el <strong>nivel relativo</strong> de exposición —cuánto pesa frente al resto del país—, nunca la cantidad exacta de equipos.</p>
-          <div id="map-legend" class="map-legend"></div>
-          <p class="map-cap">El GeoIP centroidea los pools de ADSL dinámico de ANTEL, así que la ubicación es aproximada: sirve para leer tendencias regionales, no para localizar un equipo.</p>
-        </div>
-        <div class="geo-map">
-          <div id="uy-map"></div>
-        </div>
+    <ol class="funnel" id="funnel"></ol>
+  </div>
+</section>
+
+<!-- ══ EVOLUCIÓN ══ -->
+<section id="evolucion">
+  <div class="wrap">
+    <div class="evo-head">
+      <div>
+        <p class="eyebrow c-sky">Evolución</p>
+        <h2>Internet nunca permanece quieto</h2>
       </div>
+      <p class="section-lede" id="evo-lede"></p>
     </div>
-  </section>
-  <!-- ══ PANORAMA ══ -->
-  <section id="panorama">
-    <div class="wrap">
-      <span class="eyebrow">El panorama</span>
-      <h2 class="section-title">Qué encontramos</h2>
-      <p class="section-lede">Todo en un mismo azul: la barra mide cantidad, no gravedad. El riesgo va marcado con una etiqueta pequeña al lado del nombre, para no confundir volumen con peligro.</p>
+    <figure class="chart-card">
+      <div class="chart-scroll"><div id="evo-chart"></div></div>
+      <figcaption class="fine" id="evo-cap"></figcaption>
+    </figure>
+    <div class="evo-kpis" id="evo-kpis"></div>
+  </div>
+</section>
 
-      <div class="grid g2" style="margin-top:34px">
-        <div class="card">
-          <div class="card-head"><div class="card-title">Tipos de dispositivo</div></div>
-          <div class="bars" id="device-bars"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Marcas más vistas</div></div>
-          <div class="bars" id="brand-bars"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Hallazgos por operador (ASN)</div></div>
-          <div class="bars" id="isp-bars"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Puertos abiertos más comunes</div></div>
-          <div class="bars" id="port-bars"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Hallazgos por departamento</div></div>
-          <div class="bars" id="dept-bars"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Estado de autenticación</div></div>
-          <div id="auth-bars"></div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top:14px">
-        <div class="card-head"><div class="card-title">CVE más frecuentes</div><div class="card-sub">Inferidos por la versión o el modelo detectado. Nunca se explotan.</div></div>
-        <div id="cve-rows"></div>
-      </div>
-
-      <div class="card alert" id="expo-card" style="display:none;margin-top:14px">
-        <div class="card-head"><div class="card-title">Qué queda accesible sin autenticación</div><div class="card-sub">Equipos que responden sin pedir credenciales — incluye paneles de administración accesibles sin login y servicios que exponen datos. Por tipo de equipo, solo conteos agregados.</div></div>
-        <div class="bars" id="expo-bars"></div>
-      </div>
-
-      <div class="card" id="db-split-card" style="display:none;margin-top:14px">
-        <div class="card-head"><div class="card-title">Bases de datos: puerto expuesto ≠ sin credencial</div><div class="card-sub">Tener el puerto de una base abierto a internet no es lo mismo que estar sin contraseña. Solo afirmamos «sin credencial» cuando el propio motor responde sin autenticarse; nunca probamos contraseñas.</div></div>
-        <p class="db-split-note" id="db-split-note"></p>
-      </div>
-
-      <!-- FIRMA: sismógrafo de exposición · 30 días -->
-      <div class="trend-card" style="margin-top:14px">
-        <div class="trend-head">
-          <div>
-            <div class="card-title">Hallazgos críticos · últimos 30 días</div>
-            <div class="card-sub">Un ciclo diario · entrega ~18:00 America/Montevideo</div>
-          </div>
-          <div class="trend-legend">
-            <span class="pk">pico <b id="trend-peak">—</b></span>
-            <span>último <b id="trend-last" style="color:var(--ink)">—</b></span>
-          </div>
-        </div>
-        <div class="chart-shell">
-          <svg id="trend-svg" role="img" aria-label="Serie diaria de hallazgos críticos"></svg>
-          <div class="tt" id="trend-tt"></div>
-        </div>
-      </div>
-
-      <div class="card" id="isp-rank-card" style="display:none;margin-top:14px">
-        <div class="card-head"><div class="card-title">Ranking por operador</div><div class="card-sub">De los equipos expuestos de cada operador, qué porcentaje está accesible sin autenticación. Normaliza por tamaño del operador.</div></div>
-        <div class="rank-head"><span>Operador</span><span>Expuestos</span><span>% abiertos</span></div>
-        <div id="isp-rank"></div>
-      </div>
-
-      <div class="card alert" id="webexp-card" style="display:none;margin-top:14px">
-        <div class="card-head"><div class="card-title">Exposiciones web sensibles</div><div class="card-sub">Repos git, archivos <code>.env</code> y otros recursos que filtran credenciales o código, detectados por firma — nunca se guarda el contenido.</div></div>
-        <div class="bars" id="webexp-bars"></div>
-      </div>
-
-      <div class="card dashed" id="external-card" style="display:none;margin-top:14px">
-        <div class="card-head"><div class="card-title">Fuera de Uruguay <span style="font-weight:400;font-size:12.5px;color:var(--ink-4)">· sección aparte</span></div><div class="card-sub">Rangos que se ven o geolocalizan en Uruguay pero están asignados fuera del país (CDNs, bloques europeos). Se relevan por completitud, pero <strong style="color:var(--ink-3)">no cuentan</strong> en las cifras nacionales.</div></div>
-        <div class="ext-meta"><b id="external-total">0</b> dispositivos · <b id="external-crit" style="color:var(--crit)">0</b> críticos</div>
-        <div class="ext-cols">
-          <div><div class="lbl">Tipo de dispositivo</div><div class="bars" id="external-dev"></div></div>
-          <div><div class="lbl">Puertos</div><div class="bars" id="external-port"></div></div>
-        </div>
-      </div>
+<!-- ══ PANORAMA ══ -->
+<section class="band band-indigo" id="panorama">
+  <div class="wrap">
+    <p class="eyebrow c-lilac">El panorama</p>
+    <h2>Qué encontramos</h2>
+    <p class="section-lede">Cada gráfico tiene su color para ubicarte, pero la barra mide cantidad, no gravedad. Cuando algo implica riesgo, lo marca una etiqueta junto al nombre.</p>
+    <div class="grid2 panel-grid">
+      <div><h3>Tipos de dispositivo</h3><div class="bars" id="bars-device"></div></div>
+      <div><h3>Marcas más vistas</h3><div class="bars" id="bars-brand"></div></div>
+      <div><h3>Operadores <span class="sub">· proporción del total, no un ranking de seguridad</span></h3><div class="bars" id="bars-isp"></div>
+        <p class="fine">ANTEL concentra la mayoría porque concentra el mercado. Comparar operadores exige normalizar por su tamaño.</p></div>
+      <div><h3>Puertos abiertos más comunes</h3><div class="bars" id="bars-port"></div></div>
+      <div><h3>Estado de autenticación</h3><div id="auth-stack"></div>
+        <p class="fine">Un puerto abierto no significa que exista una vulnerabilidad.</p></div>
+      <div><h3>Qué queda accesible sin autenticación <span class="sub" id="expo-sub"></span></h3><div class="bars" id="bars-expo"></div></div>
     </div>
-  </section>
-  <!-- ══ HIGIENE DE CORREO ══ -->
-  <section id="higiene">
-    <div class="wrap">
-      <span class="eyebrow">Higiene de correo</span>
-      <h2 class="section-title">Qué tan blindado está el correo <span style="color:var(--blue)">.uy</span></h2>
-      <p class="section-lede">SPF y DMARC son los registros que evitan que alguien falsifique correos en nombre de un dominio. Medimos, de forma 100% pasiva (solo consultas TXT públicas), cuántos dominios <code style="font-family:var(--f-mono);color:var(--ink-2)">.uy</code> los declaran y —lo que importa— cuántos los <strong style="color:var(--ink)">aplican</strong> de verdad.</p>
+    <div class="cards4" id="cards4"></div>
+  </div>
+</section>
 
-      <div class="hyg-kpis" id="hyg-kpis"></div>
-
-      <div class="grid g2" style="margin-top:14px">
-        <div class="card">
-          <div class="card-head"><div class="card-title">SPF · declara vs. aplica</div><div class="card-sub">Declarar no alcanza: sin <code>-all</code>, el registro no bloquea nada.</div></div>
-          <div id="hyg-spf"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">DMARC · declara vs. aplica</div><div class="card-sub">Enforce = política <code>quarantine</code> o <code>reject</code>, no solo <code>none</code>.</div></div>
-          <div id="hyg-dmarc"></div>
-        </div>
-      </div>
-
-      <div class="card" id="hyg-bucket-card" style="margin-top:14px">
-        <div class="card-head"><div class="card-title">Por tipo de dominio</div><div class="card-sub">Cobertura de SPF y DMARC (declarados) según la terminación del dominio.</div></div>
-        <div class="hyg-bucket-head"><span>Terminación</span><span>Dominios</span><span>SPF</span><span>DMARC</span></div>
-        <div id="hyg-buckets"></div>
-      </div>
+<!-- ══ HIGIENE DE CORREO ══ -->
+<section id="correo">
+  <div class="wrap">
+    <p class="eyebrow c-amber">Higiene de correo</p>
+    <h2>Qué tan blindado está el correo .uy <span class="h2-kpi" id="hyg-headline"></span></h2>
+    <p class="section-lede" id="hyg-lede">SPF y DMARC evitan que alguien falsifique correos en nombre de un dominio. Medimos de forma pasiva, solo con consultas públicas de DNS, cuántos dominios los declaran y cuántos los aplican de verdad. DKIM todavía no se mide.</p>
+    <p class="fine" id="hyg-error" hidden>Sin dato: no pudimos cargar las mediciones de correo. El resto del sitio sigue disponible.</p>
+    <div class="grid2 hyg-bars">
+      <div><h3>SPF · declara vs. aplica</h3><div class="bars" id="hyg-spf"></div><p class="fine">Declarar no alcanza: sin <code>-all</code>, el registro no bloquea nada.</p></div>
+      <div><h3>DMARC · declara vs. aplica</h3><div class="bars" id="hyg-dmarc"></div><p class="fine">Aplicar = política <code>quarantine</code> o <code>reject</code>, no solo <code>none</code>.</p></div>
     </div>
-  </section>
-
-  <!-- ══ ALCANCE ══ -->
-  <section id="alcance">
-    <div class="wrap">
-      <span class="eyebrow">Transparencia</span>
-      <h2 class="section-title">Qué hace Zarpa y qué no</h2>
-      <p class="section-lede">Zarpa hace reconocimiento <strong style="color:var(--ink)">pasivo</strong>: observa lo que los propios servicios publican de cara a internet, igual que buscadores como Shodan o Censys. Nunca entra a ningún sistema.</p>
-      <div class="scope-grid">
-        <div class="scope-card yes">
-          <div class="scope-h"><span class="ic">✓</span> Sí hace</div>
-          <div class="scope-list">
-            <div>Detecta qué <strong>puertos están abiertos</strong> y lee los banners que el servicio muestra públicamente.</div>
-            <div>Verifica si un servicio <strong>requiere o no autenticación</strong>, sin intentar ninguna credencial.</div>
-            <div>Identifica <strong>marca y modelo</strong> a partir de firmas públicas conocidas.</div>
-            <div>Clasifica cada hallazgo por <strong>criticidad</strong> y lo agrega en estadísticas de país.</div>
-          </div>
-        </div>
-        <div class="scope-card no">
-          <div class="scope-h"><span class="ic">✕</span> No hace</div>
-          <div class="scope-list">
-            <div><strong>No adivina ni prueba contraseñas</strong>, ni intenta ninguna forma de acceso.</div>
-            <div><strong>No ingresa</strong> a equipos de terceros ni explota vulnerabilidades.</div>
-            <div><strong>No publica</strong> direcciones IP, nombres de host ni ubicaciones exactas.</div>
-            <div><strong>No recolecta datos personales</strong>: solo metadatos técnicos, y solo en agregado.</div>
-          </div>
-        </div>
-      </div>
+    <div class="table-card" tabindex="0" role="region" aria-label="Higiene de correo por terminación de dominio (desplazable)">
+      <table class="hyg-table">
+        <caption class="sr-only">Cobertura de SPF y DMARC por terminación de dominio</caption>
+        <thead><tr><th scope="col">Terminación</th><th scope="col">Dominios</th><th scope="col">SPF</th><th scope="col">SPF aplicado</th><th scope="col">DMARC</th><th scope="col">DMARC aplicado</th></tr></thead>
+        <tbody id="hyg-rows"></tbody>
+      </table>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ══ LEGAL ══ -->
-  <section id="legal">
-    <div class="wrap">
-      <span class="eyebrow">Marco legal</span>
-      <h2 class="section-title">Por qué esto es legal en Uruguay</h2>
-      <div class="legal-grid">
-        <div class="legal-card">
-          <div class="legal-n">01</div>
-          <div class="legal-h">Solo observamos lo público</div>
-          <p class="legal-p">Un servicio que responde en internet está publicando esa información por sí mismo. Leerla no es acceder a un sistema: es mirar lo que ya está a la vista de cualquiera, como hacen Google, Shodan o Censys.</p>
-        </div>
-        <div class="legal-card">
-          <div class="legal-n">02</div>
-          <div class="legal-h">Nunca vulneramos una barrera</div>
-          <p class="legal-p">El acceso informático ilícito exige entrar sin autorización o sortear una medida de seguridad. Zarpa nunca prueba contraseñas ni sortea nada: cuando un servicio pide credenciales, se detiene y lo anota como “protegido”.</p>
-        </div>
-        <div class="legal-card">
-          <div class="legal-n">03</div>
-          <div class="legal-h">No tratamos datos personales</div>
-          <p class="legal-p">La Ley 18.331 de Protección de Datos Personales regula el tratamiento de datos de personas. Aquí solo se publican <strong>conteos agregados</strong> a nivel país: ninguna cifra puede vincularse a una persona, empresa o equipo.</p>
-        </div>
-        <div class="legal-card">
-          <div class="legal-n">04</div>
-          <div class="legal-h">Con fin de interés público</div>
-          <p class="legal-p">El objetivo es de seguridad y divulgación responsable: mostrar el estado de exposición del país para que operadores y usuarios cierren lo que quedó abierto. No se comercializa ni se difunde información accionable contra nadie.</p>
-        </div>
-      </div>
-      <div class="legal-note"><strong>Nota:</strong> esta sección es informativa y no constituye asesoramiento legal. Zarpa opera bajo un principio de mínima intrusión y divulgación responsable.</div>
+<!-- ══ TRANSPARENCIA ══ -->
+<section class="band band-teal" id="transparencia">
+  <div class="wrap transp">
+    <div>
+      <p class="eyebrow c-mint">Transparencia</p>
+      <h2>Lo que todavía no sabemos</h2>
+      <div class="hatch hatch-sample" aria-hidden="true"></div>
+      <p class="fine">El rayado marca lo desconocido en todo el sitio.</p>
     </div>
-  </section>
+    <div class="unk"><p class="unk-n" id="unk-auth">—</p><p>de los activos sin estado de autenticación determinado. Toda cifra de exposición es un piso.</p></div>
+    <div class="unk"><p class="unk-n unk-none" id="unk-honey">Sin dato</p><p id="unk-honey-text">Segmentos /24 e IP agregadas con patrones de aceptación generalizada de conexiones. No son honeypots ni equipos confirmados.</p>
+      <div class="unk-more"><p class="fine" id="unk-classes" hidden></p><p class="fine">IP analizadas por ciclo: Sin dato (no está en los datos publicados).</p></div></div>
+    <div class="unk"><p class="unk-n" id="unk-dept">—</p><p>activos sin departamento asignado; el resto, por GeoIP aproximado.</p></div>
+  </div>
+</section>
 
-  <!-- ══ TÉCNICA ══ -->
-  <section id="tecnico">
-    <div class="wrap">
-      <span class="eyebrow">Para el público técnico</span>
-      <h2 class="section-title">Cómo funciona por dentro</h2>
-      <div class="pipe">
-        <div class="pipe-row">
-          <span class="pipe-step in">rangos LACNIC</span><span class="pipe-arr">→</span>
-          <span class="pipe-step">workers · TCP + HTTP</span><span class="pipe-arr">→</span>
-          <span class="pipe-step">clasificación</span><span class="pipe-arr">→</span>
-          <span class="pipe-step">fingerprint + CVE</span><span class="pipe-arr">→</span>
-          <span class="pipe-step out">agregación pública</span>
-        </div>
-      </div>
-      <div class="tech-grid">
-        <div class="tech-card"><div class="tech-h">Reconocimiento pasivo</div><p class="tech-p">Se conecta a puertos conocidos, lee banners y hace pruebas de protocolo (S7, Modbus, RTSP, MQTT, Redis, bases de datos, Docker). Para RTSP manda <code>OPTIONS</code> y <code>DESCRIBE</code>: solo marca “sin auth” si ambos responden sin 401.</p></div>
-        <div class="tech-card"><div class="tech-h">Clasificación por criticidad</div><p class="tech-p">Un motor de reglas ordena cada hallazgo (INFO→CRITICAL) y deriva <code>auth_state</code> y un <code>confidence_score</code>. Verificaciones de palabra completa evitan falsos positivos (ej. “rtu” dentro de “cobertura”).</p></div>
-        <div class="tech-card"><div class="tech-h">Fingerprint + CVE por versión</div><p class="tech-p">La marca sale de firmas comparadas contra un campo específico (nunca un blob mezclado). La versión publicada se cruza contra una tabla versión→CVE; el CVE se anota como <code>confirmed:false</code> (inferido, no explotado).</p></div>
-        <div class="tech-card"><div class="tech-h">Solo agregados salen a la web</div><p class="tech-p">Un generador de estadísticas produce un <code>stats.json</code> con solo conteos. Un test automatizado falla si cualquier dato sensible (IP, hostname, banner o coordenada) se filtra a la salida pública.</p></div>
-      </div>
-      <div class="codeframe">
-        <div class="bar"><i style="background:var(--crit)"></i><i style="background:var(--med)"></i><i style="background:var(--ok)"></i><span class="t">lo que se publica: stats.json (fragmento)</span></div>
-        <pre><span class="p">{</span>
-  <span class="k">"by_criticality"</span>: <span class="p">{</span> <span class="k">"CRITICAL"</span>: <span class="n">256</span>, <span class="k">"HIGH"</span>: <span class="n">25495</span> <span class="p">}</span>,
-  <span class="k">"by_brand"</span>: <span class="p">[</span> <span class="p">{</span> <span class="k">"key"</span>: <span class="s">"Hikvision"</span>, <span class="k">"count"</span>: <span class="n">1645</span> <span class="p">}</span> <span class="p">]</span>,
-  <span class="k">"by_department"</span>: <span class="p">[</span> <span class="p">{</span> <span class="k">"key"</span>: <span class="s">"Montevideo"</span>, <span class="k">"count"</span>: <span class="n">28452</span> <span class="p">}</span> <span class="p">]</span>
-<span class="p">}</span>  <span class="c">// ← sin IPs, sin hostnames, sin coordenadas</span></pre>
-      </div>
+<!-- ══ QUÉ HACE Y QUÉ NO ══ -->
+<section id="alcance">
+  <div class="wrap">
+    <p class="eyebrow c-mint">Qué hace y qué no</p>
+    <h2>Reconocimiento pasivo, nunca acceso</h2>
+    <p class="section-lede">Zarpa observa lo que los propios servicios publican de cara a internet, igual que buscadores como Shodan o Censys. Nunca entra a ningún sistema.</p>
+    <div class="grid2 scope">
+      <div class="card"><h3 class="c-mint">Sí hace</h3>
+        <ul>
+          <li>Detecta qué puertos están abiertos y lee los banners que el servicio muestra públicamente.</li>
+          <li>Verifica si un servicio requiere autenticación, sin intentar ninguna credencial.</li>
+          <li>Identifica marca y modelo a partir de firmas públicas conocidas.</li>
+          <li>Clasifica cada hallazgo por criticidad y lo agrega en estadísticas de país.</li>
+        </ul></div>
+      <div class="card"><h3 class="c-coral">No hace</h3>
+        <ul>
+          <li>No adivina ni prueba contraseñas, ni intenta ninguna forma de acceso.</li>
+          <li>No ingresa a equipos de terceros ni explota vulnerabilidades.</li>
+          <li>No publica direcciones IP, nombres de host ni ubicaciones exactas.</li>
+          <li>No recolecta datos personales: solo metadatos técnicos, y solo en agregado.</li>
+        </ul></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ══ FAQ ══ -->
-  <section id="faq">
-    <div class="wrap" style="max-width:840px">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2 class="section-title">Lo que solés preguntar</h2>
-      <div class="faq">
-        <details><summary>¿Zarpa entró a mi cámara o servidor?</summary><p>No. Zarpa solo mira si un puerto responde y lee lo que el propio equipo publica. Nunca prueba contraseñas ni ingresa a ningún sistema.</p></details>
-        <details><summary>¿Aparece mi dirección IP en el sitio?</summary><p>No. La web publica únicamente números agregados a nivel país. No hay direcciones IP, nombres de host ni ubicaciones exactas en ninguna parte.</p></details>
-        <details><summary>Tengo un equipo expuesto, ¿cómo lo cierro?</summary><p>Cambiá las credenciales por defecto, cerrá los puertos que no necesites de cara a internet, poné los paneles de administración detrás de VPN y mantené el firmware actualizado. Ante la duda, consultá a tu proveedor.</p></details>
-        <details><summary>¿Es lo mismo que Shodan o Censys?</summary><p>La técnica es la misma (reconocimiento pasivo de servicios públicos), pero Zarpa está enfocado en Uruguay y publica solo estadísticas agregadas, no un buscador de equipos.</p></details>
-      </div>
+<!-- ══ MARCO LEGAL ══ -->
+<section id="legal">
+  <div class="wrap">
+    <p class="eyebrow c-lilac">Marco legal y principios</p>
+    <h2>Por qué creemos que esto es legítimo</h2>
+    <div class="cols4 legal">
+      <article><p class="legal-n">01</p><h3>Solo observamos lo público</h3><p>Leer lo que un servicio publica por sí mismo no es entrar a un sistema: es mirar lo que ya está a la vista, como hacen otros buscadores.</p></article>
+      <article><p class="legal-n">02</p><h3>Nunca vulneramos una barrera</h3><p>Cuando un servicio pide credenciales, Zarpa se detiene y lo anota como “protegido”. No prueba contraseñas ni sortea medidas de seguridad.</p></article>
+      <article><p class="legal-n">03</p><h3>No tratamos datos personales</h3><p>Se publican solo conteos agregados a nivel país, en línea con la Ley 18.331: ninguna cifra puede vincularse a una persona, empresa o equipo.</p></article>
+      <article><p class="legal-n">04</p><h3>Con fin de interés público</h3><p>El objetivo es la divulgación responsable: que operadores y usuarios cierren lo que quedó abierto. No se comercializa información accionable.</p></article>
     </div>
-  </section>
+    <p class="fine">Esta sección es informativa y no constituye asesoramiento legal. La valoración jurídica del escaneo de redes puede variar según el caso y la jurisdicción.</p>
+  </div>
+</section>
 
-  <!-- ══ RECURSOS PÚBLICOS ══ -->
-  <section id="publicos">
-    <div class="wrap">
-      <span class="eyebrow">Directorio abierto</span>
-      <h2 class="section-title">Información pública accesible</h2>
-      <p class="section-lede">Recursos que el Estado y operadores ya publican como públicos: datos abiertos, APIs y cámaras de acceso libre. Verificado a mano, sin equipos personales.</p>
-      <div id="reg-error">No pudimos cargar el registro público. Probá recargar en un rato.</div>
-      <div class="reg-filters" id="reg-filters"></div>
-      <div id="reg-map"></div>
-      <div class="reg-list" id="reg-list"></div>
+<!-- ══ CÓMO FUNCIONA ══ -->
+<section class="band band-indigo" id="tecnico">
+  <div class="wrap">
+    <p class="eyebrow c-sky">Para el público técnico</p>
+    <h2>Cómo funciona por dentro</h2>
+    <ol class="pipe">
+      <li class="c-mint">Rangos&nbsp;LACNIC</li>
+      <li class="c-sky">Workers&nbsp;TCP&nbsp;+&nbsp;HTTP</li>
+      <li class="c-lilac">Clasificación</li>
+      <li class="c-amber">Fingerprint&nbsp;+&nbsp;CVE</li>
+      <li class="c-coral">Solo&nbsp;agregados</li>
+    </ol>
+    <div class="cols4 tech">
+      <article><h3 class="c-sky">Reconocimiento pasivo</h3><p>Se conecta a puertos conocidos, lee banners y hace pruebas de protocolo (S7, Modbus, RTSP, MQTT, Redis, bases de datos, Docker). Para RTSP solo marca “sin autenticación” si OPTIONS y DESCRIBE responden sin 401.</p></article>
+      <article><h3 class="c-lilac">Clasificación por criticidad</h3><p>Un motor de reglas ordena cada hallazgo de INFO a CRITICAL y deriva el estado de autenticación y un nivel de confianza, con verificaciones que evitan falsos positivos.</p></article>
+      <article><h3 class="c-amber">Fingerprint + CVE por versión</h3><p>La versión publicada se cruza contra una tabla versión → CVE. El resultado queda como inferido, nunca explotado.</p></article>
+      <article><h3 class="c-coral">Solo agregados salen a la web</h3><p>Un generador produce stats.json con conteos. Un test automático falla si se filtra una IP, hostname, banner o coordenada.</p></article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ══ FOOTER ══ -->
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-grid">
-        <div class="foot-card hi">
-          <h3>Preguntas o dudas</h3>
-          <p>Consultas sobre el proyecto, los datos o cualquier otra cosa: escribime.</p>
-          <div class="foot-btns"><a href="mailto:contacto@anderkitty.com" class="btn btn-primary">contacto@anderkitty.com</a></div>
-        </div>
-        <div class="foot-card pl">
-          <h3>¿Encontraste un equipo expuesto?</h3>
-          <p>Reportá la exposición al <strong style="color:var(--ink)">CERTuy</strong>, el equipo nacional de respuesta a incidentes (AGESIC). Es el canal oficial en Uruguay para coordinar con el operador afectado.</p>
-          <div class="foot-btns">
-            <a href="mailto:cert@cert.uy" class="btn btn-ghost">cert@cert.uy</a>
-            <a href="https://www.gub.uy/centro-nacional-respuesta-incidentes-seguridad-informatica/comunicacion/publicaciones/reportar-incidente" target="_blank" rel="noopener" class="btn btn-ghost">Cómo reportar ↗</a>
-          </div>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <div class="l"><span class="brand-mark"><i></i><b></b></span><span class="nm">Zarpa</span><span class="sub">· observatorio de exposición · Uruguay</span></div>
-        <div class="r">Datos agregados · sin información sensible · <span class="updated">—</span></div>
-      </div>
+<!-- ══ DIRECTORIO ABIERTO ══ -->
+<section id="publicos">
+  <div class="wrap">
+    <p class="eyebrow c-mint">Directorio abierto</p>
+    <h2>Información pública accesible</h2>
+    <p class="section-lede" id="reg-lede">Recursos que el Estado y otros operadores ya publican como abiertos: datos, APIs y cámaras de acceso libre. Verificados a mano, sin equipos personales.</p>
+    <ul class="reg-grid" id="reg-list"></ul>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow c-amber">Preguntas frecuentes</p>
+    <h2>Lo que solés preguntar</h2>
+    <div class="faq">
+      <details open><summary>¿Zarpa entró a mi cámara o servidor?</summary><p>No. Zarpa solo mira si un puerto responde y lee lo que el propio equipo publica. Nunca prueba contraseñas ni ingresa a ningún sistema.</p></details>
+      <details><summary>¿Aparece mi dirección IP en el sitio?</summary><p>No. La web publica únicamente números agregados a nivel país. No hay direcciones IP, nombres de host ni ubicaciones exactas en ninguna parte.</p></details>
+      <details><summary>Tengo un equipo expuesto, ¿cómo lo cierro?</summary><p>Cambiá las credenciales por defecto, cerrá los puertos que no necesites de cara a internet, poné los paneles de administración detrás de VPN y mantené el firmware actualizado. Ante la duda, consultá a tu proveedor o reportalo al CERTuy (cert@cert.uy).</p></details>
+      <details><summary>¿Es lo mismo que Shodan o Censys?</summary><p>La técnica es la misma (reconocimiento pasivo de servicios públicos), pero Zarpa está enfocado en Uruguay y publica solo estadísticas agregadas, no un buscador de equipos.</p></details>
     </div>
-  </footer>
-</div>
-<!-- sugerencia sutil (no intrusiva) de modo escritorio en móvil -->
-<div id="desktop-hint" class="dhint" role="note">
-  <span class="dhint-ico" aria-hidden="true">🖥️</span>
-  <span class="dhint-txt">Zarpa muestra bastantes datos: se ve más cómoda en <b>modo escritorio</b> — activalo desde el menú de tu navegador.</span>
-  <button id="dhint-close" class="dhint-x" type="button" aria-label="Cerrar sugerencia">✕</button>
-</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="registry.js"></script>
-<script src="app.js"></script>
+  </div>
+</section>
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><p class="logo logo-plain"><svg class="logo-mark" width="24" height="24" viewBox="2 2 60 60" fill="currentColor" aria-hidden="true"><path d="M30 6 C24 22 16 40 4 58 C24 46 34 28 30 6 Z"/><path d="M45 3 C39 21 31 41 18 61 C38 47 49 27 45 3 Z"/><path d="M58 6 C52 22 44 40 32 58 C52 46 62 28 58 6 Z"/></svg><span class="logo-z">ZARPA</span></p><p>Observatorio público de Zarpa. Solo resultados agregados.</p></div>
+    <div><h3>Contacto y exclusión</h3><p><a href="mailto:contacto@anderkitty.com">contacto@anderkitty.com</a></p><p>Para reportar un incidente: <a href="mailto:cert@cert.uy">cert@cert.uy</a></p></div>
+    <div><h3>Datos</h3><p><a href="https://github.com/AnderKitty/radar/blob/master/stats.json" target="_blank" rel="noopener">stats.json en GitHub&nbsp;↗</a></p><p class="fine">Datos agregados · sin información sensible · actualizado al <span class="js-scan-date-long">—</span></p></div>
+  </div>
+</footer>
+
+<script src="registry.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

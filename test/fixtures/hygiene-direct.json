@@ -1,0 +1,90 @@
+{
+  "generated": "2026-12-08T03:30:00Z",
+  "total_domains": 3160,
+  "overall": {
+    "total": 3160,
+    "with_spf": 2000,
+    "spf_enforced": 900,
+    "with_dmarc": 1300,
+    "dmarc_enforced": 560
+  },
+  "by_bucket": {
+    "com.uy": {
+      "total": 2200,
+      "with_spf": 1400,
+      "spf_enforced": 650,
+      "with_dmarc": 950,
+      "dmarc_enforced": 400
+    },
+    "gub.uy": {
+      "total": 250,
+      "with_spf": 190,
+      "spf_enforced": 120,
+      "with_dmarc": 150,
+      "dmarc_enforced": 90
+    },
+    "edu.uy": {
+      "total": 300,
+      "with_spf": 200,
+      "spf_enforced": 60,
+      "with_dmarc": 110,
+      "dmarc_enforced": 30
+    },
+    "org.uy": {
+      "total": 330,
+      "with_spf": 160,
+      "spf_enforced": 50,
+      "with_dmarc": 60,
+      "dmarc_enforced": 20
+    },
+    "net.uy": {
+      "total": 70,
+      "with_spf": 40,
+      "spf_enforced": 15,
+      "with_dmarc": 20,
+      "dmarc_enforced": 10
+    },
+    "mil.uy": {
+      "total": 2,
+      "with_spf": 2,
+      "spf_enforced": 1,
+      "with_dmarc": 1,
+      "dmarc_enforced": 0
+    },
+    "ejemplo-uno.uy": {
+      "total": 1,
+      "with_spf": 1,
+      "spf_enforced": 1,
+      "with_dmarc": 0,
+      "dmarc_enforced": 0
+    },
+    "ejemplo-dos.uy": {
+      "total": 1,
+      "with_spf": 0,
+      "spf_enforced": 0,
+      "with_dmarc": 0,
+      "dmarc_enforced": 0
+    },
+    "ejemplo-tres.uy": {
+      "total": 2,
+      "with_spf": 2,
+      "spf_enforced": 2,
+      "with_dmarc": 2,
+      "dmarc_enforced": 2
+    },
+    "uy": {
+      "total": 4,
+      "with_spf": 2,
+      "spf_enforced": 1,
+      "with_dmarc": 1,
+      "dmarc_enforced": 0
+    },
+    "ejemplo-cuatro.uy": {
+      "total": 2,
+      "with_spf": 1,
+      "spf_enforced": 0,
+      "with_dmarc": 0,
+      "dmarc_enforced": 0
+    }
+  }
+}
