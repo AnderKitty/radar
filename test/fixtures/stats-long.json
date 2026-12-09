@@ -1,0 +1,3363 @@
+{
+  "scan_date": "2026-12-08",
+  "generated_at": "2026-12-09T05:46:20Z",
+  "total_devices": 264,
+  "by_criticality": {
+    "CRITICAL": 13,
+    "HIGH": 79,
+    "LOW": 75,
+    "MEDIUM": 97
+  },
+  "by_auth_state": {
+    "auth-required": 31,
+    "public-content": 34,
+    "unauthenticated-control": 13,
+    "unauthenticated-data": 4,
+    "unknown": 182
+  },
+  "accept_all": {
+    "segments": 2,
+    "ips": 50
+  },
+  "by_honeypot_class": {
+    "honeypot_suspected": 6,
+    "multi_service_real": 4
+  },
+  "by_exposure": {
+    "unauthenticated-control": 13,
+    "unauthenticated-data": 4
+  },
+  "by_exposure_device": {
+    "EXPOSED_CAMERA": 13,
+    "EXPOSED_DATABASE": 4
+  },
+  "db_exposed": 18,
+  "db_no_cred": 4,
+  "by_device_type": [
+    {
+      "key": "NETWORK_DEVICE",
+      "count": 31
+    },
+    {
+      "key": "REMOTE_ACCESS",
+      "count": 31
+    },
+    {
+      "key": "ADMIN_PANEL",
+      "count": 30
+    },
+    {
+      "key": "CAMERA",
+      "count": 23
+    },
+    {
+      "key": "HOST",
+      "count": 23
+    },
+    {
+      "key": "SERVER",
+      "count": 23
+    },
+    {
+      "key": "WEB_SERVER",
+      "count": 22
+    },
+    {
+      "key": "ROUTER",
+      "count": 21
+    },
+    {
+      "key": "EXPOSED_DATABASE",
+      "count": 18
+    },
+    {
+      "key": "IOT_DEVICE",
+      "count": 18
+    },
+    {
+      "key": "EXPOSED_CAMERA",
+      "count": 13
+    },
+    {
+      "key": "TRANSPORT_SYSTEM",
+      "count": 11
+    }
+  ],
+  "by_brand": [
+    {
+      "key": "MikroTik",
+      "count": 18
+    },
+    {
+      "key": "Dahua",
+      "count": 11
+    },
+    {
+      "key": "Hikvision",
+      "count": 8
+    },
+    {
+      "key": "Ubiquiti",
+      "count": 7
+    }
+  ],
+  "by_isp": [
+    {
+      "key": "Administracion Nacional de Telecomunicaciones",
+      "count": 146
+    },
+    {
+      "key": "ZONAMERICA",
+      "count": 40
+    },
+    {
+      "key": "Telefonica Moviles del Uruguay SA",
+      "count": 25
+    },
+    {
+      "key": "Proveedor Ejemplo S.A.",
+      "count": 15
+    },
+    {
+      "key": "AMAZON-AES",
+      "count": 12
+    },
+    {
+      "key": "Uruguay",
+      "count": 11
+    },
+    {
+      "key": "TELEMAS SOCIEDAD ANONIMA",
+      "count": 10
+    },
+    {
+      "key": "AMAZON-02",
+      "count": 5
+    }
+  ],
+  "by_port": [
+    {
+      "key": 80,
+      "count": 49
+    },
+    {
+      "key": 22,
+      "count": 46
+    },
+    {
+      "key": 443,
+      "count": 41
+    },
+    {
+      "key": 554,
+      "count": 36
+    },
+    {
+      "key": 179,
+      "count": 31
+    },
+    {
+      "key": 3389,
+      "count": 31
+    },
+    {
+      "key": 8080,
+      "count": 30
+    },
+    {
+      "key": 2000,
+      "count": 21
+    },
+    {
+      "key": 8291,
+      "count": 21
+    },
+    {
+      "key": 3306,
+      "count": 18
+    },
+    {
+      "key": 5060,
+      "count": 18
+    },
+    {
+      "key": 8081,
+      "count": 11
+    }
+  ],
+  "by_cve": [
+    {
+      "key": "CVE-2024-6387",
+      "count": 7
+    },
+    {
+      "key": "CVE-2015-3306",
+      "count": 2
+    }
+  ],
+  "by_department": [
+    {
+      "key": "Montevideo",
+      "count": 120
+    },
+    {
+      "key": "Canelones",
+      "count": 44
+    },
+    {
+      "key": "Maldonado",
+      "count": 30
+    },
+    {
+      "key": "Salto",
+      "count": 18
+    },
+    {
+      "key": "Paysandú",
+      "count": 12
+    },
+    {
+      "key": "Rocha",
+      "count": 9
+    },
+    {
+      "key": "Colonia",
+      "count": 7
+    }
+  ],
+  "by_web_exposure": [
+    {
+      "key": "exposed_env",
+      "count": 3
+    },
+    {
+      "key": "exposed_git",
+      "count": 3
+    },
+    {
+      "key": "open_dir_listing",
+      "count": 3
+    }
+  ],
+  "by_isp_detail": [
+    {
+      "isp": "ANTEL",
+      "total": 146,
+      "critical": 6,
+      "high": 45,
+      "open": 9
+    },
+    {
+      "isp": "ZONAMERICA",
+      "total": 40,
+      "critical": 2,
+      "high": 13,
+      "open": 2
+    },
+    {
+      "isp": "Movistar",
+      "total": 25,
+      "critical": 2,
+      "high": 4,
+      "open": 2
+    },
+    {
+      "isp": "Proveedor Ejemplo S.A.",
+      "total": 15,
+      "critical": 1,
+      "high": 2,
+      "open": 1
+    },
+    {
+      "isp": "AMAZON-AES",
+      "total": 12,
+      "critical": 1,
+      "high": 5,
+      "open": 2
+    },
+    {
+      "isp": "Uruguay",
+      "total": 11,
+      "critical": 0,
+      "high": 3,
+      "open": 0
+    },
+    {
+      "isp": "TELEMAS SOCIEDAD ANONIMA",
+      "total": 10,
+      "critical": 0,
+      "high": 4,
+      "open": 0
+    },
+    {
+      "isp": "AMAZON-02",
+      "total": 5,
+      "critical": 1,
+      "high": 3,
+      "open": 1
+    }
+  ],
+  "history": [
+    {
+      "date": "2025-10-10",
+      "total": 235,
+      "critical": 15,
+      "high": 68
+    },
+    {
+      "date": "2025-10-11",
+      "total": 234,
+      "critical": 16,
+      "high": 67
+    },
+    {
+      "date": "2025-10-12",
+      "total": 240,
+      "critical": 17,
+      "high": 73
+    },
+    {
+      "date": "2025-10-13",
+      "total": 234,
+      "critical": 16,
+      "high": 69
+    },
+    {
+      "date": "2025-10-14",
+      "total": 242,
+      "critical": 17,
+      "high": 74
+    },
+    {
+      "date": "2025-10-15",
+      "total": 236,
+      "critical": 16,
+      "high": 68
+    },
+    {
+      "date": "2025-10-16",
+      "total": 239,
+      "critical": 15,
+      "high": 74
+    },
+    {
+      "date": "2025-10-17",
+      "total": 232,
+      "critical": 16,
+      "high": 67
+    },
+    {
+      "date": "2025-10-18",
+      "total": 235,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-10-19",
+      "total": 236,
+      "critical": 16,
+      "high": 70
+    },
+    {
+      "date": "2025-10-20",
+      "total": 241,
+      "critical": 16,
+      "high": 72
+    },
+    {
+      "date": "2025-10-21",
+      "total": 242,
+      "critical": 17,
+      "high": 72
+    },
+    {
+      "date": "2025-10-22",
+      "total": 245,
+      "critical": 17,
+      "high": 73
+    },
+    {
+      "date": "2025-10-23",
+      "total": 228,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-10-24",
+      "total": 234,
+      "critical": 15,
+      "high": 70
+    },
+    {
+      "date": "2025-10-25",
+      "total": 241,
+      "critical": 17,
+      "high": 70
+    },
+    {
+      "date": "2025-10-26",
+      "total": 243,
+      "critical": 16,
+      "high": 72
+    },
+    {
+      "date": "2025-10-27",
+      "total": 240,
+      "critical": 17,
+      "high": 72
+    },
+    {
+      "date": "2025-10-28",
+      "total": 231,
+      "critical": 17,
+      "high": 66
+    },
+    {
+      "date": "2025-10-29",
+      "total": 238,
+      "critical": 16,
+      "high": 68
+    },
+    {
+      "date": "2025-10-30",
+      "total": 244,
+      "critical": 17,
+      "high": 74
+    },
+    {
+      "date": "2025-10-31",
+      "total": 235,
+      "critical": 17,
+      "high": 69
+    },
+    {
+      "date": "2025-11-01",
+      "total": 242,
+      "critical": 17,
+      "high": 70
+    },
+    {
+      "date": "2025-11-02",
+      "total": 234,
+      "critical": 16,
+      "high": 73
+    },
+    {
+      "date": "2025-11-03",
+      "total": 237,
+      "critical": 17,
+      "high": 71
+    },
+    {
+      "date": "2025-11-04",
+      "total": 231,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-11-05",
+      "total": 243,
+      "critical": 16,
+      "high": 72
+    },
+    {
+      "date": "2025-11-06",
+      "total": 231,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-11-07",
+      "total": 242,
+      "critical": 16,
+      "high": 71
+    },
+    {
+      "date": "2025-11-08",
+      "total": 238,
+      "critical": 17,
+      "high": 69
+    },
+    {
+      "date": "2025-11-09",
+      "total": 230,
+      "critical": 15,
+      "high": 67
+    },
+    {
+      "date": "2025-11-10",
+      "total": 235,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-11-11",
+      "total": 236,
+      "critical": 15,
+      "high": 70
+    },
+    {
+      "date": "2025-11-12",
+      "total": 237,
+      "critical": 15,
+      "high": 71
+    },
+    {
+      "date": "2025-11-13",
+      "total": 237,
+      "critical": 16,
+      "high": 72
+    },
+    {
+      "date": "2025-11-14",
+      "total": 245,
+      "critical": 16,
+      "high": 74
+    },
+    {
+      "date": "2025-11-15",
+      "total": 248,
+      "critical": 16,
+      "high": 74
+    },
+    {
+      "date": "2025-11-16",
+      "total": 246,
+      "critical": 15,
+      "high": 74
+    },
+    {
+      "date": "2025-11-17",
+      "total": 240,
+      "critical": 16,
+      "high": 69
+    },
+    {
+      "date": "2025-11-18",
+      "total": 242,
+      "critical": 16,
+      "high": 74
+    },
+    {
+      "date": "2025-11-19",
+      "total": 235,
+      "critical": 16,
+      "high": 66
+    },
+    {
+      "date": "2025-11-20",
+      "total": 235,
+      "critical": 16,
+      "high": 66
+    },
+    {
+      "date": "2025-11-21",
+      "total": 239,
+      "critical": 16,
+      "high": 68
+    },
+    {
+      "date": "2025-11-22",
+      "total": 243,
+      "critical": 15,
+      "high": 71
+    },
+    {
+      "date": "2025-11-23",
+      "total": 241,
+      "critical": 16,
+      "high": 71
+    },
+    {
+      "date": "2025-11-24",
+      "total": 244,
+      "critical": 17,
+      "high": 73
+    },
+    {
+      "date": "2025-11-25",
+      "total": 232,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-11-26",
+      "total": 243,
+      "critical": 16,
+      "high": 73
+    },
+    {
+      "date": "2025-11-27",
+      "total": 243,
+      "critical": 16,
+      "high": 71
+    },
+    {
+      "date": "2025-11-28",
+      "total": 237,
+      "critical": 15,
+      "high": 71
+    },
+    {
+      "date": "2025-11-29",
+      "total": 244,
+      "critical": 16,
+      "high": 70
+    },
+    {
+      "date": "2025-11-30",
+      "total": 240,
+      "critical": 16,
+      "high": 67
+    },
+    {
+      "date": "2025-12-01",
+      "total": 240,
+      "critical": 15,
+      "high": 68
+    },
+    {
+      "date": "2025-12-02",
+      "total": 239,
+      "critical": 16,
+      "high": 70
+    },
+    {
+      "date": "2025-12-03",
+      "total": 238,
+      "critical": 15,
+      "high": 72
+    },
+    {
+      "date": "2025-12-04",
+      "total": 237,
+      "critical": 17,
+      "high": 67
+    },
+    {
+      "date": "2025-12-05",
+      "total": 238,
+      "critical": 17,
+      "high": 69
+    },
+    {
+      "date": "2025-12-06",
+      "total": 244,
+      "critical": 16,
+      "high": 68
+    },
+    {
+      "date": "2025-12-07",
+      "total": 239,
+      "critical": 15,
+      "high": 69
+    },
+    {
+      "date": "2025-12-08",
+      "total": 239,
+      "critical": 17,
+      "high": 69
+    },
+    {
+      "date": "2025-12-09",
+      "total": 237,
+      "critical": 15,
+      "high": 69
+    },
+    {
+      "date": "2025-12-10",
+      "total": 245,
+      "critical": 16,
+      "high": 68
+    },
+    {
+      "date": "2025-12-11",
+      "total": 240,
+      "critical": 16,
+      "high": 67
+    },
+    {
+      "date": "2025-12-12",
+      "total": 240,
+      "critical": 17,
+      "high": 68
+    },
+    {
+      "date": "2025-12-13",
+      "total": 241,
+      "critical": 16,
+      "high": 70
+    },
+    {
+      "date": "2025-12-14",
+      "total": 244,
+      "critical": 16,
+      "high": 72
+    },
+    {
+      "date": "2025-12-15",
+      "total": 244,
+      "critical": 16,
+      "high": 72
+    },
+    {
+      "date": "2025-12-16",
+      "total": 237,
+      "critical": 15,
+      "high": 69
+    },
+    {
+      "date": "2025-12-17",
+      "total": 247,
+      "critical": 15,
+      "high": 74
+    },
+    {
+      "date": "2025-12-18",
+      "total": 243,
+      "critical": 16,
+      "high": 69
+    },
+    {
+      "date": "2025-12-19",
+      "total": 246,
+      "critical": 15,
+      "high": 74
+    },
+    {
+      "date": "2025-12-20",
+      "total": 240,
+      "critical": 16,
+      "high": 69
+    },
+    {
+      "date": "2025-12-21",
+      "total": 245,
+      "critical": 15,
+      "high": 70
+    },
+    {
+      "date": "2025-12-22",
+      "total": 238,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-12-23",
+      "total": 250,
+      "critical": 15,
+      "high": 74
+    },
+    {
+      "date": "2025-12-24",
+      "total": 238,
+      "critical": 15,
+      "high": 66
+    },
+    {
+      "date": "2025-12-25",
+      "total": 240,
+      "critical": 15,
+      "high": 67
+    },
+    {
+      "date": "2025-12-26",
+      "total": 240,
+      "critical": 15,
+      "high": 69
+    },
+    {
+      "date": "2025-12-27",
+      "total": 245,
+      "critical": 17,
+      "high": 74
+    },
+    {
+      "date": "2025-12-28",
+      "total": 237,
+      "critical": 16,
+      "high": 67
+    },
+    {
+      "date": "2025-12-29",
+      "total": 243,
+      "critical": 16,
+      "high": 74
+    },
+    {
+      "date": "2025-12-30",
+      "total": 244,
+      "critical": 16,
+      "high": 66
+    },
+    {
+      "date": "2025-12-31",
+      "total": 235,
+      "critical": 16,
+      "high": 67
+    },
+    {
+      "date": "2026-01-01",
+      "total": 241,
+      "critical": 17,
+      "high": 68
+    },
+    {
+      "date": "2026-01-02",
+      "total": 242,
+      "critical": 15,
+      "high": 68
+    },
+    {
+      "date": "2026-01-03",
+      "total": 246,
+      "critical": 15,
+      "high": 72
+    },
+    {
+      "date": "2026-01-04",
+      "total": 243,
+      "critical": 15,
+      "high": 69
+    },
+    {
+      "date": "2026-01-05",
+      "total": 249,
+      "critical": 16,
+      "high": 74
+    },
+    {
+      "date": "2026-01-06",
+      "total": 241,
+      "critical": 16,
+      "high": 71
+    },
+    {
+      "date": "2026-01-07",
+      "total": 240,
+      "critical": 15,
+      "high": 68
+    },
+    {
+      "date": "2026-01-08",
+      "total": 233,
+      "critical": 15,
+      "high": 67
+    },
+    {
+      "date": "2026-01-09",
+      "total": 240,
+      "critical": 16,
+      "high": 67
+    },
+    {
+      "date": "2026-01-10",
+      "total": 246,
+      "critical": 17,
+      "high": 71
+    },
+    {
+      "date": "2026-01-11",
+      "total": 239,
+      "critical": 15,
+      "high": 71
+    },
+    {
+      "date": "2026-01-12",
+      "total": 245,
+      "critical": 16,
+      "high": 70
+    },
+    {
+      "date": "2026-01-13",
+      "total": 241,
+      "critical": 16,
+      "high": 71
+    },
+    {
+      "date": "2026-01-14",
+      "total": 243,
+      "critical": 16,
+      "high": 74
+    },
+    {
+      "date": "2026-01-15",
+      "total": 249,
+      "critical": 15,
+      "high": 72,
+      "medium": 92,
+      "low": 70
+    },
+    {
+      "date": "2026-01-16",
+      "total": 238,
+      "critical": 15,
+      "high": 66,
+      "medium": 88,
+      "low": 69
+    },
+    {
+      "date": "2026-01-17",
+      "total": 249,
+      "critical": 16,
+      "high": 74,
+      "medium": 91,
+      "low": 68
+    },
+    {
+      "date": "2026-01-18",
+      "total": 245,
+      "critical": 16,
+      "high": 66,
+      "medium": 93,
+      "low": 70
+    },
+    {
+      "date": "2026-01-19",
+      "total": 243,
+      "critical": 17,
+      "high": 71,
+      "medium": 87,
+      "low": 68
+    },
+    {
+      "date": "2026-01-20",
+      "total": 249,
+      "critical": 17,
+      "high": 71,
+      "medium": 93,
+      "low": 68
+    },
+    {
+      "date": "2026-01-21",
+      "total": 249,
+      "critical": 16,
+      "high": 73,
+      "medium": 90,
+      "low": 70
+    },
+    {
+      "date": "2026-01-22",
+      "total": 243,
+      "critical": 15,
+      "high": 74,
+      "medium": 88,
+      "low": 66
+    },
+    {
+      "date": "2026-01-23",
+      "total": 244,
+      "critical": 16,
+      "high": 67,
+      "medium": 91,
+      "low": 70
+    },
+    {
+      "date": "2026-01-24",
+      "total": 240,
+      "critical": 16,
+      "high": 68,
+      "medium": 90,
+      "low": 66
+    },
+    {
+      "date": "2026-01-25",
+      "total": 245,
+      "critical": 15,
+      "high": 74,
+      "medium": 89,
+      "low": 67
+    },
+    {
+      "date": "2026-01-26",
+      "total": 239,
+      "critical": 16,
+      "high": 67,
+      "medium": 90,
+      "low": 66
+    },
+    {
+      "date": "2026-01-27",
+      "total": 255,
+      "critical": 17,
+      "high": 74,
+      "medium": 93,
+      "low": 71
+    },
+    {
+      "date": "2026-01-28",
+      "total": 245,
+      "critical": 16,
+      "high": 71,
+      "medium": 87,
+      "low": 71
+    },
+    {
+      "date": "2026-01-29",
+      "total": 240,
+      "critical": 17,
+      "high": 66,
+      "medium": 87,
+      "low": 70
+    },
+    {
+      "date": "2026-01-30",
+      "total": 243,
+      "critical": 16,
+      "high": 72,
+      "medium": 88,
+      "low": 67
+    },
+    {
+      "date": "2026-01-31",
+      "total": 239,
+      "critical": 15,
+      "high": 67,
+      "medium": 87,
+      "low": 70
+    },
+    {
+      "date": "2026-02-01",
+      "total": 240,
+      "critical": 17,
+      "high": 66,
+      "medium": 88,
+      "low": 69
+    },
+    {
+      "date": "2026-02-02",
+      "total": 248,
+      "critical": 16,
+      "high": 67,
+      "medium": 93,
+      "low": 72
+    },
+    {
+      "date": "2026-02-03",
+      "total": 247,
+      "critical": 15,
+      "high": 73,
+      "medium": 87,
+      "low": 72
+    },
+    {
+      "date": "2026-02-04",
+      "total": 246,
+      "critical": 17,
+      "high": 70,
+      "medium": 91,
+      "low": 68
+    },
+    {
+      "date": "2026-02-05",
+      "total": 248,
+      "critical": 15,
+      "high": 74,
+      "medium": 93,
+      "low": 66
+    },
+    {
+      "date": "2026-02-06",
+      "total": 243,
+      "critical": 17,
+      "high": 67,
+      "medium": 88,
+      "low": 71
+    },
+    {
+      "date": "2026-02-07",
+      "total": 250,
+      "critical": 17,
+      "high": 74,
+      "medium": 87,
+      "low": 72
+    },
+    {
+      "date": "2026-02-08",
+      "total": 243,
+      "critical": 15,
+      "high": 68,
+      "medium": 89,
+      "low": 71
+    },
+    {
+      "date": "2026-02-09",
+      "total": 240,
+      "critical": 15,
+      "high": 69,
+      "medium": 88,
+      "low": 68
+    },
+    {
+      "date": "2026-02-10",
+      "total": 251,
+      "critical": 16,
+      "high": 72,
+      "medium": 92,
+      "low": 71
+    },
+    {
+      "date": "2026-02-11",
+      "total": 248,
+      "critical": 16,
+      "high": 72,
+      "medium": 91,
+      "low": 69
+    },
+    {
+      "date": "2026-02-12",
+      "total": 244,
+      "critical": 16,
+      "high": 67,
+      "medium": 90,
+      "low": 71
+    },
+    {
+      "date": "2026-02-13",
+      "total": 247,
+      "critical": 16,
+      "high": 72,
+      "medium": 88,
+      "low": 71
+    },
+    {
+      "date": "2026-02-14",
+      "total": 249,
+      "critical": 17,
+      "high": 74,
+      "medium": 90,
+      "low": 68
+    },
+    {
+      "date": "2026-02-15",
+      "total": 247,
+      "critical": 17,
+      "high": 72,
+      "medium": 88,
+      "low": 70
+    },
+    {
+      "date": "2026-02-16",
+      "total": 243,
+      "critical": 15,
+      "high": 73,
+      "medium": 87,
+      "low": 68
+    },
+    {
+      "date": "2026-02-17",
+      "total": 253,
+      "critical": 17,
+      "high": 74,
+      "medium": 92,
+      "low": 70
+    },
+    {
+      "date": "2026-02-18",
+      "total": 247,
+      "critical": 16,
+      "high": 68,
+      "medium": 92,
+      "low": 71
+    },
+    {
+      "date": "2026-02-19",
+      "total": 247,
+      "critical": 15,
+      "high": 69,
+      "medium": 93,
+      "low": 70
+    },
+    {
+      "date": "2026-02-20",
+      "total": 249,
+      "critical": 15,
+      "high": 71,
+      "medium": 91,
+      "low": 72
+    },
+    {
+      "date": "2026-02-21",
+      "total": 255,
+      "critical": 15,
+      "high": 74,
+      "medium": 92,
+      "low": 74
+    },
+    {
+      "date": "2026-02-22",
+      "total": 253,
+      "critical": 16,
+      "high": 72,
+      "medium": 92,
+      "low": 73
+    },
+    {
+      "date": "2026-02-23",
+      "total": 252,
+      "critical": 17,
+      "high": 70,
+      "medium": 91,
+      "low": 74
+    },
+    {
+      "date": "2026-02-24",
+      "total": 242,
+      "critical": 15,
+      "high": 70,
+      "medium": 87,
+      "low": 70
+    },
+    {
+      "date": "2026-02-25",
+      "total": 249,
+      "critical": 16,
+      "high": 69,
+      "medium": 90,
+      "low": 74
+    },
+    {
+      "date": "2026-02-26",
+      "total": 245,
+      "critical": 15,
+      "high": 69,
+      "medium": 89,
+      "low": 72
+    },
+    {
+      "date": "2026-02-27",
+      "total": 248,
+      "critical": 16,
+      "high": 68,
+      "medium": 93,
+      "low": 71
+    },
+    {
+      "date": "2026-02-28",
+      "total": 248,
+      "critical": 16,
+      "high": 69,
+      "medium": 90,
+      "low": 73
+    },
+    {
+      "date": "2026-03-01",
+      "total": 255,
+      "critical": 16,
+      "high": 74,
+      "medium": 93,
+      "low": 72
+    },
+    {
+      "date": "2026-03-23",
+      "total": 247,
+      "critical": 15,
+      "high": 67,
+      "medium": 92,
+      "low": 73
+    },
+    {
+      "date": "2026-03-24",
+      "total": 250,
+      "critical": 16,
+      "high": 66,
+      "medium": 92,
+      "low": 76
+    },
+    {
+      "date": "2026-03-25",
+      "total": 242,
+      "critical": 16,
+      "high": 67,
+      "medium": 88,
+      "low": 71
+    },
+    {
+      "date": "2026-03-26",
+      "total": 249,
+      "critical": 15,
+      "high": 69,
+      "medium": 89,
+      "low": 76
+    },
+    {
+      "date": "2026-03-27",
+      "total": 249,
+      "critical": 15,
+      "high": 68,
+      "medium": 89,
+      "low": 77
+    },
+    {
+      "date": "2026-03-28",
+      "total": 248,
+      "critical": 15,
+      "high": 66,
+      "medium": 92,
+      "low": 75
+    },
+    {
+      "date": "2026-03-29",
+      "total": 247,
+      "critical": 16,
+      "high": 66,
+      "medium": 93,
+      "low": 72
+    },
+    {
+      "date": "2026-03-30",
+      "total": 245,
+      "critical": 16,
+      "high": 67,
+      "medium": 90,
+      "low": 72
+    },
+    {
+      "date": "2026-03-31",
+      "total": 248,
+      "critical": 17,
+      "high": 67,
+      "medium": 87,
+      "low": 77
+    },
+    {
+      "date": "2026-04-01",
+      "total": 251,
+      "critical": 15,
+      "high": 70,
+      "medium": 93,
+      "low": 73
+    },
+    {
+      "date": "2026-04-02",
+      "total": 249,
+      "critical": 15,
+      "high": 71,
+      "medium": 90,
+      "low": 73
+    },
+    {
+      "date": "2026-04-03",
+      "total": 246,
+      "critical": 15,
+      "high": 71,
+      "medium": 89,
+      "low": 71
+    },
+    {
+      "date": "2026-04-04",
+      "total": 247,
+      "critical": 16,
+      "high": 67,
+      "medium": 90,
+      "low": 74
+    },
+    {
+      "date": "2026-04-05",
+      "total": 255,
+      "critical": 15,
+      "high": 73,
+      "medium": 91,
+      "low": 76
+    },
+    {
+      "date": "2026-04-06",
+      "total": 250,
+      "critical": 16,
+      "high": 71,
+      "medium": 91,
+      "low": 72
+    },
+    {
+      "date": "2026-04-07",
+      "total": 247,
+      "critical": 15,
+      "high": 72,
+      "medium": 87,
+      "low": 73
+    },
+    {
+      "date": "2026-04-08",
+      "total": 251,
+      "critical": 15,
+      "high": 70,
+      "medium": 91,
+      "low": 75
+    },
+    {
+      "date": "2026-04-09",
+      "total": 254,
+      "critical": 15,
+      "high": 71,
+      "medium": 92,
+      "low": 76
+    },
+    {
+      "date": "2026-04-10",
+      "total": 257,
+      "critical": 17,
+      "high": 73,
+      "medium": 89,
+      "low": 78
+    },
+    {
+      "date": "2026-04-11",
+      "total": 255,
+      "critical": 16,
+      "high": 70,
+      "medium": 92,
+      "low": 77
+    },
+    {
+      "date": "2026-04-12",
+      "total": 256,
+      "critical": 15,
+      "high": 74,
+      "medium": 89,
+      "low": 78
+    },
+    {
+      "date": "2026-04-13",
+      "total": 254,
+      "critical": 17,
+      "high": 73,
+      "medium": 92,
+      "low": 72
+    },
+    {
+      "date": "2026-04-14",
+      "total": 248,
+      "critical": 17,
+      "high": 70,
+      "medium": 87,
+      "low": 74
+    },
+    {
+      "date": "2026-04-15",
+      "total": 253,
+      "critical": 17,
+      "high": 68,
+      "medium": 91,
+      "low": 77
+    },
+    {
+      "date": "2026-04-16",
+      "total": 254,
+      "critical": 17,
+      "high": 68,
+      "medium": 92,
+      "low": 77
+    },
+    {
+      "date": "2026-04-17",
+      "total": 254,
+      "critical": 15,
+      "high": 73,
+      "medium": 92,
+      "low": 74
+    },
+    {
+      "date": "2026-04-18",
+      "total": 246,
+      "critical": 15,
+      "high": 68,
+      "medium": 91,
+      "low": 72
+    },
+    {
+      "date": "2026-04-19",
+      "total": 257,
+      "critical": 16,
+      "high": 72,
+      "medium": 92,
+      "low": 77
+    },
+    {
+      "date": "2026-04-20",
+      "total": 252,
+      "critical": 17,
+      "high": 68,
+      "medium": 92,
+      "low": 75
+    },
+    {
+      "date": "2026-04-21",
+      "total": 249,
+      "critical": 16,
+      "high": 68,
+      "medium": 89,
+      "low": 76
+    },
+    {
+      "date": "2026-04-22",
+      "total": 245,
+      "critical": 17,
+      "high": 68,
+      "medium": 87,
+      "low": 73
+    },
+    {
+      "date": "2026-04-23",
+      "total": 257,
+      "critical": 17,
+      "high": 72,
+      "medium": 91,
+      "low": 77
+    },
+    {
+      "date": "2026-04-24",
+      "total": 248,
+      "critical": 16,
+      "high": 70,
+      "medium": 89,
+      "low": 73
+    },
+    {
+      "date": "2026-04-25",
+      "total": 250,
+      "critical": 16,
+      "high": 68,
+      "medium": 93,
+      "low": 73
+    },
+    {
+      "date": "2026-04-26",
+      "total": 252,
+      "critical": 15,
+      "high": 70,
+      "medium": 91,
+      "low": 76
+    },
+    {
+      "date": "2026-04-27",
+      "total": 260,
+      "critical": 15,
+      "high": 74,
+      "medium": 93,
+      "low": 78
+    },
+    {
+      "date": "2026-04-28",
+      "total": 254,
+      "critical": 16,
+      "high": 73,
+      "medium": 90,
+      "low": 75
+    },
+    {
+      "date": "2026-04-29",
+      "total": 256,
+      "critical": 17,
+      "high": 67,
+      "medium": 93,
+      "low": 79
+    },
+    {
+      "date": "2026-04-30",
+      "total": 252,
+      "critical": 16,
+      "high": 67,
+      "medium": 93,
+      "low": 76
+    },
+    {
+      "date": "2026-05-01",
+      "total": 248,
+      "critical": 15,
+      "high": 67,
+      "medium": 91,
+      "low": 75
+    },
+    {
+      "date": "2026-05-02",
+      "total": 249,
+      "critical": 17,
+      "high": 67,
+      "medium": 91,
+      "low": 74
+    },
+    {
+      "date": "2026-05-03",
+      "total": 254,
+      "critical": 15,
+      "high": 72,
+      "medium": 88,
+      "low": 79
+    },
+    {
+      "date": "2026-05-04",
+      "total": 254,
+      "critical": 17,
+      "high": 68,
+      "medium": 90,
+      "low": 79
+    },
+    {
+      "date": "2026-05-05",
+      "total": 255,
+      "critical": 17,
+      "high": 72,
+      "medium": 88,
+      "low": 78
+    },
+    {
+      "date": "2026-05-06",
+      "total": 252,
+      "critical": 15,
+      "high": 68,
+      "medium": 91,
+      "low": 78
+    },
+    {
+      "date": "2026-05-07",
+      "total": 250,
+      "critical": 17,
+      "high": 70,
+      "medium": 88,
+      "low": 75
+    },
+    {
+      "date": "2026-05-08",
+      "total": 251,
+      "critical": 16,
+      "high": 66,
+      "medium": 89,
+      "low": 80
+    },
+    {
+      "date": "2026-05-09",
+      "total": 258,
+      "critical": 16,
+      "high": 72,
+      "medium": 93,
+      "low": 77
+    },
+    {
+      "date": "2026-05-14",
+      "total": 256,
+      "critical": 16,
+      "high": 70,
+      "medium": 91,
+      "low": 79
+    },
+    {
+      "date": "2026-05-15",
+      "total": 256,
+      "critical": 17,
+      "high": 70,
+      "medium": 91,
+      "low": 78
+    },
+    {
+      "date": "2026-05-16",
+      "total": 251,
+      "critical": 17,
+      "high": 69,
+      "medium": 87,
+      "low": 78
+    },
+    {
+      "date": "2026-05-17",
+      "total": 251,
+      "critical": 17,
+      "high": 67,
+      "medium": 87,
+      "low": 80
+    },
+    {
+      "date": "2026-05-18",
+      "total": 251,
+      "critical": 17,
+      "high": 68,
+      "medium": 90,
+      "low": 76
+    },
+    {
+      "date": "2026-05-19",
+      "total": 256,
+      "critical": 17,
+      "high": 69,
+      "medium": 90,
+      "low": 80
+    },
+    {
+      "date": "2026-05-20",
+      "total": 256,
+      "critical": 15,
+      "high": 69,
+      "medium": 91,
+      "low": 81
+    },
+    {
+      "date": "2026-05-21",
+      "total": 260,
+      "critical": 15,
+      "high": 73,
+      "medium": 91,
+      "low": 81
+    },
+    {
+      "date": "2026-05-22",
+      "total": 251,
+      "critical": 15,
+      "high": 68,
+      "medium": 89,
+      "low": 79
+    },
+    {
+      "date": "2026-05-23",
+      "total": 253,
+      "critical": 15,
+      "high": 67,
+      "medium": 93,
+      "low": 78
+    },
+    {
+      "date": "2026-05-24",
+      "total": 250,
+      "critical": 17,
+      "high": 71,
+      "medium": 87,
+      "low": 75
+    },
+    {
+      "date": "2026-05-25",
+      "total": 251,
+      "critical": 17,
+      "high": 67,
+      "medium": 91,
+      "low": 76
+    },
+    {
+      "date": "2026-05-26",
+      "total": 254,
+      "critical": 16,
+      "high": 71,
+      "medium": 87,
+      "low": 80
+    },
+    {
+      "date": "2026-05-27",
+      "total": 258,
+      "critical": 16,
+      "high": 71,
+      "medium": 93,
+      "low": 78
+    },
+    {
+      "date": "2026-05-28",
+      "total": 253,
+      "critical": 17,
+      "high": 67,
+      "medium": 88,
+      "low": 81
+    },
+    {
+      "date": "2026-05-29",
+      "total": 253,
+      "critical": 17,
+      "high": 67,
+      "medium": 87,
+      "low": 82
+    },
+    {
+      "date": "2026-05-30",
+      "total": 257,
+      "critical": 17,
+      "high": 69,
+      "medium": 93,
+      "low": 78
+    },
+    {
+      "date": "2026-05-31",
+      "total": 257,
+      "critical": 15,
+      "high": 72,
+      "medium": 88,
+      "low": 82
+    },
+    {
+      "date": "2026-06-01",
+      "total": 260,
+      "critical": 17,
+      "high": 73,
+      "medium": 88,
+      "low": 82
+    },
+    {
+      "date": "2026-06-02",
+      "total": 251,
+      "critical": 16,
+      "high": 66,
+      "medium": 93,
+      "low": 76
+    },
+    {
+      "date": "2026-06-03",
+      "total": 254,
+      "critical": 16,
+      "high": 69,
+      "medium": 93,
+      "low": 76
+    },
+    {
+      "date": "2026-06-04",
+      "total": 257,
+      "critical": 17,
+      "high": 73,
+      "medium": 90,
+      "low": 77
+    },
+    {
+      "date": "2026-06-05",
+      "total": 258,
+      "critical": 16,
+      "high": 74,
+      "medium": 87,
+      "low": 81
+    },
+    {
+      "date": "2026-06-06",
+      "total": 258,
+      "critical": 16,
+      "high": 73,
+      "medium": 92,
+      "low": 77
+    },
+    {
+      "date": "2026-06-07",
+      "total": 256,
+      "critical": 16,
+      "high": 73,
+      "medium": 90,
+      "low": 77
+    },
+    {
+      "date": "2026-06-08",
+      "total": 255,
+      "critical": 17,
+      "high": 68,
+      "medium": 90,
+      "low": 80
+    },
+    {
+      "date": "2026-06-09",
+      "total": 255,
+      "critical": 16,
+      "high": 70,
+      "medium": 92,
+      "low": 77
+    },
+    {
+      "date": "2026-06-10",
+      "total": 261,
+      "critical": 16,
+      "high": 73,
+      "medium": 89,
+      "low": 83
+    },
+    {
+      "date": "2026-06-11",
+      "total": 259,
+      "critical": 17,
+      "high": 72,
+      "medium": 91,
+      "low": 79
+    },
+    {
+      "date": "2026-06-12",
+      "total": 254,
+      "critical": 15,
+      "high": 69,
+      "medium": 93,
+      "low": 77
+    },
+    {
+      "date": "2026-06-13",
+      "total": 256,
+      "critical": 16,
+      "high": 68,
+      "medium": 89,
+      "low": 83
+    },
+    {
+      "date": "2026-06-14",
+      "total": 253,
+      "critical": 16,
+      "high": 68,
+      "medium": 88,
+      "low": 81
+    },
+    {
+      "date": "2026-06-15",
+      "total": 252,
+      "critical": 15,
+      "high": 72,
+      "medium": 88,
+      "low": 77
+    },
+    {
+      "date": "2026-06-16",
+      "total": 253,
+      "critical": 17,
+      "high": 66,
+      "medium": 92,
+      "low": 78
+    },
+    {
+      "date": "2026-06-17",
+      "total": 251,
+      "critical": 15,
+      "high": 68,
+      "medium": 91,
+      "low": 77
+    },
+    {
+      "date": "2026-06-18",
+      "total": 250,
+      "critical": 16,
+      "high": 66,
+      "medium": 88,
+      "low": 80
+    },
+    {
+      "date": "2026-06-19",
+      "total": 257,
+      "critical": 15,
+      "high": 71,
+      "medium": 90,
+      "low": 81
+    },
+    {
+      "date": "2026-06-20",
+      "total": 252,
+      "critical": 16,
+      "high": 66,
+      "medium": 92,
+      "low": 78
+    },
+    {
+      "date": "2026-06-21",
+      "total": 255,
+      "critical": 15,
+      "high": 72,
+      "medium": 87,
+      "low": 81
+    },
+    {
+      "date": "2026-06-22",
+      "total": 251,
+      "critical": 16,
+      "high": 69,
+      "medium": 88,
+      "low": 78
+    },
+    {
+      "date": "2026-06-23",
+      "total": 255,
+      "critical": 15,
+      "high": 69,
+      "medium": 90,
+      "low": 81
+    },
+    {
+      "date": "2026-06-24",
+      "total": 253,
+      "critical": 15,
+      "high": 67,
+      "medium": 91,
+      "low": 80
+    },
+    {
+      "date": "2026-06-25",
+      "total": 251,
+      "critical": 16,
+      "high": 66,
+      "medium": 91,
+      "low": 78
+    },
+    {
+      "date": "2026-06-26",
+      "total": 259,
+      "critical": 17,
+      "high": 73,
+      "medium": 89,
+      "low": 80
+    },
+    {
+      "date": "2026-06-27",
+      "total": 259,
+      "critical": 16,
+      "high": 74,
+      "medium": 88,
+      "low": 81
+    },
+    {
+      "date": "2026-06-28",
+      "total": 258,
+      "critical": 16,
+      "high": 71,
+      "medium": 93,
+      "low": 78
+    },
+    {
+      "date": "2026-06-29",
+      "total": 253,
+      "critical": 17,
+      "high": 67,
+      "medium": 89,
+      "low": 80
+    },
+    {
+      "date": "2026-06-30",
+      "total": 255,
+      "critical": 15,
+      "high": 67,
+      "medium": 90,
+      "low": 83
+    },
+    {
+      "date": "2026-07-01",
+      "total": 254,
+      "critical": 17,
+      "high": 67,
+      "medium": 87,
+      "low": 83
+    },
+    {
+      "date": "2026-07-02",
+      "total": 252,
+      "critical": 15,
+      "high": 66,
+      "medium": 87,
+      "low": 84
+    },
+    {
+      "date": "2026-07-03",
+      "total": 258,
+      "critical": 15,
+      "high": 73,
+      "medium": 87,
+      "low": 83
+    },
+    {
+      "date": "2026-07-04",
+      "total": 261,
+      "critical": 15,
+      "high": 74,
+      "medium": 92,
+      "low": 80
+    },
+    {
+      "date": "2026-07-05",
+      "total": 262,
+      "critical": 16,
+      "high": 73,
+      "medium": 93,
+      "low": 80
+    },
+    {
+      "date": "2026-07-06",
+      "total": 262,
+      "critical": 16,
+      "high": 71,
+      "medium": 90,
+      "low": 85
+    },
+    {
+      "date": "2026-07-07",
+      "total": 256,
+      "critical": 17,
+      "high": 70,
+      "medium": 90,
+      "low": 79
+    },
+    {
+      "date": "2026-07-08",
+      "total": 258,
+      "critical": 17,
+      "high": 67,
+      "medium": 90,
+      "low": 84
+    },
+    {
+      "date": "2026-07-09",
+      "total": 261,
+      "critical": 16,
+      "high": 72,
+      "medium": 93,
+      "low": 80
+    },
+    {
+      "date": "2026-07-10",
+      "total": 262,
+      "critical": 15,
+      "high": 74,
+      "medium": 90,
+      "low": 83
+    },
+    {
+      "date": "2026-07-11",
+      "total": 263,
+      "critical": 16,
+      "high": 72,
+      "medium": 92,
+      "low": 83
+    },
+    {
+      "date": "2026-07-12",
+      "total": 264,
+      "critical": 15,
+      "high": 72,
+      "medium": 92,
+      "low": 85
+    },
+    {
+      "date": "2026-07-13",
+      "total": 258,
+      "critical": 17,
+      "high": 71,
+      "medium": 88,
+      "low": 82
+    },
+    {
+      "date": "2026-07-14",
+      "total": 260,
+      "critical": 16,
+      "high": 73,
+      "medium": 88,
+      "low": 83
+    },
+    {
+      "date": "2026-07-15",
+      "total": 259,
+      "critical": 17,
+      "high": 70,
+      "medium": 89,
+      "low": 83
+    },
+    {
+      "date": "2026-07-16",
+      "total": 263,
+      "critical": 15,
+      "high": 72,
+      "medium": 92,
+      "low": 84
+    },
+    {
+      "date": "2026-07-17",
+      "total": 252,
+      "critical": 16,
+      "high": 68,
+      "medium": 88,
+      "low": 80
+    },
+    {
+      "date": "2026-07-18",
+      "total": 263,
+      "critical": 17,
+      "high": 73,
+      "medium": 87,
+      "low": 86
+    },
+    {
+      "date": "2026-07-19",
+      "total": 260,
+      "critical": 15,
+      "high": 67,
+      "medium": 92,
+      "low": 86
+    },
+    {
+      "date": "2026-07-20",
+      "total": 254,
+      "critical": 16,
+      "high": 66,
+      "medium": 91,
+      "low": 81
+    },
+    {
+      "date": "2026-07-21",
+      "total": 263,
+      "critical": 17,
+      "high": 73,
+      "medium": 87,
+      "low": 86
+    },
+    {
+      "date": "2026-07-22",
+      "total": 265,
+      "critical": 16,
+      "high": 71,
+      "medium": 92,
+      "low": 86
+    },
+    {
+      "date": "2026-07-23",
+      "total": 342,
+      "critical": 16,
+      "high": 69,
+      "medium": 87,
+      "low": 170
+    },
+    {
+      "date": "2026-07-24",
+      "total": 350,
+      "critical": 16,
+      "high": 71,
+      "medium": 87,
+      "low": 176
+    },
+    {
+      "date": "2026-07-25",
+      "total": 350,
+      "critical": 17,
+      "high": 73,
+      "medium": 87,
+      "low": 173
+    },
+    {
+      "date": "2026-07-26",
+      "total": 353,
+      "critical": 15,
+      "high": 69,
+      "medium": 92,
+      "low": 177
+    },
+    {
+      "date": "2026-07-27",
+      "total": 346,
+      "critical": 15,
+      "high": 68,
+      "medium": 87,
+      "low": 176
+    },
+    {
+      "date": "2026-07-28",
+      "total": 346,
+      "critical": 17,
+      "high": 66,
+      "medium": 91,
+      "low": 172
+    },
+    {
+      "date": "2026-07-29",
+      "total": 345,
+      "critical": 15,
+      "high": 69,
+      "medium": 89,
+      "low": 172
+    },
+    {
+      "date": "2026-07-30",
+      "total": 357,
+      "critical": 15,
+      "high": 74,
+      "medium": 91,
+      "low": 177
+    },
+    {
+      "date": "2026-07-31",
+      "total": 355,
+      "critical": 16,
+      "high": 71,
+      "medium": 93,
+      "low": 175
+    },
+    {
+      "date": "2026-08-01",
+      "total": 355,
+      "critical": 17,
+      "high": 73,
+      "medium": 88,
+      "low": 177
+    },
+    {
+      "date": "2026-08-02",
+      "total": 343,
+      "critical": 15,
+      "high": 66,
+      "medium": 87,
+      "low": 175
+    },
+    {
+      "date": "2026-08-03",
+      "total": 344,
+      "critical": 15,
+      "high": 67,
+      "medium": 87,
+      "low": 175
+    },
+    {
+      "date": "2026-08-04",
+      "total": 342,
+      "critical": 15,
+      "high": 67,
+      "medium": 87,
+      "low": 173
+    },
+    {
+      "date": "2026-08-05",
+      "total": 345,
+      "critical": 16,
+      "high": 67,
+      "medium": 88,
+      "low": 174
+    },
+    {
+      "date": "2026-08-06",
+      "total": 356,
+      "critical": 17,
+      "high": 71,
+      "medium": 93,
+      "low": 175
+    },
+    {
+      "date": "2026-08-07",
+      "total": 357,
+      "critical": 16,
+      "high": 73,
+      "medium": 92,
+      "low": 176
+    },
+    {
+      "date": "2026-08-08",
+      "total": 355,
+      "critical": 15,
+      "high": 73,
+      "medium": 93,
+      "low": 174
+    },
+    {
+      "date": "2026-08-09",
+      "total": 350,
+      "critical": 16,
+      "high": 74,
+      "medium": 87,
+      "low": 173
+    },
+    {
+      "date": "2026-08-10",
+      "total": 346,
+      "critical": 15,
+      "high": 67,
+      "medium": 89,
+      "low": 175
+    },
+    {
+      "date": "2026-08-11",
+      "total": 351,
+      "critical": 16,
+      "high": 73,
+      "medium": 88,
+      "low": 174
+    },
+    {
+      "date": "2026-08-12",
+      "total": 354,
+      "critical": 15,
+      "high": 71,
+      "medium": 92,
+      "low": 176
+    },
+    {
+      "date": "2026-08-13",
+      "total": 353,
+      "critical": 16,
+      "high": 67,
+      "medium": 92,
+      "low": 178
+    },
+    {
+      "date": "2026-08-14",
+      "total": 350,
+      "critical": 17,
+      "high": 69,
+      "medium": 88,
+      "low": 176
+    },
+    {
+      "date": "2026-08-15",
+      "total": 352,
+      "critical": 16,
+      "high": 71,
+      "medium": 87,
+      "low": 178
+    },
+    {
+      "date": "2026-08-16",
+      "total": 347,
+      "critical": 15,
+      "high": 67,
+      "medium": 90,
+      "low": 175
+    },
+    {
+      "date": "2026-08-17",
+      "total": 346,
+      "critical": 16,
+      "high": 68,
+      "medium": 89,
+      "low": 173
+    },
+    {
+      "date": "2026-08-18",
+      "total": 352,
+      "critical": 17,
+      "high": 69,
+      "medium": 92,
+      "low": 174
+    },
+    {
+      "date": "2026-08-19",
+      "total": 358,
+      "critical": 17,
+      "high": 74,
+      "medium": 90,
+      "low": 177
+    },
+    {
+      "date": "2026-08-20",
+      "total": 351,
+      "critical": 16,
+      "high": 72,
+      "medium": 88,
+      "low": 175
+    },
+    {
+      "date": "2026-08-21",
+      "total": 358,
+      "critical": 16,
+      "high": 73,
+      "medium": 90,
+      "low": 179
+    },
+    {
+      "date": "2026-08-22",
+      "total": 345,
+      "critical": 17,
+      "high": 66,
+      "medium": 89,
+      "low": 173
+    },
+    {
+      "date": "2026-08-23",
+      "total": 343,
+      "critical": 15,
+      "high": 68,
+      "medium": 87,
+      "low": 173
+    },
+    {
+      "date": "2026-08-24",
+      "total": 350,
+      "critical": 16,
+      "high": 66,
+      "medium": 91,
+      "low": 177
+    },
+    {
+      "date": "2026-08-25",
+      "total": 349,
+      "critical": 17,
+      "high": 69,
+      "medium": 87,
+      "low": 176
+    },
+    {
+      "date": "2026-08-26",
+      "total": 344,
+      "critical": 8,
+      "high": 73,
+      "medium": 89,
+      "low": 174
+    },
+    {
+      "date": "2026-08-27",
+      "total": 342,
+      "critical": 7,
+      "high": 73,
+      "medium": 89,
+      "low": 173
+    },
+    {
+      "date": "2026-08-28",
+      "total": 344,
+      "critical": 8,
+      "high": 70,
+      "medium": 92,
+      "low": 174
+    },
+    {
+      "date": "2026-08-29",
+      "total": 339,
+      "critical": 6,
+      "high": 70,
+      "medium": 90,
+      "low": 173
+    },
+    {
+      "date": "2026-08-30",
+      "total": 340,
+      "critical": 7,
+      "high": 69,
+      "medium": 87,
+      "low": 177
+    },
+    {
+      "date": "2026-08-31",
+      "total": 346,
+      "critical": 6,
+      "high": 70,
+      "medium": 93,
+      "low": 177
+    },
+    {
+      "date": "2026-09-01",
+      "total": 350,
+      "critical": 7,
+      "high": 71,
+      "medium": 92,
+      "low": 180
+    },
+    {
+      "date": "2026-09-02",
+      "total": 345,
+      "critical": 6,
+      "high": 73,
+      "medium": 89,
+      "low": 177
+    },
+    {
+      "date": "2026-09-03",
+      "total": 345,
+      "critical": 7,
+      "high": 69,
+      "medium": 91,
+      "low": 178
+    },
+    {
+      "date": "2026-09-04",
+      "total": 346,
+      "critical": 7,
+      "high": 70,
+      "medium": 89,
+      "low": 180
+    },
+    {
+      "date": "2026-09-05",
+      "total": 343,
+      "critical": 6,
+      "high": 71,
+      "medium": 89,
+      "low": 177
+    },
+    {
+      "date": "2026-09-06",
+      "total": 348,
+      "critical": 7,
+      "high": 74,
+      "medium": 88,
+      "low": 179
+    },
+    {
+      "date": "2026-09-07",
+      "total": 342,
+      "critical": 6,
+      "high": 74,
+      "medium": 88,
+      "low": 174
+    },
+    {
+      "date": "2026-09-08",
+      "total": 339,
+      "critical": 6,
+      "high": 68,
+      "medium": 87,
+      "low": 178
+    },
+    {
+      "date": "2026-09-09",
+      "total": 341,
+      "critical": 6,
+      "high": 73,
+      "medium": 88,
+      "low": 174
+    },
+    {
+      "date": "2026-09-10",
+      "total": 350,
+      "critical": 7,
+      "high": 74,
+      "medium": 89,
+      "low": 180
+    },
+    {
+      "date": "2026-09-11",
+      "total": 341,
+      "critical": 6,
+      "high": 69,
+      "medium": 88,
+      "low": 178
+    },
+    {
+      "date": "2026-09-12",
+      "total": 344,
+      "critical": 6,
+      "high": 71,
+      "medium": 90,
+      "low": 177
+    },
+    {
+      "date": "2026-09-13",
+      "total": 343,
+      "critical": 6,
+      "high": 67,
+      "medium": 91,
+      "low": 179
+    },
+    {
+      "date": "2026-09-14",
+      "total": 342,
+      "critical": 7,
+      "high": 69,
+      "medium": 89,
+      "low": 177
+    },
+    {
+      "date": "2026-09-15",
+      "total": 351,
+      "critical": 8,
+      "high": 72,
+      "medium": 90,
+      "low": 181
+    },
+    {
+      "date": "2026-09-16",
+      "total": 340,
+      "critical": 8,
+      "high": 66,
+      "medium": 89,
+      "low": 177
+    },
+    {
+      "date": "2026-09-17",
+      "total": 339,
+      "critical": 6,
+      "high": 68,
+      "medium": 87,
+      "low": 178
+    },
+    {
+      "date": "2026-09-18",
+      "total": 344,
+      "critical": 8,
+      "high": 72,
+      "medium": 88,
+      "low": 176
+    },
+    {
+      "date": "2026-09-19",
+      "total": 353,
+      "critical": 8,
+      "high": 71,
+      "medium": 93,
+      "low": 181
+    },
+    {
+      "date": "2026-09-20",
+      "total": 339,
+      "critical": 8,
+      "high": 66,
+      "medium": 89,
+      "low": 176
+    },
+    {
+      "date": "2026-09-21",
+      "total": 341,
+      "critical": 6,
+      "high": 73,
+      "medium": 87,
+      "low": 175
+    },
+    {
+      "date": "2026-09-22",
+      "total": 349,
+      "critical": 8,
+      "high": 73,
+      "medium": 93,
+      "low": 175
+    },
+    {
+      "date": "2026-09-23",
+      "total": 353,
+      "critical": 7,
+      "high": 74,
+      "medium": 92,
+      "low": 180
+    },
+    {
+      "date": "2026-09-24",
+      "total": 344,
+      "critical": 7,
+      "high": 68,
+      "medium": 91,
+      "low": 178
+    },
+    {
+      "date": "2026-09-25",
+      "total": 339,
+      "critical": 7,
+      "high": 68,
+      "medium": 87,
+      "low": 177
+    },
+    {
+      "date": "2026-09-26",
+      "total": 345,
+      "critical": 8,
+      "high": 71,
+      "medium": 90,
+      "low": 176
+    },
+    {
+      "date": "2026-09-27",
+      "total": 345,
+      "critical": 7,
+      "high": 70,
+      "medium": 89,
+      "low": 179
+    },
+    {
+      "date": "2026-09-28",
+      "total": 344,
+      "critical": 7,
+      "high": 68,
+      "medium": 91,
+      "low": 178
+    },
+    {
+      "date": "2026-09-29",
+      "total": 348,
+      "critical": 8,
+      "high": 74,
+      "medium": 88,
+      "low": 178
+    },
+    {
+      "date": "2026-09-30",
+      "total": 344,
+      "critical": 6,
+      "high": 69,
+      "medium": 90,
+      "low": 179
+    },
+    {
+      "date": "2026-10-01",
+      "total": 348,
+      "critical": 7,
+      "high": 70,
+      "medium": 91,
+      "low": 180
+    },
+    {
+      "date": "2026-10-02",
+      "total": 349,
+      "critical": 6,
+      "high": 74,
+      "medium": 91,
+      "low": 178
+    },
+    {
+      "date": "2026-10-03",
+      "total": 343,
+      "critical": 6,
+      "high": 70,
+      "medium": 88,
+      "low": 179
+    },
+    {
+      "date": "2026-10-04",
+      "total": 346,
+      "critical": 8,
+      "high": 67,
+      "medium": 89,
+      "low": 182
+    },
+    {
+      "date": "2026-10-05",
+      "total": 347,
+      "critical": 7,
+      "high": 71,
+      "medium": 87,
+      "low": 182
+    },
+    {
+      "date": "2026-10-06",
+      "total": 350,
+      "critical": 6,
+      "high": 73,
+      "medium": 90,
+      "low": 181
+    },
+    {
+      "date": "2026-10-07",
+      "total": 342,
+      "critical": 6,
+      "high": 68,
+      "medium": 89,
+      "low": 179
+    },
+    {
+      "date": "2026-10-08",
+      "total": 353,
+      "critical": 8,
+      "high": 72,
+      "medium": 93,
+      "low": 180
+    },
+    {
+      "date": "2026-10-09",
+      "total": 342,
+      "critical": 7,
+      "high": 69,
+      "medium": 89,
+      "low": 177
+    },
+    {
+      "date": "2026-10-10",
+      "total": 346,
+      "critical": 6,
+      "high": 72,
+      "medium": 89,
+      "low": 179
+    },
+    {
+      "date": "2026-10-11",
+      "total": 342,
+      "critical": 8,
+      "high": 68,
+      "medium": 87,
+      "low": 179
+    },
+    {
+      "date": "2026-10-12",
+      "total": 343,
+      "critical": 7,
+      "high": 67,
+      "medium": 90,
+      "low": 179
+    },
+    {
+      "date": "2026-10-13",
+      "total": 340,
+      "critical": 7,
+      "high": 67,
+      "medium": 88,
+      "low": 178
+    },
+    {
+      "date": "2026-10-14",
+      "total": 343,
+      "critical": 8,
+      "high": 67,
+      "medium": 87,
+      "low": 181
+    },
+    {
+      "date": "2026-10-15",
+      "total": 350,
+      "critical": 8,
+      "high": 66,
+      "medium": 93,
+      "low": 183
+    },
+    {
+      "date": "2026-10-16",
+      "total": 348,
+      "critical": 7,
+      "high": 72,
+      "medium": 87,
+      "low": 182
+    },
+    {
+      "date": "2026-10-17",
+      "total": 348,
+      "critical": 7,
+      "high": 70,
+      "medium": 90,
+      "low": 181
+    },
+    {
+      "date": "2026-10-18",
+      "total": 346,
+      "critical": 7,
+      "high": 66,
+      "medium": 91,
+      "low": 182
+    },
+    {
+      "date": "2026-10-19",
+      "total": 343,
+      "critical": 6,
+      "high": 68,
+      "medium": 90,
+      "low": 179
+    },
+    {
+      "date": "2026-10-20",
+      "total": 345,
+      "critical": 6,
+      "high": 68,
+      "medium": 92,
+      "low": 179
+    },
+    {
+      "date": "2026-10-21",
+      "total": 353,
+      "critical": 8,
+      "high": 72,
+      "medium": 92,
+      "low": 181
+    },
+    {
+      "date": "2026-10-22",
+      "total": 346,
+      "critical": 8,
+      "high": 72,
+      "medium": 88,
+      "low": 178
+    },
+    {
+      "date": "2026-10-23",
+      "total": 346,
+      "critical": 6,
+      "high": 68,
+      "medium": 93,
+      "low": 179
+    },
+    {
+      "date": "2026-10-24",
+      "total": 346,
+      "critical": 7,
+      "high": 68,
+      "medium": 92,
+      "low": 179
+    },
+    {
+      "date": "2026-10-25",
+      "total": 343,
+      "critical": 6,
+      "high": 68,
+      "medium": 91,
+      "low": 178
+    },
+    {
+      "date": "2026-10-26",
+      "total": 344,
+      "critical": 8,
+      "high": 67,
+      "medium": 90,
+      "low": 179
+    },
+    {
+      "date": "2026-10-27",
+      "total": 342,
+      "critical": 7,
+      "high": 66,
+      "medium": 88,
+      "low": 181
+    },
+    {
+      "date": "2026-10-28",
+      "total": 340,
+      "critical": 7,
+      "high": 67,
+      "medium": 88,
+      "low": 178
+    },
+    {
+      "date": "2026-10-29",
+      "total": 347,
+      "critical": 6,
+      "high": 72,
+      "medium": 88,
+      "low": 181
+    },
+    {
+      "date": "2026-10-30",
+      "total": 346,
+      "critical": 7,
+      "high": 69,
+      "medium": 87,
+      "low": 183
+    },
+    {
+      "date": "2026-10-31",
+      "total": 348,
+      "critical": 6,
+      "high": 73,
+      "medium": 88,
+      "low": 181
+    },
+    {
+      "date": "2026-11-01",
+      "total": 348,
+      "critical": 6,
+      "high": 74,
+      "medium": 89,
+      "low": 179
+    },
+    {
+      "date": "2026-11-02",
+      "total": 349,
+      "critical": 7,
+      "high": 71,
+      "medium": 92,
+      "low": 179
+    },
+    {
+      "date": "2026-11-03",
+      "total": 349,
+      "critical": 7,
+      "high": 71,
+      "medium": 92,
+      "low": 179
+    },
+    {
+      "date": "2026-11-04",
+      "total": 358,
+      "critical": 8,
+      "high": 73,
+      "medium": 93,
+      "low": 184
+    },
+    {
+      "date": "2026-11-05",
+      "total": 354,
+      "critical": 8,
+      "high": 74,
+      "medium": 90,
+      "low": 182
+    },
+    {
+      "date": "2026-11-06",
+      "total": 347,
+      "critical": 8,
+      "high": 68,
+      "medium": 90,
+      "low": 181
+    },
+    {
+      "date": "2026-11-07",
+      "total": 355,
+      "critical": 8,
+      "high": 72,
+      "medium": 93,
+      "low": 182
+    },
+    {
+      "date": "2026-11-08",
+      "total": 352,
+      "critical": 6,
+      "high": 70,
+      "medium": 91,
+      "low": 185
+    },
+    {
+      "date": "2026-11-09",
+      "total": 353,
+      "critical": 8,
+      "high": 68,
+      "medium": 92,
+      "low": 185
+    },
+    {
+      "date": "2026-11-10",
+      "total": 354,
+      "critical": 7,
+      "high": 68,
+      "medium": 93,
+      "low": 186
+    },
+    {
+      "date": "2026-11-11",
+      "total": 351,
+      "critical": 7,
+      "high": 69,
+      "medium": 93,
+      "low": 182
+    },
+    {
+      "date": "2026-11-12",
+      "total": 343,
+      "critical": 6,
+      "high": 66,
+      "medium": 91,
+      "low": 180
+    },
+    {
+      "date": "2026-11-13",
+      "total": 352,
+      "critical": 7,
+      "high": 68,
+      "medium": 93,
+      "low": 184
+    },
+    {
+      "date": "2026-11-14",
+      "total": 345,
+      "critical": 6,
+      "high": 68,
+      "medium": 87,
+      "low": 184
+    },
+    {
+      "date": "2026-11-15",
+      "total": 353,
+      "critical": 6,
+      "high": 71,
+      "medium": 90,
+      "low": 186
+    },
+    {
+      "date": "2026-11-16",
+      "total": 356,
+      "critical": 8,
+      "high": 70,
+      "medium": 93,
+      "low": 185
+    },
+    {
+      "date": "2026-11-17",
+      "total": 353,
+      "critical": 6,
+      "high": 73,
+      "medium": 91,
+      "low": 183
+    },
+    {
+      "date": "2026-11-18",
+      "total": 348,
+      "critical": 7,
+      "high": 69,
+      "medium": 91,
+      "low": 181
+    },
+    {
+      "date": "2026-11-19",
+      "total": 352,
+      "critical": 7,
+      "high": 71,
+      "medium": 91,
+      "low": 183
+    },
+    {
+      "date": "2026-11-20",
+      "total": 352,
+      "critical": 8,
+      "high": 71,
+      "medium": 91,
+      "low": 182
+    },
+    {
+      "date": "2026-11-21",
+      "total": 356,
+      "critical": 8,
+      "high": 71,
+      "medium": 93,
+      "low": 184
+    },
+    {
+      "date": "2026-11-22",
+      "total": 354,
+      "critical": 8,
+      "high": 70,
+      "medium": 89,
+      "low": 187
+    },
+    {
+      "date": "2026-11-23",
+      "total": 345,
+      "critical": 7,
+      "high": 67,
+      "medium": 88,
+      "low": 183
+    },
+    {
+      "date": "2026-11-24",
+      "total": 352,
+      "critical": 8,
+      "high": 71,
+      "medium": 88,
+      "low": 185
+    },
+    {
+      "date": "2026-11-25",
+      "total": 352,
+      "critical": 8,
+      "high": 70,
+      "medium": 88,
+      "low": 186
+    },
+    {
+      "date": "2026-11-26",
+      "total": 348,
+      "critical": 7,
+      "high": 68,
+      "medium": 90,
+      "low": 183
+    },
+    {
+      "date": "2026-11-27",
+      "total": 349,
+      "critical": 7,
+      "high": 68,
+      "medium": 91,
+      "low": 183
+    },
+    {
+      "date": "2026-11-28",
+      "total": 357,
+      "critical": 8,
+      "high": 73,
+      "medium": 91,
+      "low": 185
+    },
+    {
+      "date": "2026-11-29",
+      "total": 348,
+      "critical": 8,
+      "high": 72,
+      "medium": 87,
+      "low": 181
+    },
+    {
+      "date": "2026-11-30",
+      "total": 355,
+      "critical": 7,
+      "high": 70,
+      "medium": 93,
+      "low": 185
+    },
+    {
+      "date": "2026-12-01",
+      "total": 353,
+      "critical": 6,
+      "high": 72,
+      "medium": 93,
+      "low": 182
+    },
+    {
+      "date": "2026-12-02",
+      "total": 347,
+      "critical": 7,
+      "high": 71,
+      "medium": 87,
+      "low": 182
+    },
+    {
+      "date": "2026-12-03",
+      "total": 351,
+      "critical": 8,
+      "high": 74,
+      "medium": 87,
+      "low": 182
+    },
+    {
+      "date": "2026-12-04",
+      "total": 351,
+      "critical": 7,
+      "high": 72,
+      "medium": 90,
+      "low": 182
+    },
+    {
+      "date": "2026-12-05",
+      "total": 349,
+      "critical": 8,
+      "high": 66,
+      "medium": 89,
+      "low": 186
+    },
+    {
+      "date": "2026-12-06",
+      "total": 353,
+      "critical": 7,
+      "high": 71,
+      "medium": 91,
+      "low": 184
+    },
+    {
+      "date": "2026-12-07",
+      "total": 348,
+      "critical": 7,
+      "high": 67,
+      "medium": 89,
+      "low": 185
+    },
+    {
+      "date": "2026-12-08",
+      "total": 352,
+      "critical": 8,
+      "high": 71,
+      "medium": 88,
+      "low": 185
+    }
+  ],
+  "external": {
+    "total_devices": 40,
+    "by_criticality": {
+      "LOW": 4,
+      "MEDIUM": 36
+    },
+    "by_device_type": [
+      {
+        "key": "WEB_SERVER",
+        "count": 35
+      },
+      {
+        "key": "HOST",
+        "count": 5
+      }
+    ],
+    "by_isp": [
+      {
+        "key": "CDNEXT",
+        "count": 10
+      },
+      {
+        "key": "FORCEPOINT-CLOUD-AS",
+        "count": 10
+      },
+      {
+        "key": "GCP-ENTERPRISE-USER-TRAFFIC",
+        "count": 10
+      },
+      {
+        "key": "M247",
+        "count": 10
+      }
+    ],
+    "by_port": [
+      {
+        "key": 80,
+        "count": 20
+      },
+      {
+        "key": 443,
+        "count": 20
+      },
+      {
+        "key": 8080,
+        "count": 20
+      }
+    ]
+  },
+  "persistent_by_criticality": {
+    "CRITICAL": 5,
+    "HIGH": 41,
+    "MEDIUM": 52,
+    "LOW": 38
+  }
+}
