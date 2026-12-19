@@ -268,6 +268,9 @@ section { padding: 88px 0; }
 @media (max-width: 860px) {
   section { padding: 64px 0; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  /* En una sola columna el título va primero: el visitante lee qué es el sitio
+     antes de ver el mapa, que pasa a ser el apoyo visual debajo. */
+  .hero-text { order: -1; }
   .hero-map { max-width: 480px; justify-self: center; }
   .evo-head, .grid2, .faq { grid-template-columns: minmax(0, 1fr); }
   .evo-kpis { grid-template-columns: minmax(0, 1fr); gap: 28px; }
