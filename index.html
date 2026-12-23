@@ -68,13 +68,13 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="modulepreload" href="lib.mjs?v=4">
 <link rel="modulepreload" href="normalize.mjs?v=4">
 <link rel="modulepreload" href="dom.js?v=4">
 <link rel="modulepreload" href="dev.js?v=4">
 <link rel="modulepreload" href="bars.js?v=4">
-<link rel="modulepreload" href="render-stats.js?v=4">
+<link rel="modulepreload" href="render-stats.js?v=5">
 <link rel="modulepreload" href="render-extra.js?v=4">
 <link rel="modulepreload" href="evolution.js?v=4">
 <link rel="modulepreload" href="geo/uy-departments.js?v=2">
@@ -122,22 +122,24 @@
       <p class="map-hint" aria-hidden="true">Tocá un departamento</p>
       <svg id="uy-map" viewBox="0 0 600 651.3" role="img" aria-label="Mapa de Uruguay por departamento, coloreado según la cantidad estimada de activos"></svg>
       <div class="map-readout" id="map-readout" role="status" aria-live="polite"></div>
+      <button class="btn btn-ghost share" id="share" type="button" hidden>Compartir el número de mi departamento</button>
       <div class="legend" aria-label="Leyenda del mapa">
         <span>menos</span>
         <span class="legend-sw" aria-hidden="true"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i></span>
         <span>más</span>
       </div>
-      <p class="fine"><strong>Son números estimados, no un conteo exacto.</strong> El departamento se deduce de la dirección de internet (GeoIP) y puede fallar: una conexión de un departamento puede figurar en otro. Sirven para tener una idea de la escala. Un activo es una dirección con algún servicio accesible, no un equipo ni una vulnerabilidad.</p>
+      <p class="fine"><strong>Son números estimados, no un conteo exacto.</strong> El departamento se deduce de la dirección de internet (GeoIP) y puede fallar: una conexión de un departamento puede figurar en otro. Sirven para tener una idea de la escala.</p>
     </div>
     <div class="hero-text">
       <p class="eyebrow c-mint">Observatorio de internet del Uruguay</p>
       <h1>Cuánto de Uruguay está <span class="accent">expuesto</span> en internet</h1>
+      <div class="hero-kpis">
+        <p class="big-n" id="kpi-total">—</p>
+        <p class="big-l">direcciones de internet de Uruguay responden a cualquiera que las busque</p>
+        <p class="big-calm">Que respondan no quiere decir que estén en peligro. Muchas son webs y servicios que tienen que estar a la vista.</p>
+      </div>
       <p class="lede">Cámaras, routers, bases de datos y paneles de todo el país quedan accesibles desde internet. Zarpa lo mide con un <strong>escaneo de solo lectura</strong>, sin probar contraseñas ni entrar a ningún equipo, y publica solo <strong>estadísticas agregadas</strong>: nunca una IP ni datos de un equipo puntual. No solo observamos Internet: entendemos cómo evoluciona.</p>
-      <dl class="hero-kpis">
-        <div><dt>activos con puertos abiertos</dt><dd class="kpi-n c-mint" id="kpi-total">—</dd></div>
-        <div><dt>accesibles sin autenticación</dt><dd class="kpi-n c-coral" id="kpi-exposed">—</dd></div>
-      </dl>
-      <p class="fine">Un activo es una dirección con al menos un servicio accesible, no un dispositivo físico.</p>
+      <p class="fine">Más abajo las llamamos «activos»: direcciones con al menos un servicio accesible, no equipos físicos. <span id="kpi-exposed">—</span> de ellas son accesibles sin autenticación.</p>
       <p class="fine" id="updated-line" hidden></p>
       <div class="hero-btns">
         <a href="#numeros" class="btn btn-primary">Ver los números</a>
@@ -340,6 +342,6 @@
 </footer>
 
 <script src="registry.js?v=2"></script>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

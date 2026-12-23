@@ -24,7 +24,8 @@ export function renderHero(d) {
 
 /* Cantidad estimada: siempre con "≈", porque el departamento sale de GeoIP. */
 const approx = (n) => `≈ ${L.fmtInt(n)}`;
-const deptLabel = (row) => `${row.name}: ${approx(row.count)} activos (estimado)`;
+const deptLabel = (row) => `${row.name}: ${approx(row.count)} direcciones responden (estimado)`;
+const slug = (name) => L.normalizeName(name).replace(/\s+/g, "-");
 
 /* Elegir (clic, toque o teclado) deja fijo el departamento; pasar el mouse
    solo lo muestra un momento y después vuelve al elegido. */
@@ -48,6 +49,7 @@ export function renderMap(d) {
     selected = { row, name };
     chipOf.forEach((b, r) => b.setAttribute("aria-pressed", String(r === row)));
     show(row, name);
+    setupShare(row);
   };
 
   for (const dep of UY_DEPARTMENTS) {
@@ -62,17 +64,38 @@ export function renderMap(d) {
   map.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") restore(); });
   renderChips(rows, select, chipOf);
   show(null);
+  /* ?depto=salto abre la página con ese departamento ya elegido. */
+  const wanted = new URLSearchParams(location.search).get("depto");
+  const linked = wanted && rows.find((r) => slug(r.name) === slug(wanted));
+  if (linked) {
+    select(linked, linked.name);
+    map.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+}
+
+/* Menú de compartir del teléfono; si no existe, abre WhatsApp. */
+function setupShare(row) {
+  const b = $("#share");
+  b.hidden = !row;
+  if (!row) return;
+  b.textContent = `Compartir el número de ${row.name}`;
+  const text = `En ${row.name} responden unas ${L.fmtInt(row.count)} direcciones de internet (número estimado). Mirá tu departamento:`;
+  const url = `${location.origin}${location.pathname}?depto=${slug(row.name)}`;
+  b.onclick = async () => {
+    if (!navigator.share) { window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener"); return; }
+    try { await navigator.share({ text, url }); } catch (e) { if (e.name !== "AbortError") devWarn(`compartir: ${e.message}`); }
+  };
 }
 
 function renderReadout(name, row, rows) {
   const host = clear($("#map-readout"));
   if (rows.length === 0) { host.append(el("p", "readout-name", L.NO_DATA)); return; }
   if (!name) { host.append(el("p", "readout-name", "Elegí tu departamento para ver sus números.")); return; }
-  host.append(el("p", "readout-name", name));
+  const title = el("p", "readout-name");
+  title.append("En ", el("b", null, name), row ? " responden unas" : "");
+  host.append(title);
   if (!row) { host.append(el("p", "readout-rank", L.NO_DATA)); return; }
-  const n = el("p", "readout-n", approx(row.count));
-  n.append(" ", el("span", null, "activos (estimado)"));
-  host.append(n, el("p", "readout-rank", `Puesto ${rows.indexOf(row) + 1} de ${rows.length} por cantidad`));
+  host.append(el("p", "readout-n", L.fmtInt(row.count)), el("p", "readout-rank", `direcciones de internet (estimado) · puesto ${rows.indexOf(row) + 1} de ${rows.length} por cantidad`));
 }
 
 function renderChips(rows, select, chipOf) {

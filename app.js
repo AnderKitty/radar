@@ -5,7 +5,7 @@
 import * as L from "./lib.mjs?v=4";
 import { $, hideSection, setAll } from "./dom.js?v=4";
 import { dataUrls, todayISO, isLocal, devWarn, checkRenderedText } from "./dev.js?v=4";
-import { renderHero, renderMap, renderCriticality, renderFunnel, renderPanorama, renderTransparency } from "./render-stats.js?v=4";
+import { renderHero, renderMap, renderCriticality, renderFunnel, renderPanorama, renderTransparency } from "./render-stats.js?v=5";
 import { renderEvolution } from "./evolution.js?v=4";
 import { renderHygiene, renderHygieneMissing, renderRegistry } from "./render-extra.js?v=4";
 
