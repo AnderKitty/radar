@@ -1,7 +1,7 @@
 /* Secciones con fuente propia: higiene de correo y directorio abierto. */
-import * as L from "./lib.mjs?v=3";
-import { $, el, clear, hideSection } from "./dom.js?v=3";
-import { renderBars } from "./bars.js?v=3";
+import * as L from "./lib.mjs?v=4";
+import { $, el, clear, hideSection } from "./dom.js?v=4";
+import { renderBars } from "./bars.js?v=4";
 
 /* ── Higiene de correo ───────────────────────────────────────────── */
 const BUCKET_NOTE = { "gub.uy": " · Estado", "edu.uy": " · educación" };

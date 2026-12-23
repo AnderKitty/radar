@@ -2,12 +2,12 @@
    (solo agregados) y renderiza el sitio. Vanilla, sin build. Todo número
    sale de los JSON; la lógica pura vive en lib.mjs y normalize.mjs, y cada
    sección en render-*.js y evolution.js. */
-import * as L from "./lib.mjs?v=3";
-import { $, hideSection, setAll } from "./dom.js?v=3";
-import { dataUrls, todayISO, isLocal, devWarn, checkRenderedText } from "./dev.js?v=3";
-import { renderHero, renderMap, renderCriticality, renderFunnel, renderPanorama, renderTransparency } from "./render-stats.js?v=3";
-import { renderEvolution } from "./evolution.js?v=3";
-import { renderHygiene, renderHygieneMissing, renderRegistry } from "./render-extra.js?v=3";
+import * as L from "./lib.mjs?v=4";
+import { $, hideSection, setAll } from "./dom.js?v=4";
+import { dataUrls, todayISO, isLocal, devWarn, checkRenderedText } from "./dev.js?v=4";
+import { renderHero, renderMap, renderCriticality, renderFunnel, renderPanorama, renderTransparency } from "./render-stats.js?v=4";
+import { renderEvolution } from "./evolution.js?v=4";
+import { renderHygiene, renderHygieneMissing, renderRegistry } from "./render-extra.js?v=4";
 
 const DATA_SECTIONS = ["numeros", "evolucion", "panorama", "transparencia"];
 
@@ -43,7 +43,7 @@ function initNav() {
 
 /* ── Carga ───────────────────────────────────────────────────────── */
 async function getJSON(url) {
-  const r = await fetch(url, { cache: "no-store" });
+  const r = await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.json();
 }

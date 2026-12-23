@@ -24,9 +24,7 @@
 <meta name="twitter:title" content="Ciberseguridad en Uruguay: qué está expuesto en internet · Zarpa">
 <meta name="twitter:description" content="Observatorio abierto de ciberseguridad de Uruguay: qué cámaras, routers, bases de datos y servicios quedan accesibles desde internet. Solo estadísticas agregadas, nunca IPs ni datos de un equipo.">
 <meta name="twitter:image" content="https://radar.anderkitty.com/og.png?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,7 +49,7 @@
     {
       "@type": "Dataset",
       "name": "Exposición de Uruguay en internet: estadísticas agregadas",
-      "description": "Conteos agregados a nivel país de los activos de Uruguay accesibles desde internet, por criticidad, tipo de dispositivo, marca, operador, puerto, departamento y estado de autenticación, con su evolución entre barridos, más la higiene de correo (SPF y DMARC) de los dominios .uy. Medición pasiva. No incluye IPs, nombres de host ni datos de un equipo concreto.",
+      "description": "Conteos agregados a nivel país de los activos de Uruguay accesibles desde internet, por criticidad, tipo de dispositivo, marca, operador, puerto, departamento y estado de autenticación, con su evolución entre barridos, más la higiene de correo (SPF y DMARC) de los dominios .uy. Medición activa de solo lectura, sin probar contraseñas. Los conteos por departamento son estimados. No incluye IPs, nombres de host ni datos de un equipo concreto.",
       "url": "https://radar.anderkitty.com/",
       "keywords": ["ciberseguridad", "Uruguay", "exposición en internet", "dispositivos expuestos", "cámaras IP", "IoT", "bases de datos expuestas", "SPF", "DMARC", "OSINT", "datos abiertos"],
       "inLanguage": "es",
@@ -70,7 +68,16 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="modulepreload" href="lib.mjs?v=4">
+<link rel="modulepreload" href="normalize.mjs?v=4">
+<link rel="modulepreload" href="dom.js?v=4">
+<link rel="modulepreload" href="dev.js?v=4">
+<link rel="modulepreload" href="bars.js?v=4">
+<link rel="modulepreload" href="render-stats.js?v=4">
+<link rel="modulepreload" href="render-extra.js?v=4">
+<link rel="modulepreload" href="evolution.js?v=4">
+<link rel="modulepreload" href="geo/uy-departments.js?v=2">
 </head>
 <body>
 <a href="#numeros" class="skip">Saltar a los números</a>
@@ -113,25 +120,24 @@
   <div class="wrap hero-grid">
     <div class="hero-map">
       <p class="map-hint" aria-hidden="true">Tocá un departamento</p>
-      <svg id="uy-map" viewBox="0 0 600 651.3" role="img" aria-label="Mapa de Uruguay por departamento, coloreado según el porcentaje de activos"></svg>
-      <p class="map-readout" id="map-readout" role="status" aria-live="polite">&nbsp;</p>
+      <svg id="uy-map" viewBox="0 0 600 651.3" role="img" aria-label="Mapa de Uruguay por departamento, coloreado según la cantidad estimada de activos"></svg>
+      <div class="map-readout" id="map-readout" role="status" aria-live="polite"></div>
       <div class="legend" aria-label="Leyenda del mapa">
         <span>menos</span>
         <span class="legend-sw" aria-hidden="true"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i></span>
         <span>más</span>
       </div>
-      <p class="fine">% de activos por departamento (escala log.). Ubicación aproximada por GeoIP, nunca la de un equipo.</p>
+      <p class="fine"><strong>Son números estimados, no un conteo exacto.</strong> El departamento se deduce de la dirección de internet (GeoIP) y puede fallar: una conexión de un departamento puede figurar en otro. Sirven para tener una idea de la escala. Un activo es una dirección con algún servicio accesible, no un equipo ni una vulnerabilidad.</p>
     </div>
     <div class="hero-text">
       <p class="eyebrow c-mint">Observatorio de internet del Uruguay</p>
       <h1>Cuánto de Uruguay está <span class="accent">expuesto</span> en internet</h1>
-      <p class="lede">Cámaras, routers, bases de datos y paneles de todo el país quedan accesibles desde internet. Zarpa lo mide de forma <strong>pasiva</strong> y publica solo <strong>estadísticas agregadas</strong>: nunca una IP ni datos de un equipo puntual. No solo observamos Internet: entendemos cómo evoluciona.</p>
+      <p class="lede">Cámaras, routers, bases de datos y paneles de todo el país quedan accesibles desde internet. Zarpa lo mide con un <strong>escaneo de solo lectura</strong>, sin probar contraseñas ni entrar a ningún equipo, y publica solo <strong>estadísticas agregadas</strong>: nunca una IP ni datos de un equipo puntual. No solo observamos Internet: entendemos cómo evoluciona.</p>
       <dl class="hero-kpis">
-        <div><dt>IP analizadas por ciclo</dt><dd class="kpi-n" id="kpi-ips">Sin dato</dd></div>
         <div><dt>activos con puertos abiertos</dt><dd class="kpi-n c-mint" id="kpi-total">—</dd></div>
         <div><dt>accesibles sin autenticación</dt><dd class="kpi-n c-coral" id="kpi-exposed">—</dd></div>
       </dl>
-      <p class="fine">La cantidad de IP analizadas no está en los datos publicados; antes se mostraba un valor fijo y lo retiramos. Un activo es una dirección con al menos un servicio accesible, no un dispositivo físico.</p>
+      <p class="fine">Un activo es una dirección con al menos un servicio accesible, no un dispositivo físico.</p>
       <p class="fine" id="updated-line" hidden></p>
       <div class="hero-btns">
         <a href="#numeros" class="btn btn-primary">Ver los números</a>
@@ -233,8 +239,8 @@
     </div>
     <div class="unk"><p class="unk-n" id="unk-auth">—</p><p>de los activos sin estado de autenticación determinado. Toda cifra de exposición es un piso.</p></div>
     <div class="unk"><p class="unk-n unk-none" id="unk-honey">Sin dato</p><p id="unk-honey-text">Segmentos /24 e IP agregadas con patrones de aceptación generalizada de conexiones. No son honeypots ni equipos confirmados.</p>
-      <div class="unk-more"><p class="fine" id="unk-classes" hidden></p><p class="fine">IP analizadas por ciclo: Sin dato (no está en los datos publicados).</p></div></div>
-    <div class="unk"><p class="unk-n" id="unk-dept">—</p><p>activos sin departamento asignado; el resto, por GeoIP aproximado.</p></div>
+      <div class="unk-more"><p class="fine" id="unk-classes" hidden></p></div></div>
+    <div class="unk"><p class="unk-n" id="unk-dept">—</p><p>activos sin departamento asignado; el resto es una estimación por GeoIP.</p></div>
   </div>
 </section>
 
@@ -242,8 +248,8 @@
 <section id="alcance">
   <div class="wrap">
     <p class="eyebrow c-mint">Qué hace y qué no</p>
-    <h2>Reconocimiento pasivo, nunca acceso</h2>
-    <p class="section-lede">Zarpa observa lo que los propios servicios publican de cara a internet, igual que buscadores como Shodan o Censys. Nunca entra a ningún sistema.</p>
+    <h2>Escaneo de solo lectura, nunca acceso</h2>
+    <p class="section-lede">Zarpa se conecta a direcciones públicas y lee lo que los propios servicios muestran de cara a internet, igual que buscadores como Shodan o Censys. Nunca entra a ningún sistema.</p>
     <div class="grid2 scope">
       <div class="card"><h3 class="c-mint">Sí hace</h3>
         <ul>
@@ -291,7 +297,7 @@
       <li class="c-coral">Solo&nbsp;agregados</li>
     </ol>
     <div class="cols4 tech">
-      <article><h3 class="c-sky">Reconocimiento pasivo</h3><p>Se conecta a puertos conocidos, lee banners y hace pruebas de protocolo (S7, Modbus, RTSP, MQTT, Redis, bases de datos, Docker). Para RTSP solo marca “sin autenticación” si OPTIONS y DESCRIBE responden sin 401.</p></article>
+      <article><h3 class="c-sky">Escaneo de solo lectura</h3><p>Se conecta a puertos conocidos, lee banners y hace pruebas de protocolo (S7, Modbus, RTSP, MQTT, Redis, bases de datos, Docker). Para RTSP solo marca “sin autenticación” si OPTIONS y DESCRIBE responden sin 401.</p></article>
       <article><h3 class="c-lilac">Clasificación por criticidad</h3><p>Un motor de reglas ordena cada hallazgo de INFO a CRITICAL y deriva el estado de autenticación y un nivel de confianza, con verificaciones que evitan falsos positivos.</p></article>
       <article><h3 class="c-amber">Fingerprint + CVE por versión</h3><p>La versión publicada se cruza contra una tabla versión → CVE. El resultado queda como inferido, nunca explotado.</p></article>
       <article><h3 class="c-coral">Solo agregados salen a la web</h3><p>Un generador produce stats.json con conteos. Un test automático falla si se filtra una IP, hostname, banner o coordenada.</p></article>
@@ -318,7 +324,7 @@
       <details open><summary>¿Zarpa entró a mi cámara o servidor?</summary><p>No. Zarpa solo mira si un puerto responde y lee lo que el propio equipo publica. Nunca prueba contraseñas ni ingresa a ningún sistema.</p></details>
       <details><summary>¿Aparece mi dirección IP en el sitio?</summary><p>No. La web publica únicamente números agregados a nivel país. No hay direcciones IP, nombres de host ni ubicaciones exactas en ninguna parte.</p></details>
       <details><summary>Tengo un equipo expuesto, ¿cómo lo cierro?</summary><p>Cambiá las credenciales por defecto, cerrá los puertos que no necesites de cara a internet, poné los paneles de administración detrás de VPN y mantené el firmware actualizado. Ante la duda, consultá a tu proveedor o reportalo al CERTuy (cert@cert.uy).</p></details>
-      <details><summary>¿Es lo mismo que Shodan o Censys?</summary><p>La técnica es la misma (reconocimiento pasivo de servicios públicos), pero Zarpa está enfocado en Uruguay y publica solo estadísticas agregadas, no un buscador de equipos.</p></details>
+      <details><summary>¿Es lo mismo que Shodan o Censys?</summary><p>La técnica es parecida (escaneo activo de servicios públicos, de solo lectura), pero Zarpa está enfocado en Uruguay y publica solo estadísticas agregadas, no un buscador de equipos.</p></details>
     </div>
   </div>
 </section>
@@ -334,6 +340,6 @@
 </footer>
 
 <script src="registry.js?v=2"></script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

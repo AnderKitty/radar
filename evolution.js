@@ -1,7 +1,7 @@
 /* Sección Evolución: gráfico de activos y críticos, y KPIs narrativos.
    Hasta 90 filas el gráfico es diario; con más, una barra por semana ISO. */
-import * as L from "./lib.mjs?v=3";
-import { $, el, svg, clear, hideSection } from "./dom.js?v=3";
+import * as L from "./lib.mjs?v=4";
+import { $, el, svg, clear, hideSection } from "./dom.js?v=4";
 
 const ANNOT_ROW = 15;
 const CHART = { W: 1000, H: 310, left: 62, right: 8, top: 44, base: 214, maxGridLines: 8 };

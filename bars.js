@@ -1,6 +1,6 @@
 /* Barras horizontales con el valor en texto. */
-import * as L from "./lib.mjs?v=3";
-import { $, el, clear } from "./dom.js?v=3";
+import * as L from "./lib.mjs?v=4";
+import { $, el, clear } from "./dom.js?v=4";
 
 export const PALETTE = ["lilac", "sky", "mint", "amber", "coral"];
 export const MIN_BAR_RATIO = 0.012;

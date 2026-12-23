@@ -1,10 +1,10 @@
 /* Secciones que salen de stats.json (ya normalizado por lib.normalizeStats).
    Todo valor ausente se muestra como "Sin dato", nunca como 0 ni vacío. */
-import * as L from "./lib.mjs?v=3";
+import * as L from "./lib.mjs?v=4";
 import { UY_DEPARTMENTS } from "./geo/uy-departments.js?v=2";
-import { $, el, svg, setAll, clear } from "./dom.js?v=3";
-import { devWarn } from "./dev.js?v=3";
-import { barRow, renderBars, MIN_BAR_RATIO } from "./bars.js?v=3";
+import { $, el, svg, setAll, clear } from "./dom.js?v=4";
+import { devWarn } from "./dev.js?v=4";
+import { barRow, renderBars, MIN_BAR_RATIO } from "./bars.js?v=4";
 
 /* Etiqueta de una clave; si la web no la conoce, avisa (solo en localhost). */
 function labelOf(kind, key, known) {
@@ -22,47 +22,69 @@ export function renderHero(d) {
   setAll(".js-scan-date-long", L.fmtDateLong(d.scan_date));
 }
 
+/* Cantidad estimada: siempre con "≈", porque el departamento sale de GeoIP. */
+const approx = (n) => `≈ ${L.fmtInt(n)}`;
+const deptLabel = (row) => `${row.name}: ${approx(row.count)} activos (estimado)`;
+
+/* Elegir (clic, toque o teclado) deja fijo el departamento; pasar el mouse
+   solo lo muestra un momento y después vuelve al elegido. */
 export function renderMap(d) {
   const rows = L.mapScale(d.by_department, d.total_devices);
   const byName = new Map(rows.map((r) => [L.normalizeName(r.name), r]));
   const map = clear($("#uy-map"));
-  const readout = $("#map-readout");
   const pathOf = new Map();
-  const defaultRow = rows[0];
+  const chipOf = new Map();
+  let selected = null;
+  let active = null;
 
-  const show = (row) => {
-    pathOf.forEach((p) => p.classList.remove("is-active"));
-    const target = row && pathOf.get(L.normalizeName(row.name));
-    if (target) { target.classList.add("is-active"); map.append(target); }
-    readout.textContent = row ? `${row.name} · ${L.fmtPct(row.pct)} de los activos` : (rows.length ? "" : L.NO_DATA);
+  const show = (row, name = row?.name) => {
+    if (active) active.classList.remove("is-active");
+    active = name ? pathOf.get(L.normalizeName(name)) ?? null : null;
+    if (active) { active.classList.add("is-active"); if (map.lastChild !== active) map.append(active); }
+    renderReadout(name ?? null, row, rows);
+  };
+  const restore = () => show(selected?.row ?? null, selected?.name);
+  const select = (row, name) => {
+    selected = { row, name };
+    chipOf.forEach((b, r) => b.setAttribute("aria-pressed", String(r === row)));
+    show(row, name);
   };
 
   for (const dep of UY_DEPARTMENTS) {
-    const row = byName.get(L.normalizeName(dep.name));
+    const row = byName.get(L.normalizeName(dep.name)) ?? null;
     const p = svg("path", { d: dep.path, class: `dept m${row ? row.level : 0}${row ? "" : " dept-empty"}` });
-    p.append(svg("title", {}, row ? `${dep.name}: ${L.fmtPct(row.pct)} de los activos` : `${dep.name}: sin datos`));
-    p.addEventListener("mouseenter", () => show(row || null));
+    p.append(svg("title", {}, row ? deptLabel(row) : `${dep.name}: ${L.NO_DATA}`));
+    p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(row, dep.name); });
+    p.addEventListener("click", () => select(row, dep.name));
     pathOf.set(L.normalizeName(dep.name), p);
     map.append(p);
   }
-  map.addEventListener("mouseleave", () => show(defaultRow));
-  show(defaultRow);
-  renderChips(rows, show, defaultRow);
+  map.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") restore(); });
+  renderChips(rows, select, chipOf);
+  show(null);
 }
 
-function renderChips(rows, show, defaultRow) {
+function renderReadout(name, row, rows) {
+  const host = clear($("#map-readout"));
+  if (rows.length === 0) { host.append(el("p", "readout-name", L.NO_DATA)); return; }
+  if (!name) { host.append(el("p", "readout-name", "Elegí tu departamento para ver sus números.")); return; }
+  host.append(el("p", "readout-name", name));
+  if (!row) { host.append(el("p", "readout-rank", L.NO_DATA)); return; }
+  const n = el("p", "readout-n", approx(row.count));
+  n.append(" ", el("span", null, "activos (estimado)"));
+  host.append(n, el("p", "readout-rank", `Puesto ${rows.indexOf(row) + 1} de ${rows.length} por cantidad`));
+}
+
+function renderChips(rows, select, chipOf) {
   const ul = clear($("#dept-chips"));
   for (const r of rows) {
     const b = el("button", "chip");
     b.type = "button";
-    b.setAttribute("aria-label", `${r.name}: ${L.fmtPct(r.pct)} de los activos`);
-    b.append(el("span", "chip-name", r.name), " ", el("span", "chip-pct", L.fmtPct(r.pct)));
-    const on = () => show(r);
-    b.addEventListener("mouseenter", on);
-    b.addEventListener("focus", on);
-    b.addEventListener("click", on);
-    b.addEventListener("mouseleave", () => show(defaultRow));
-    b.addEventListener("blur", () => show(defaultRow));
+    b.setAttribute("aria-label", deptLabel(r));
+    b.setAttribute("aria-pressed", "false");
+    b.append(el("span", "chip-name", r.name), " ", el("span", "chip-n", approx(r.count)));
+    b.addEventListener("click", () => select(r, r.name));
+    chipOf.set(r, b);
     const li = el("li");
     li.append(b);
     ul.append(li);
@@ -122,7 +144,6 @@ export function renderFunnel(d) {
   const share = (p) => (p === null ? "" : ` (${L.fmtPct(p, 0)})`);
   const frac = (p) => (p === null ? null : p / 100);
   const steps = [
-    { n: L.NO_DATA, label: "IP analizadas por ciclo", hatch: true, none: true },
     { n: L.fmtIntN(f.total), label: "activos que responden", ratio: f.total === null ? null : 1, color: "mint" },
     { n: L.fmtIntN(f.known), label: `con autenticación conocida${share(f.knownPct)}`, ratio: frac(f.knownPct), color: "sky", hatchRest: true },
     { n: L.fmtIntN(f.noKey), label: "responden sin pedir clave", ratio: frac(f.noKeyPct), color: "amber" },
@@ -131,9 +152,9 @@ export function renderFunnel(d) {
   for (const s of steps) {
     const li = el("li", "funnel-step");
     const missing = s.ratio === null || s.ratio === undefined;
-    li.append(el("p", `funnel-n${s.none || s.n === L.NO_DATA ? " is-none" : ""}`, s.n));
-    const track = el("span", `bar-track${s.hatchRest || s.hatch || missing ? " hatch" : ""}`);
-    if (!s.hatch && !missing) {
+    li.append(el("p", `funnel-n${s.n === L.NO_DATA ? " is-none" : ""}`, s.n));
+    const track = el("span", `bar-track${s.hatchRest || missing ? " hatch" : ""}`);
+    if (!missing) {
       const fill = el("i", `fill c-bg-${s.color}`);
       fill.style.width = (Math.max(s.ratio, MIN_BAR_RATIO) * 100).toFixed(2) + "%";
       track.append(fill);

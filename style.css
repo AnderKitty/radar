@@ -1,3 +1,4 @@
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/montserrat-latin.woff2") format("woff2"); }
 /* Zarpa — sitio público. Tema oscuro con bandas de color por sección.
    Vanilla CSS; sin build. Contraste de texto verificado WCAG AA. */
 :root {
@@ -53,11 +54,13 @@ h3 { font-size: 1.1rem; line-height: 1.35; font-weight: 600; }
 .section-lede { color: var(--ink-2); font-size: 1.1rem; max-width: 62ch; }
 .fine { font-size: .85rem; color: var(--ink-3); line-height: 1.6; margin-top: 10px; }
 section { padding: 88px 0; }
+/* Lo que está fuera de pantalla no se dibuja hasta que hace falta. */
+main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 .band { background: var(--bg); }
 .band-wine { background: var(--wine); } .band-indigo { background: var(--indigo); } .band-teal { background: var(--teal); }
 
 /* nav */
-.nav { position: sticky; top: 0; z-index: 50; background: rgba(27, 39, 54, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
 .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .logo-z { font-weight: 500; letter-spacing: .32em; font-size: 1.15rem; }
@@ -85,21 +88,25 @@ section { padding: 88px 0; }
 .hero-map { position: relative; max-width: 560px; justify-self: start; width: 100%; }
 .map-hint { position: absolute; top: 28px; right: 8%; font-size: .75rem; color: var(--ink-3); }
 #uy-map { width: 100%; height: auto; display: block; }
-.dept { stroke: var(--bg); stroke-width: 1.4; transition: filter .15s, stroke .15s; cursor: pointer; }
+.dept { stroke: var(--bg); stroke-width: 1.4; cursor: pointer; }
 .dept.m0 { fill: var(--m0); } .dept.m1 { fill: var(--m1); } .dept.m2 { fill: var(--m2); } .dept.m3 { fill: var(--m3); }
-.dept.is-active { stroke: #fff; stroke-width: 3; filter: brightness(1.35); }
-.map-readout { min-height: 3.2em; margin-top: 8px; font-size: .95rem; font-weight: 600; }
+.dept.is-active { stroke: #fff; stroke-width: 4; }
+.map-readout { min-height: 6.6rem; margin-top: 8px; }
+.readout-name { font-weight: 600; }
+.readout-n { font-size: 2rem; line-height: 1.2; font-weight: 600; color: var(--mint); font-variant-numeric: tabular-nums; }
+.readout-n span { font-size: .95rem; color: var(--ink-2); font-weight: 500; }
+.readout-rank { font-size: .9rem; color: var(--ink-2); }
 .legend { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--ink-2); margin-top: 6px; }
 .legend-sw { display: inline-flex; gap: 3px; }
 .legend-sw i { width: 26px; height: 10px; border-radius: 3px; }
 .legend-sw .m0 { background: var(--m0); } .legend-sw .m1 { background: var(--m1); } .legend-sw .m2 { background: var(--m2); } .legend-sw .m3 { background: var(--m3); }
 .lede { color: var(--ink-2); font-size: 1.1rem; margin: 22px 0 28px; max-width: 54ch; }
 .lede strong { color: var(--ink); font-weight: 600; }
-.hero-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.hero-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .hero-kpis > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; min-width: 0; }
 .hero-kpis dt { font-size: .88rem; color: var(--ink-2); line-height: 1.4; }
 .kpi-n { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
-#kpi-ips, .unk-none { color: var(--ink-3); }
+.unk-none { color: var(--ink-3); }
 .hero-text .fine { margin-top: 20px; }
 .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; white-space: nowrap; font-size: .98rem; }
@@ -109,7 +116,8 @@ section { padding: 88px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { font: inherit; font-size: .92rem; color: var(--ink); background: var(--card-2); border: 1px solid transparent; border-radius: 999px; padding: 8px 18px; cursor: pointer; white-space: nowrap; }
 .chip:hover, .chip:focus-visible { border-color: var(--mint); background: #33475f; }
-.chip-pct { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { border-color: var(--mint); background: #33475f; }
+.chip-n { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
 /* números */
 .critbar { display: flex; gap: 3px; height: 16px; border-radius: 999px; overflow: hidden; margin: 34px 0 22px; }
@@ -124,7 +132,7 @@ section { padding: 88px 0; }
 .crit-persist { font-size: .88rem; margin-top: 8px; font-weight: 500; }
 .crit-desc { font-size: .95rem; color: var(--ink-2); margin-top: 14px; }
 .funnel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; margin: 56px 0 24px; }
-.funnel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 .funnel-n { font-size: 1.9rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .funnel-n.is-none { color: var(--ink-3); }
 .funnel .bar-track { display: block; margin: 8px 0 10px; height: 6px; border-radius: 99px; background: transparent; }
@@ -257,7 +265,7 @@ section { padding: 88px 0; }
 /* responsive */
 @media (max-width: 1100px) {
   .crit-cards, .cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .funnel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .transp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cols4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
