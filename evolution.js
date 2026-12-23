@@ -1,7 +1,7 @@
 /* Sección Evolución: gráfico de activos y críticos, y KPIs narrativos.
    Hasta 90 filas el gráfico es diario; con más, una barra por semana ISO. */
-import * as L from "./lib.mjs?v=4";
-import { $, el, svg, clear, hideSection } from "./dom.js?v=4";
+import * as L from "./lib.mjs?v=6";
+import { $, el, svg, clear, hideSection } from "./dom.js?v=6";
 
 const ANNOT_ROW = 15;
 const CHART = { W: 1000, H: 310, left: 62, right: 8, top: 44, base: 214, maxGridLines: 8 };
@@ -52,12 +52,20 @@ function chartGeometry(rows) {
   };
 }
 
+/* Con un período sin barridos, el resumen no enfrenta el primer valor con el último. */
+function chartLabel({ rows, weekly }) {
+  const first = rows[0], last = rows[rows.length - 1];
+  const what = `Activos por ${weekly ? "semana" : "barrido"}`;
+  const range = L.findGaps(rows, L.MAX_COMPARABLE_GAP_DAYS).length
+    ? ` entre el ${L.fmtDateShort(first.date)} y el ${L.fmtDateShort(last.date)}, con un período sin barridos`
+    : `: de ${L.fmtInt(first.total)} el ${L.fmtDateShort(first.date)} a ${L.fmtInt(last.total)} el ${L.fmtDateShort(last.date)}`;
+  return `${what}${range}. Los puntos marcan los críticos.`;
+}
+
 function drawEvoChart(host, series, annots) {
   const rows = series.rows;
   const g = chartGeometry(rows);
-  const first = rows[0], last = rows[rows.length - 1];
-  const s = svg("svg", { viewBox: `0 0 ${g.W} ${g.H}`, class: "evo-svg", role: "img",
-    "aria-label": `Activos por ${series.weekly ? "semana" : "barrido"}: de ${L.fmtInt(first.total)} el ${L.fmtDateShort(first.date)} a ${L.fmtInt(last.total)} el ${L.fmtDateShort(last.date)}. Los puntos marcan los críticos.` });
+  const s = svg("svg", { viewBox: `0 0 ${g.W} ${g.H}`, class: "evo-svg", role: "img", "aria-label": chartLabel(series) });
   for (let v = g.floor + g.unit; v <= g.ceil; v += g.unit) {
     s.append(svg("line", { x1: g.left, x2: g.W - 8, y1: g.y(v), y2: g.y(v), class: "grid" }));
     s.append(svg("text", { x: g.left - 10, y: g.y(v) + 4, class: "axis", "text-anchor": "end" }, axisLabel(v)));

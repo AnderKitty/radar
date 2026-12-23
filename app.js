@@ -2,12 +2,13 @@
    (solo agregados) y renderiza el sitio. Vanilla, sin build. Todo número
    sale de los JSON; la lógica pura vive en lib.mjs y normalize.mjs, y cada
    sección en render-*.js y evolution.js. */
-import * as L from "./lib.mjs?v=4";
-import { $, hideSection, setAll } from "./dom.js?v=4";
-import { dataUrls, todayISO, isLocal, devWarn, checkRenderedText } from "./dev.js?v=4";
-import { renderHero, renderMap, renderCriticality, renderFunnel, renderPanorama, renderTransparency } from "./render-stats.js?v=5";
-import { renderEvolution } from "./evolution.js?v=4";
-import { renderHygiene, renderHygieneMissing, renderRegistry } from "./render-extra.js?v=4";
+import * as L from "./lib.mjs?v=6";
+import { $, el, hideSection, fillFacts } from "./dom.js?v=6";
+import { facts } from "./facts.mjs?v=6";
+import { dataUrls, todayISO, isLocal, devWarn, checkRenderedText } from "./dev.js?v=6";
+import { renderHero, renderMap, renderCriticality, renderFunnel, renderPanorama, renderTransparency } from "./render-stats.js?v=6";
+import { renderEvolution } from "./evolution.js?v=6";
+import { renderHygiene, renderHygieneMissing, renderRegistry } from "./render-extra.js?v=6";
 
 const DATA_SECTIONS = ["numeros", "evolucion", "panorama", "transparencia"];
 
@@ -48,10 +49,33 @@ async function getJSON(url) {
   return r.json();
 }
 
+/* ── Avisos: solo existen en la página cuando corresponden ───────── */
+function showStaleNotice(dateText) {
+  const box = el("div", "notice");
+  box.id = "stale-notice";
+  box.setAttribute("role", "status");
+  const dot = el("span", "notice-dot");
+  dot.setAttribute("aria-hidden", "true");
+  const text = el("p");
+  text.append(el("b", null, "Barridos en pausa"), " · los datos son del último barrido, el ",
+    el("span", "js-scan-date-long", dateText), ", y se mantienen como referencia.");
+  const inner = el("div", "wrap notice-in");
+  inner.append(dot, text);
+  box.append(inner);
+  $("#top").prepend(box);
+}
+
+function showLoadNotice() {
+  const box = el("div", "wrap", "No pudimos cargar los datos del último barrido. Probá recargar en un rato.");
+  box.id = "load-error";
+  box.setAttribute("role", "alert");
+  $("#top .hero").before(box);
+}
+
 /* Frescura: aviso de pausa si los datos son viejos; si no, "Actualizado el …". */
 function renderFreshness(d) {
   const stale = L.isStale(d.scan_date, todayISO());
-  $("#stale-notice").hidden = !stale;
+  if (stale) showStaleNotice(L.fmtDateLong(d.scan_date));
   const line = $("#updated-line");
   line.hidden = stale;
   line.textContent = d.scan_date ? `Actualizado el ${L.fmtDateLong(d.scan_date)}` : `Fecha del último barrido: ${L.NO_DATA}`;
@@ -72,11 +96,10 @@ function renderStats(d) {
 /* Sin stats válidos no mostramos una página a medias: solo el aviso. */
 function showLoadError(error) {
   console.error("[zarpa]", error);
-  $("#load-error").hidden = false;
-  $("#stale-notice").hidden = true;
+  $("#stale-notice")?.remove();
+  showLoadNotice();
   DATA_SECTIONS.forEach(hideSection);
   document.querySelectorAll(".hero-map, .hero-kpis, .explore, #updated-line").forEach((n) => { n.hidden = true; });
-  setAll(".js-scan-date-long", L.NO_DATA);
 }
 
 async function loadStats(url) {
@@ -84,17 +107,32 @@ async function loadStats(url) {
     const d = L.normalizeStats(await getJSON(url));
     if (!d) throw new Error(`${url}: formato inesperado`);
     renderStats(d);
+    return d;
   } catch (e) {
     showLoadError(e);
+    return null;
   }
 }
 
 async function loadHygiene(url) {
   try {
-    renderHygiene(await getJSON(url));
+    const raw = await getJSON(url);
+    renderHygiene(raw);
+    return L.normalizeHygiene(raw);
   } catch (e) {
     console.warn("[zarpa]", e.message);
     renderHygieneMissing();
+    return null;
+  }
+}
+
+/* Las mismas frases que escribe el generador, recalculadas con los JSON vigentes. */
+function renderFacts([stats, hygiene]) {
+  try {
+    fillFacts(facts(stats, hygiene));
+  } catch (e) {
+    console.error("[zarpa]", e);
+    fillFacts({});
   }
 }
 
@@ -109,5 +147,6 @@ async function loadRegistry(url) {
 
 initNav();
 const urls = dataUrls();
-Promise.all([loadStats(urls.stats), loadHygiene(urls.hygiene), loadRegistry("public-registry.json")])
+const data = Promise.all([loadStats(urls.stats), loadHygiene(urls.hygiene)]).then(renderFacts);
+Promise.all([data, loadRegistry("public-registry.json")])
   .then(() => { if (isLocal) checkRenderedText(); });

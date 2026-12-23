@@ -1,2 +1,5 @@
+# Sitio generado por build.mjs
+dist/
+
 # statsgen mantiene su estado acá; no va al sitio público (ya está embebido en stats.json)
 history.json

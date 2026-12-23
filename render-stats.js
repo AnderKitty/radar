@@ -1,10 +1,10 @@
 /* Secciones que salen de stats.json (ya normalizado por lib.normalizeStats).
    Todo valor ausente se muestra como "Sin dato", nunca como 0 ni vacío. */
-import * as L from "./lib.mjs?v=4";
-import { UY_DEPARTMENTS } from "./geo/uy-departments.js?v=2";
-import { $, el, svg, setAll, clear } from "./dom.js?v=4";
-import { devWarn } from "./dev.js?v=4";
-import { barRow, renderBars, MIN_BAR_RATIO } from "./bars.js?v=4";
+import * as L from "./lib.mjs?v=6";
+import { UY_DEPARTMENTS } from "./geo/uy-departments.js?v=6";
+import { $, el, svg, setAll, clear } from "./dom.js?v=6";
+import { devWarn } from "./dev.js?v=6";
+import { barRow, renderBars, MIN_BAR_RATIO } from "./bars.js?v=6";
 
 /* Etiqueta de una clave; si la web no la conoce, avisa (solo en localhost). */
 function labelOf(kind, key, known) {
@@ -116,7 +116,7 @@ function renderChips(rows, select, chipOf) {
 
 /* ── Los números ─────────────────────────────────────────────────── */
 const CRIT_META = [
-  { lv: "CRITICAL", name: "Crítico", color: "coral", desc: "Servicios accesibles sin autenticación: cámaras, bases de datos, control industrial." },
+  { lv: "CRITICAL", name: "Crítico", color: "coral", desc: "El nivel más alto de nuestras reglas: por ejemplo, video o control que responde sin clave, o versiones con fallas graves conocidas. No es un riesgo confirmado." },
   { lv: "HIGH", name: "Alto", color: "amber", desc: "Paneles de administración, accesos remotos y bases protegidas pero expuestas." },
   { lv: "MEDIUM", name: "Medio", color: "sky", desc: "Routers, servidores web e impresoras identificados en la red pública." },
   { lv: "LOW", name: "Bajo", color: "mint", desc: "Hosts con algún puerto abierto, sin riesgo adicional detectado." },
@@ -166,11 +166,13 @@ export function renderFunnel(d) {
   const host = clear($("#funnel"));
   const share = (p) => (p === null ? "" : ` (${L.fmtPct(p, 0)})`);
   const frac = (p) => (p === null ? null : p / 100);
+  const info = d.by_auth_state?.["unauthenticated-info"] ?? 0;
+  const mostlyInfo = f.noKey !== null && info > f.noKey / 2 ? " (la mayoría solo divulga información)" : "";
   const steps = [
     { n: L.fmtIntN(f.total), label: "activos que responden", ratio: f.total === null ? null : 1, color: "mint" },
     { n: L.fmtIntN(f.known), label: `con autenticación conocida${share(f.knownPct)}`, ratio: frac(f.knownPct), color: "sky", hatchRest: true },
-    { n: L.fmtIntN(f.noKey), label: "responden sin pedir clave", ratio: frac(f.noKeyPct), color: "amber" },
-    { n: L.fmtIntN(f.exposed), label: "exponen datos o control", ratio: frac(f.exposedPct), color: "coral" },
+    { n: L.fmtIntN(f.noKey), label: `responden sin pedir clave${mostlyInfo}`, ratio: frac(f.noKeyPct), color: "amber" },
+    { n: L.fmtIntN(f.exposed), label: "exponen datos o control sin pedir clave", ratio: frac(f.exposedPct), color: "coral" },
   ];
   for (const s of steps) {
     const li = el("li", "funnel-step");
@@ -190,7 +192,7 @@ export function renderFunnel(d) {
 
 /* ── Panorama ────────────────────────────────────────────────────── */
 const DEVICE_LABEL = {
-  CAMERA: "Cámaras y grabadores", EXPOSED_CAMERA: "Cámaras expuestas", HOST: "Hosts sin identificar",
+  CAMERA: "Posibles cámaras y grabadores", EXPOSED_CAMERA: "Posibles cámaras sin clave", HOST: "Hosts sin identificar",
   WEB_SERVER: "Servidores web", NETWORK_DEVICE: "Equipos de red", EXPOSED_DATABASE: "Bases de datos",
   ROUTER: "Routers", SERVER: "Servidores", REMOTE_ACCESS: "Acceso remoto", ADMIN_PANEL: "Paneles de admin.",
   TRANSPORT_SYSTEM: "Sistemas de transporte", IOT_DEVICE: "Internet de las cosas",
@@ -382,7 +384,7 @@ function honeypotClassLine(byClass) {
 export function renderTransparency(d) {
   const f = L.funnel(d);
   const unknownAuth = f.total !== null && f.known !== null ? L.pctN(f.total - f.known, f.total) : null;
-  setStat($("#unk-auth"), L.fmtPctN(unknownAuth));
+  setStat($("#unk-auth"), L.fmtPctN(unknownAuth, 0));
   setStat($("#unk-dept"), L.fmtIntN(L.unassigned(d)));
   const copy = acceptAllCopy(d.accept_all);
   setStat($("#unk-honey"), copy.big);

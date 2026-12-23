@@ -115,7 +115,7 @@ test("operatorRows agrupa ASN y omite registros genéricos", () => {
 
 test("exposureRows fusiona cámaras y suma el total", () => {
   const rows = L.exposureRows({ CAMERA: 3, EXPOSED_CAMERA: 38, EXPOSED_DATABASE: 15 });
-  assert.deepEqual(rows[0], { label: "Cámaras", value: 41 });
+  assert.deepEqual(rows[0], { label: "Posibles cámaras", value: 41 });
   assert.equal(rows.reduce((s, r) => s + r.value, 0), 56);
 });
 

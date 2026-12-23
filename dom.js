@@ -25,3 +25,16 @@ export function hideSection(id) {
   if (s) s.hidden = true;
   document.querySelectorAll(`.nav-menu a[href="#${id}"]`).forEach((a) => { a.hidden = true; });
 }
+
+const PLACEHOLDER = "—";
+
+/* Rellena los huecos [data-fact]. Un null nunca pisa un valor que ya venía en
+   el HTML; el hueco vacío queda en "Sin dato" (gapNote es opcional: queda vacío). */
+export function fillFacts(values, root = document) {
+  root.querySelectorAll("[data-fact]").forEach((n) => {
+    const key = n.getAttribute("data-fact");
+    const value = values[key] ?? null;
+    if (value !== null) n.textContent = value;
+    else if (n.textContent.trim() === PLACEHOLDER) n.textContent = key === "gapNote" ? "" : "Sin dato";
+  });
+}

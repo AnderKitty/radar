@@ -2,14 +2,15 @@
 // evolución, detección de huecos, escala del mapa y agrupaciones.
 // Se importan desde app.js y se testean con `node --test`.
 
-import { normalizeName, humanizeKey, labelFor, NO_DATA } from "./normalize.mjs";
-export * from "./normalize.mjs";
+import { normalizeName, humanizeKey, labelFor, NO_DATA } from "./normalize.mjs?v=6";
+export * from "./normalize.mjs?v=6";
 
 export const NBSP = " ";
 export const LEVELS = ["CRITICAL", "HIGH", "MEDIUM", "LOW"];
 const HISTORY_KEY = { CRITICAL: "critical", HIGH: "high", MEDIUM: "medium", LOW: "low" };
 const MAX_CONSECUTIVE_GAP_DAYS = 2;
 const FIRST_LAST_WEEK_DAYS = 7;
+export const MAX_COMPARABLE_GAP_DAYS = 7;
 
 /* ── Formatos es-UY (manuales: no dependen del ICU del entorno) ─── */
 const group = (digits) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -267,7 +268,9 @@ function jumpKpi(history, annots) {
   };
 }
 
+/* Con un período sin barridos en el medio no se compara lo de antes con lo de después. */
 function criticalKpi(history, annots) {
+  if (findGaps(history, MAX_COMPARABLE_GAP_DAYS).length > 0) return latestCriticalKpi(history);
   const w = criticalWeekAverages(history);
   if (!w) return null;
   const rules = annots.some((a) => a.kind === "reglas") && w.last < w.first;
@@ -275,6 +278,15 @@ function criticalKpi(history, annots) {
     big: `${fmtInt(w.first)} → ${fmtInt(w.last)}`,
     text: "promedio de críticos: primera semana vs. última." +
       (rules ? " La baja ocurre en un día: hasta revisar las reglas, no es remediación demostrada." : ""),
+  };
+}
+
+function latestCriticalKpi(history) {
+  const last = history[history.length - 1].critical;
+  if (!isNum(last)) return null;
+  return {
+    big: fmtInt(last),
+    text: "críticos en el último barrido. No los comparamos con los de antes porque hubo un período sin barridos.",
   };
 }
 
@@ -363,7 +375,7 @@ export function operatorRowsFor(stats, limit = 8) {
 }
 
 export const EXPOSURE_GROUP = {
-  CAMERA: "Cámaras", EXPOSED_CAMERA: "Cámaras", EXPOSED_DATABASE: "Bases de datos",
+  CAMERA: "Posibles cámaras", EXPOSED_CAMERA: "Posibles cámaras", EXPOSED_DATABASE: "Bases de datos",
   WEB_SERVER: "Servidores web", "ICS/SCADA": "Control industrial",
   EXPOSED_SERVICE: "Servicios varios", IOT_DEVICE: "Internet de las cosas",
   REMOTE_ACCESS: "Acceso remoto", ADMIN_PANEL: "Paneles de admin.", SERVER: "Servidores",
@@ -427,12 +439,13 @@ export function bucketRows(byBucket) {
   return ordered.map((k) => ({ key: k, ...hygieneRates(byBucket[k]) }));
 }
 
-/* Filas de la tabla de correo a partir de normalizeHygiene(): lista blanca,
-   "Otros dominios .uy" solo si suma OTHER_UY_MIN_DOMAINS o más (si no, solo
-   entra en el Total) y la fila Total. Nunca lleva el nombre de otra categoría. */
+/* Filas de la tabla de correo a partir de normalizeHygiene(): lista blanca y
+   "Otros dominios .uy", cada una solo si suma OTHER_UY_MIN_DOMAINS o más (si no,
+   solo entra en el Total) y la fila Total. Nunca lleva el nombre de otra categoría. */
 export function hygieneTable(norm) {
   if (!norm || !norm.overall) return null;
-  const rows = norm.buckets.map((b) => ({ key: b.key, ...hygieneRates(b) }));
+  const rows = norm.buckets.filter((b) => b.total >= OTHER_UY_MIN_DOMAINS)
+    .map((b) => ({ key: b.key, ...hygieneRates(b) }));
   if (norm.other && norm.other.total >= OTHER_UY_MIN_DOMAINS) {
     rows.push({ key: OTHER_UY_LABEL, ...hygieneRates(norm.other) });
   }

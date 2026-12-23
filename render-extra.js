@@ -1,15 +1,23 @@
 /* Secciones con fuente propia: higiene de correo y directorio abierto. */
-import * as L from "./lib.mjs?v=4";
-import { $, el, clear, hideSection } from "./dom.js?v=4";
-import { renderBars } from "./bars.js?v=4";
+import * as L from "./lib.mjs?v=6";
+import { $, el, clear, hideSection } from "./dom.js?v=6";
+import { renderBars } from "./bars.js?v=6";
 
 /* ── Higiene de correo ───────────────────────────────────────────── */
 const BUCKET_NOTE = { "gub.uy": " · Estado", "edu.uy": " · educación" };
 
+/* El aviso solo existe en la página cuando de verdad falló la carga. */
+function showHygieneError() {
+  if ($("#hyg-error")) return;
+  const p = el("p", "fine", "Sin dato: no pudimos cargar las mediciones de correo. El resto del sitio sigue disponible.");
+  p.id = "hyg-error";
+  $("#hyg-lede").after(p);
+}
+
 /* Sin datos (no cargó, o llegó en otro formato): la sección dice "Sin dato" y el resto sigue. */
 export function renderHygieneMissing() {
   $("#hyg-headline").textContent = L.NO_DATA;
-  $("#hyg-error").hidden = false;
+  showHygieneError();
   document.querySelectorAll("#correo .hyg-bars, #correo .table-card").forEach((n) => { n.hidden = true; });
 }
 
@@ -19,10 +27,6 @@ export function renderHygiene(raw) {
   const o = table.total;
   $("#hyg-headline").replaceChildren(
     ...(o.dmarcEnforced === null ? [L.NO_DATA] : [el("b", null, L.fmtPct(o.dmarcEnforced, 0)), " aplica DMARC"]));
-  if (o.total !== null) {
-    $("#hyg-lede").textContent = $("#hyg-lede").textContent.replace(/^(SPF y DMARC evitan[^.]*\.)[^.]*\./,
-      `$1 Medimos de forma pasiva, solo con consultas públicas de DNS, cuántos de ${L.fmtInt(o.total)} dominios los declaran y cuántos los aplican de verdad.`);
-  }
   const pair = (sel, decl, enf, nameDecl, nameEnf) => renderBars(sel, [
     { label: nameDecl, value: (decl ?? 0) / 100, valueText: L.fmtPctN(decl), color: "amber" },
     { label: nameEnf, value: (enf ?? 0) / 100, valueText: L.fmtPctN(enf), color: "mint" },

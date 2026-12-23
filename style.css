@@ -1,4 +1,6 @@
 @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/montserrat-latin.woff2") format("woff2"); }
+/* Reserva con las métricas de Montserrat: evita el salto al cambiar de fuente. */
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); ascent-override: 85.79%; descent-override: 22.25%; line-gap-override: 0%; size-adjust: 112.83%; }
 /* Zarpa — sitio público. Tema oscuro con bandas de color por sección.
    Vanilla CSS; sin build. Contraste de texto verificado WCAG AA. */
 :root {
@@ -19,7 +21,7 @@
   --teal: #173a40;
   --m0: #34536f; --m1: #2f6f8c; --m2: #3b8e9c; --m3: #6fe3c6;
   --radius: 16px;
-  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Montserrat", "Montserrat Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -56,6 +58,8 @@ h3 { font-size: 1.1rem; line-height: 1.35; font-weight: 600; }
 section { padding: 88px 0; }
 /* Lo que está fuera de pantalla no se dibuja hasta que hace falta. */
 main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+/* Va pegado al inicio: se dibuja siempre para que no salte la página. */
+#resumen { content-visibility: visible; }
 .band { background: var(--bg); }
 .band-wine { background: var(--wine); } .band-indigo { background: var(--indigo); } .band-teal { background: var(--teal); }
 
@@ -228,7 +232,7 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
 .legal p:last-child, .tech p { color: var(--ink-2); font-size: .95rem; }
 .cols4 + .fine { margin-top: 36px; }
 .pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; margin-top: 28px; }
-.pipe li { background: rgba(255,255,255,.1); border-radius: 999px; padding: 9px 22px; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+.pipe li { background: rgba(255,255,255,.08); border-radius: 999px; padding: 9px 22px; font-weight: 600; font-size: .92rem; white-space: nowrap; }
 .pipe li { position: relative; }
 .pipe li:not(:last-child)::after { content: "→"; position: absolute; right: -27px; top: 50%; transform: translateY(-50%); color: var(--ink-2); }
 .tech h3 { margin-bottom: 10px; font-size: 1.05rem; }

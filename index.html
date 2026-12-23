@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-UY">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ciberseguridad en Uruguay: qué está expuesto en internet · Zarpa</title>
-<meta name="description" content="Observatorio de ciberseguridad de Uruguay: cámaras, routers, bases de datos y servicios expuestos en internet, por departamento y operador. Solo datos agregados.">
+<meta name="description" content="Observatorio de ciberseguridad de Uruguay: posibles cámaras, routers, bases de datos y servicios expuestos en internet, por departamento. Solo datos agregados.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1b2736">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Zarpa · Kitty Labs">
 <meta property="og:url" content="https://radar.anderkitty.com/">
 <meta property="og:title" content="Ciberseguridad en Uruguay: qué está expuesto en internet · Zarpa">
-<meta property="og:description" content="Observatorio abierto de ciberseguridad de Uruguay: qué cámaras, routers, bases de datos y servicios quedan accesibles desde internet. Solo estadísticas agregadas, nunca IPs ni datos de un equipo.">
+<meta property="og:description" content="Observatorio abierto de ciberseguridad de Uruguay: qué posibles cámaras, routers, bases de datos y servicios quedan accesibles desde internet. Solo estadísticas agregadas, nunca IPs ni datos de un equipo.">
 <meta property="og:image" content="https://radar.anderkitty.com/og.png?v=4">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Zarpa — Cuánto de Uruguay está expuesto en internet. Mapa de Uruguay por departamento.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ciberseguridad en Uruguay: qué está expuesto en internet · Zarpa">
-<meta name="twitter:description" content="Observatorio abierto de ciberseguridad de Uruguay: qué cámaras, routers, bases de datos y servicios quedan accesibles desde internet. Solo estadísticas agregadas, nunca IPs ni datos de un equipo.">
+<meta name="twitter:description" content="Observatorio abierto de ciberseguridad de Uruguay: qué posibles cámaras, routers, bases de datos y servicios quedan accesibles desde internet. Solo estadísticas agregadas, nunca IPs ni datos de un equipo.">
 <meta name="twitter:image" content="https://radar.anderkitty.com/og.png?v=4">
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -48,11 +48,13 @@
     },
     {
       "@type": "Dataset",
+      "@id": "https://radar.anderkitty.com/#dataset-exposicion",
       "name": "Exposición de Uruguay en internet: estadísticas agregadas",
-      "description": "Conteos agregados a nivel país de los activos de Uruguay accesibles desde internet, por criticidad, tipo de dispositivo, marca, operador, puerto, departamento y estado de autenticación, con su evolución entre barridos, más la higiene de correo (SPF y DMARC) de los dominios .uy. Medición activa de solo lectura, sin probar contraseñas. Los conteos por departamento son estimados. No incluye IPs, nombres de host ni datos de un equipo concreto.",
+      "description": "Conteos agregados a nivel país de las direcciones de internet de Uruguay con algún servicio accesible, por criticidad, tipo de dispositivo (incluidas posibles cámaras), operador, puerto, departamento y estado de autenticación, con su evolución entre barridos. La serie tiene períodos sin barridos. Los conteos por departamento son estimados. No incluye IPs, nombres de host ni datos de un equipo concreto.",
+      "keywords": ["ciberseguridad", "Uruguay", "exposición en internet", "dispositivos expuestos", "posibles cámaras", "IoT", "bases de datos expuestas", "OSINT", "datos abiertos"],
+      "measurementTechnique": "Escaneo activo de solo lectura y no destructivo, sin probar contraseñas. El tipo de dispositivo se infiere por puertos, títulos o tecnología y el departamento se estima por GeoIP.",
       "url": "https://radar.anderkitty.com/",
-      "keywords": ["ciberseguridad", "Uruguay", "exposición en internet", "dispositivos expuestos", "cámaras IP", "IoT", "bases de datos expuestas", "SPF", "DMARC", "OSINT", "datos abiertos"],
-      "inLanguage": "es",
+      "inLanguage": "es-UY",
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/licenses/by-nc/4.0/",
       "creditText": "Fuente: Zarpa (radar.anderkitty.com)",
@@ -61,23 +63,43 @@
       "creator": { "@id": "https://radar.anderkitty.com/#org" },
       "publisher": { "@id": "https://radar.anderkitty.com/#org" },
       "distribution": [
-        { "@type": "DataDownload", "name": "stats.json", "encodingFormat": "application/json", "contentUrl": "https://radar.anderkitty.com/stats.json" },
+        { "@type": "DataDownload", "name": "stats.json", "encodingFormat": "application/json", "contentUrl": "https://radar.anderkitty.com/stats.json" }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://radar.anderkitty.com/#dataset-correo",
+      "name": "Higiene de correo en dominios .uy: SPF y DMARC",
+      "description": "Conteos agregados de los dominios .uy medidos que declaran y aplican SPF y DMARC, en total y por terminación. Son los dominios medidos, no todos los .uy.",
+      "keywords": ["SPF", "DMARC", "correo electrónico", "dominios .uy", "Uruguay", "datos abiertos"],
+      "measurementTechnique": "Consultas públicas de DNS de los registros SPF y DMARC.",
+      "url": "https://radar.anderkitty.com/",
+      "inLanguage": "es-UY",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "creditText": "Fuente: Zarpa (radar.anderkitty.com)",
+      "copyrightHolder": { "@id": "https://radar.anderkitty.com/#org" },
+      "spatialCoverage": { "@type": "Place", "name": "Uruguay" },
+      "creator": { "@id": "https://radar.anderkitty.com/#org" },
+      "publisher": { "@id": "https://radar.anderkitty.com/#org" },
+      "distribution": [
         { "@type": "DataDownload", "name": "uy_hygiene.json", "encodingFormat": "application/json", "contentUrl": "https://radar.anderkitty.com/uy_hygiene.json" }
       ]
     }
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="modulepreload" href="lib.mjs?v=4">
-<link rel="modulepreload" href="normalize.mjs?v=4">
-<link rel="modulepreload" href="dom.js?v=4">
-<link rel="modulepreload" href="dev.js?v=4">
-<link rel="modulepreload" href="bars.js?v=4">
-<link rel="modulepreload" href="render-stats.js?v=5">
-<link rel="modulepreload" href="render-extra.js?v=4">
-<link rel="modulepreload" href="evolution.js?v=4">
-<link rel="modulepreload" href="geo/uy-departments.js?v=2">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="modulepreload" href="lib.mjs?v=6">
+<link rel="modulepreload" href="normalize.mjs?v=6">
+<link rel="modulepreload" href="facts.mjs?v=6">
+<link rel="modulepreload" href="dom.js?v=6">
+<link rel="modulepreload" href="dev.js?v=6">
+<link rel="modulepreload" href="bars.js?v=6">
+<link rel="modulepreload" href="render-stats.js?v=6">
+<link rel="modulepreload" href="render-extra.js?v=6">
+<link rel="modulepreload" href="evolution.js?v=6">
+<link rel="modulepreload" href="geo/uy-departments.js?v=6">
 </head>
 <body>
 <a href="#numeros" class="skip">Saltar a los números</a>
@@ -105,16 +127,6 @@
 </header>
 
 <main id="top">
-<!-- ══ AVISO ══ -->
-<div class="notice" id="stale-notice" role="status" hidden>
-  <div class="wrap notice-in">
-    <span class="notice-dot" aria-hidden="true"></span>
-    <p><b>Barridos en pausa</b> · los datos son del último barrido, el <span class="js-scan-date-long">—</span>, y se mantienen como referencia.</p>
-  </div>
-</div>
-
-<div id="load-error" class="wrap" role="alert" hidden>No pudimos cargar los datos del último barrido. Probá recargar en un rato.</div>
-
 <!-- ══ HERO ══ -->
 <section class="hero">
   <div class="wrap hero-grid">
@@ -134,12 +146,12 @@
       <p class="eyebrow c-mint">Observatorio de internet del Uruguay</p>
       <h1>Cuánto de Uruguay está <span class="accent">expuesto</span> en internet</h1>
       <div class="hero-kpis">
-        <p class="big-n" id="kpi-total">—</p>
+        <p class="big-n" id="kpi-total" data-fact="total">—</p>
         <p class="big-l">direcciones de internet de Uruguay responden a cualquiera que las busque</p>
         <p class="big-calm">Que respondan no quiere decir que estén en peligro. Muchas son webs y servicios que tienen que estar a la vista.</p>
       </div>
-      <p class="lede">Cámaras, routers, bases de datos y paneles de todo el país quedan accesibles desde internet. Zarpa lo mide con un <strong>escaneo de solo lectura</strong>, sin probar contraseñas ni entrar a ningún equipo, y publica solo <strong>estadísticas agregadas</strong>: nunca una IP ni datos de un equipo puntual. No solo observamos Internet: entendemos cómo evoluciona.</p>
-      <p class="fine">Más abajo las llamamos «activos»: direcciones con al menos un servicio accesible, no equipos físicos. <span id="kpi-exposed">—</span> de ellas son accesibles sin autenticación.</p>
+      <p class="lede">Posibles cámaras, routers, bases de datos y paneles de todo el país quedan accesibles desde internet. Zarpa lo mide con un <strong>escaneo de solo lectura</strong>, sin probar contraseñas ni entrar a ningún equipo, y publica solo <strong>estadísticas agregadas</strong>: nunca una IP ni datos de un equipo puntual. No solo observamos Internet: entendemos cómo evoluciona.</p>
+      <p class="fine">Más abajo las llamamos «activos»: direcciones con al menos un servicio accesible, no equipos físicos. <span id="kpi-exposed" data-fact="exposed">—</span> de ellas exponen datos o control sin pedir clave.</p>
       <p class="fine" id="updated-line" hidden></p>
       <div class="hero-btns">
         <a href="#numeros" class="btn btn-primary">Ver los números</a>
@@ -153,11 +165,31 @@
   </div>
 </section>
 
+<!-- ══ EN RESUMEN ══ -->
+<section id="resumen">
+  <div class="wrap">
+    <p class="eyebrow c-mint">En resumen</p>
+    <h2>La exposición de Uruguay en internet, en pocas líneas</h2>
+    <div class="card">
+      <ul>
+        <li>Al <span data-fact="scanDateLong">—</span>, Zarpa contó <span data-fact="total">—</span> direcciones de internet de Uruguay con al menos un servicio accesible.</li>
+        <li>En Uruguay, <span data-fact="noKey">—</span> direcciones responden sin pedir clave; de ellas, <span data-fact="infoOnly">—</span> solo divulgan información.</li>
+        <li>Al menos <span data-fact="exposed">—</span> direcciones de Uruguay exponen datos o control sin pedir clave. Es un mínimo, porque en el <span data-fact="unknownAuthPct">—</span> de las direcciones medidas no se pudo determinar si piden clave.</li>
+        <li>En Uruguay, <span data-fact="possibleCameras">—</span> direcciones se clasifican como posibles cámaras o grabadores, por los puertos, títulos o tecnología que muestran; no se confirman una por una.</li>
+        <li>En Uruguay, <span data-fact="dbExposed">—</span> direcciones tienen el puerto de una base de datos expuesto a internet; de ellas, <span data-fact="dbNoCred">—</span> responden sin pedir credencial.</li>
+        <li>Correo al <span data-fact="hygDateLong">—</span>: de <span data-fact="hygTotal">—</span> dominios .uy medidos, el <span data-fact="hygSpfPct">—</span> declara SPF y el <span data-fact="hygDmarcEnforcedPct">—</span> aplica DMARC. Son los dominios medidos, no todos los .uy.</li>
+        <li>Zarpa mide exposición, no ataques.</li>
+      </ul>
+    </div>
+    <p class="fine">Más detalle: <a href="#numeros">direcciones expuestas por nivel de criticidad</a>, <a href="#panorama">dispositivos y servicios expuestos</a>, <a href="#correo">SPF y DMARC en los dominios .uy</a> y <a href="#tecnico">cómo medimos</a>.</p>
+  </div>
+</section>
+
 <!-- ══ LOS NÚMEROS ══ -->
 <section class="band band-wine" id="numeros">
   <div class="wrap">
     <p class="eyebrow c-coral">Los números</p>
-    <h2>Cómo se reparten los <span class="js-total">—</span> activos</h2>
+    <h2>Cómo se reparten los <span class="js-total" data-fact="total">—</span> activos</h2>
     <p class="section-lede">La criticidad la asigna un motor de reglas según qué servicio responde y qué deja ver. Ordena prioridades; no es un riesgo confirmado. “Persistentes” son los que ya se habían visto en barridos anteriores.</p>
     <div class="critbar" id="critbar" role="img" aria-label="Reparto por criticidad"></div>
     <div class="crit-cards" id="crit-cards"></div>
@@ -177,7 +209,7 @@
     <div class="evo-head">
       <div>
         <p class="eyebrow c-sky">Evolución</p>
-        <h2>Internet nunca permanece quieto</h2>
+        <h2>Cómo cambia la exposición de Uruguay en internet</h2>
       </div>
       <p class="section-lede" id="evo-lede"></p>
     </div>
@@ -186,6 +218,7 @@
       <figcaption class="fine" id="evo-cap"></figcaption>
     </figure>
     <div class="evo-kpis" id="evo-kpis"></div>
+    <p class="fine" data-fact="gapNote">—</p>
   </div>
 </section>
 
@@ -193,17 +226,18 @@
 <section class="band band-indigo" id="panorama">
   <div class="wrap">
     <p class="eyebrow c-lilac">El panorama</p>
-    <h2>Qué encontramos</h2>
+    <h2>Qué dispositivos y servicios están expuestos en Uruguay</h2>
     <p class="section-lede">Cada gráfico tiene su color para ubicarte, pero la barra mide cantidad, no gravedad. Cuando algo implica riesgo, lo marca una etiqueta junto al nombre.</p>
     <div class="grid2 panel-grid">
-      <div><h3>Tipos de dispositivo</h3><div class="bars" id="bars-device"></div></div>
+      <div><h3>Tipos de dispositivo</h3><div class="bars" id="bars-device"></div>
+        <p class="fine">Se identifican por puertos, títulos o tecnología; no se confirman una por una.</p></div>
       <div><h3>Marcas más vistas</h3><div class="bars" id="bars-brand"></div></div>
       <div><h3>Operadores <span class="sub">· proporción del total, no un ranking de seguridad</span></h3><div class="bars" id="bars-isp"></div>
         <p class="fine">ANTEL concentra la mayoría porque concentra el mercado. Comparar operadores exige normalizar por su tamaño.</p></div>
       <div><h3>Puertos abiertos más comunes</h3><div class="bars" id="bars-port"></div></div>
       <div><h3>Estado de autenticación</h3><div id="auth-stack"></div>
         <p class="fine">Un puerto abierto no significa que exista una vulnerabilidad.</p></div>
-      <div><h3>Qué queda accesible sin autenticación <span class="sub" id="expo-sub"></span></h3><div class="bars" id="bars-expo"></div></div>
+      <div><h3>Qué expone datos o control sin pedir clave <span class="sub" id="expo-sub"></span></h3><div class="bars" id="bars-expo"></div></div>
     </div>
     <div class="cards4" id="cards4"></div>
   </div>
@@ -214,8 +248,7 @@
   <div class="wrap">
     <p class="eyebrow c-amber">Higiene de correo</p>
     <h2>Qué tan blindado está el correo .uy <span class="h2-kpi" id="hyg-headline"></span></h2>
-    <p class="section-lede" id="hyg-lede">SPF y DMARC evitan que alguien falsifique correos en nombre de un dominio. Medimos de forma pasiva, solo con consultas públicas de DNS, cuántos dominios los declaran y cuántos los aplican de verdad. DKIM todavía no se mide.</p>
-    <p class="fine" id="hyg-error" hidden>Sin dato: no pudimos cargar las mediciones de correo. El resto del sitio sigue disponible.</p>
+    <p class="section-lede" id="hyg-lede">SPF y DMARC evitan que alguien falsifique correos en nombre de un dominio. Medimos solo con consultas públicas de DNS cuántos dominios los declaran y cuántos los aplican de verdad. DKIM todavía no se mide. Dominios medidos: <span data-fact="hygTotal">—</span>.</p>
     <div class="grid2 hyg-bars">
       <div><h3>SPF · declara vs. aplica</h3><div class="bars" id="hyg-spf"></div><p class="fine">Declarar no alcanza: sin <code>-all</code>, el registro no bloquea nada.</p></div>
       <div><h3>DMARC · declara vs. aplica</h3><div class="bars" id="hyg-dmarc"></div><p class="fine">Aplicar = política <code>quarantine</code> o <code>reject</code>, no solo <code>none</code>.</p></div>
@@ -239,10 +272,10 @@
       <div class="hatch hatch-sample" aria-hidden="true"></div>
       <p class="fine">El rayado marca lo desconocido en todo el sitio.</p>
     </div>
-    <div class="unk"><p class="unk-n" id="unk-auth">—</p><p>de los activos sin estado de autenticación determinado. Toda cifra de exposición es un piso.</p></div>
+    <div class="unk"><p class="unk-n" id="unk-auth" data-fact="unknownAuthPct">—</p><p>de los activos sin estado de autenticación determinado. Toda cifra de exposición es un piso.</p></div>
     <div class="unk"><p class="unk-n unk-none" id="unk-honey">Sin dato</p><p id="unk-honey-text">Segmentos /24 e IP agregadas con patrones de aceptación generalizada de conexiones. No son honeypots ni equipos confirmados.</p>
       <div class="unk-more"><p class="fine" id="unk-classes" hidden></p></div></div>
-    <div class="unk"><p class="unk-n" id="unk-dept">—</p><p>activos sin departamento asignado; el resto es una estimación por GeoIP.</p></div>
+    <div class="unk"><p class="unk-n unk-none" id="unk-dept">Sin dato</p><p>activos sin departamento asignado; el resto es una estimación por GeoIP.</p></div>
   </div>
 </section>
 
@@ -321,12 +354,16 @@
 <section id="faq">
   <div class="wrap">
     <p class="eyebrow c-amber">Preguntas frecuentes</p>
-    <h2>Lo que solés preguntar</h2>
+    <h2>Preguntas sobre exposición y ciberataques</h2>
     <div class="faq">
       <details open><summary>¿Zarpa entró a mi cámara o servidor?</summary><p>No. Zarpa solo mira si un puerto responde y lee lo que el propio equipo publica. Nunca prueba contraseñas ni ingresa a ningún sistema.</p></details>
+      <details><summary>¿Zarpa muestra ciberataques?</summary><p>No. Zarpa mide qué servicios de Uruguay quedan accesibles desde internet. Un servicio expuesto no fue necesariamente atacado, y estos datos no permiten saber cómo ocurrió un incidente. Ver <a href="#alcance">qué hace y qué no hace Zarpa</a>.</p></details>
       <details><summary>¿Aparece mi dirección IP en el sitio?</summary><p>No. La web publica únicamente números agregados a nivel país. No hay direcciones IP, nombres de host ni ubicaciones exactas en ninguna parte.</p></details>
       <details><summary>Tengo un equipo expuesto, ¿cómo lo cierro?</summary><p>Cambiá las credenciales por defecto, cerrá los puertos que no necesites de cara a internet, poné los paneles de administración detrás de VPN y mantené el firmware actualizado. Ante la duda, consultá a tu proveedor o reportalo al CERTuy (cert@cert.uy).</p></details>
-      <details><summary>¿Es lo mismo que Shodan o Censys?</summary><p>La técnica es parecida (escaneo activo de servicios públicos, de solo lectura), pero Zarpa está enfocado en Uruguay y publica solo estadísticas agregadas, no un buscador de equipos.</p></details>
+      <details><summary>¿Qué es Shodan y en qué se diferencia Zarpa?</summary><p>Shodan es un buscador que permite encontrar equipos conectados a internet. Zarpa usa una técnica parecida, escaneo activo de solo lectura, pero se enfoca en Uruguay y publica solo totales.</p></details>
+      <details><summary>¿Qué significa tener un puerto abierto?</summary><p>Que en esa dirección hay un servicio que acepta conexiones desde internet. Por sí solo no implica que tenga una falla ni que alguien haya entrado.</p></details>
+      <details><summary>¿Cómo reviso si mi cámara quedó expuesta?</summary><p>Entrá a la configuración de tu router y revisá si hay redirección de puertos hacia la cámara o el grabador, y si el acceso remoto está activado. Cambiá la clave de fábrica y, ante la duda, consultá a tu proveedor.</p></details>
+      <details><summary>¿Qué es una CVE?</summary><p>Es el identificador público de una falla conocida. En Zarpa figuran como posibles porque se deducen de la versión o el modelo que muestra el servicio, sin probarlas.</p></details>
     </div>
   </div>
 </section>
@@ -337,11 +374,11 @@
   <div class="wrap foot-grid">
     <div><p class="logo logo-plain"><svg class="logo-mark" width="24" height="24" viewBox="2 2 60 60" fill="currentColor" aria-hidden="true"><path d="M30 6 C24 22 16 40 4 58 C24 46 34 28 30 6 Z"/><path d="M45 3 C39 21 31 41 18 61 C38 47 49 27 45 3 Z"/><path d="M58 6 C52 22 44 40 32 58 C52 46 62 28 58 6 Z"/></svg><span class="logo-z">ZARPA</span></p><p>Observatorio público de Zarpa. Solo resultados agregados.</p></div>
     <div><h3>Contacto y exclusión</h3><p><a href="mailto:contacto@anderkitty.com">contacto@anderkitty.com</a></p><p>Para reportar un incidente: <a href="mailto:cert@cert.uy">cert@cert.uy</a></p></div>
-    <div><h3>Datos</h3><p><a href="https://github.com/AnderKitty/radar/blob/master/stats.json" target="_blank" rel="noopener">stats.json en GitHub&nbsp;↗</a></p><p class="fine">Datos agregados · sin información sensible · actualizado al <span class="js-scan-date-long">—</span></p><p class="fine">Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" target="_blank" rel="license noopener">CC&nbsp;BY-NC&nbsp;4.0</a>: podés usarlos sin fines comerciales citando «Fuente: Zarpa (radar.anderkitty.com)». Los medios de prensa pueden publicar estas cifras con esa cita. Para uso comercial, escribí a <a href="mailto:contacto@anderkitty.com">contacto@anderkitty.com</a>.</p></div>
+    <div><h3>Datos</h3><p><a href="https://github.com/AnderKitty/radar/blob/master/stats.json" target="_blank" rel="noopener">stats.json en GitHub&nbsp;↗</a></p><p class="fine">Datos agregados · sin información sensible · actualizado al <span class="js-scan-date-long" data-fact="scanDateLong">—</span></p><p class="fine">Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" target="_blank" rel="license noopener">CC&nbsp;BY-NC&nbsp;4.0</a>: podés usarlos sin fines comerciales citando «Fuente: Zarpa (radar.anderkitty.com)». Los medios de prensa pueden publicar estas cifras con esa cita. Para uso comercial, escribí a <a href="mailto:contacto@anderkitty.com">contacto@anderkitty.com</a>.</p></div>
   </div>
 </footer>
 
-<script src="registry.js?v=2"></script>
-<script type="module" src="app.js?v=5"></script>
+<script src="registry.js?v=3"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import * as L from "./lib.mjs";
+import { fillFacts } from "./dom.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const fixture = (name) => read(`./test/fixtures/${name}.json`);
@@ -144,13 +145,13 @@ const c = (total) => ({ total, with_spf: 0, spf_enforced: 0, with_dmarc: 0, dmar
 test("correo: solo la lista blanca, en orden, y 'Otros dominios .uy' si suma 10 o más", () => {
   const t = L.hygieneTable(L.normalizeHygiene(fixture("hygiene-direct")));
   assert.deepEqual(t.rows.map((r) => r.key),
-    ["com.uy", "gub.uy", "edu.uy", "org.uy", "net.uy", "mil.uy", "Otros dominios .uy"]);
+    ["com.uy", "gub.uy", "edu.uy", "org.uy", "net.uy", "Otros dominios .uy"]);
   assert.equal(t.rows.at(-1).total, 10);
   assert.equal(t.total.total, 3160);
 });
 
 test("correo: con menos de 10 dominios sueltos no hay fila 'Otros', solo entra en el Total", () => {
-  const t = hygieneOf({ "com.uy": c(50), "ejemplo-historico.uy": c(1), "otro.uy": c(8) });
+  const t = hygieneOf({ "com.uy": c(50), "ejemplo-cinco.uy": c(1), "otro.uy": c(8) });
   assert.deepEqual(t.rows.map((r) => r.key), ["com.uy"]);
   assert.equal(t.total.total, 100);
   assert.equal(hygieneOf({ "a.uy": c(4), "b.uy": c(6) }).rows.at(-1).key, "Otros dominios .uy");
@@ -161,19 +162,18 @@ test("correo: nunca aparece el nombre de una categoría fuera de la lista blanca
   const norm = L.normalizeHygiene(fixture("hygiene-direct"));
   const table = L.hygieneTable(norm);
   const shown = JSON.stringify({ norm, table });
-  for (const leaked of ["ejemplo-uno", "ejemplo-dos", "ejemplo-tres", "ejemplo-cuatro", '"uy"', "ejemplo-historico"]) {
+  for (const leaked of ["ejemplo-uno", "ejemplo-dos", "ejemplo-tres", "ejemplo-cuatro", '"uy"', "ejemplo-cinco"]) {
     assert.ok(!shown.includes(leaked), leaked);
   }
   const real = L.hygieneTable(L.normalizeHygiene(read("./uy_hygiene.json")));
-  assert.ok(!JSON.stringify(real).includes("ejemplo-historico"));
   assert.ok(real.rows.every((r) => L.HYGIENE_WHITELIST.includes(r.key)));
 });
 
 test("correo: claves en mayúsculas o con espacios cuentan como la terminación; datos rotos dan null", () => {
-  assert.equal(hygieneOf({ " COM.UY ": c(5) }).rows[0].key, "com.uy");
+  assert.equal(hygieneOf({ " COM.UY ": c(15) }).rows[0].key, "com.uy");
   assert.equal(L.hygieneTable(L.normalizeHygiene(null)), null);
   assert.equal(L.hygieneTable(L.normalizeHygiene({ by_bucket: {} })), null);
-  const t = hygieneOf({ "com.uy": { total: 5, with_spf: "x" } });
+  const t = hygieneOf({ "com.uy": { total: 15, with_spf: "x" } });
   assert.equal(t.rows[0].spf, null);
   assert.equal(L.fmtPctN(t.rows[0].spf, 0), "Sin dato");
 });
@@ -268,7 +268,7 @@ test("400 filas: etiquetas por mes y anotaciones dentro del rango", () => {
   assert.equal(L.annotationsInRange(L.ANNOTATIONS, h).length, 2);
   const k = L.evolutionKpis({ history: h, total_devices: 1 });
   assert.match(k.jump.text, /cambio de cobertura/);
-  assert.match(k.critical.text, /reglas/);
+  assert.match(k.critical.text, /período sin barridos/);
 });
 
 test("groupByWeek: una semana con críticos nulos promedia solo los presentes", () => {
@@ -330,4 +330,65 @@ test("privacidad (aviso): categorías de correo fuera de la lista blanca en los 
     const outside = Object.keys(read(f).by_bucket).filter((k) => !L.HYGIENE_WHITELIST.includes(k));
     if (outside.length) t.diagnostic(`${f}: ${outside.length} categoría(s) fuera de la lista blanca; la tabla no las muestra.`);
   }
+});
+
+/* ── index.html y huecos ──────────────────────────────────────── */
+const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+const FACT_KEYS = ["total", "noKey", "infoOnly", "exposed", "critical", "unknownAuthPct", "scanDateLong",
+  "firstScanLong", "sweeps", "gapNote", "possibleCameras", "camerasNoKey", "dbExposed", "dbNoCred", "hygTotal",
+  "hygSpfPct", "hygDmarcPct", "hygDmarcEnforcedPct", "hygDateLong"];
+const FACT_HOLE = /<(\w+)\b[^>]*\bdata-fact="([^"]*)"[^>]*>—<\/\1>/g;
+const attrValues = (name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]*)"`, "g"))].map((m) => m[1]);
+
+test("index.html: cada hueco es de solo texto, con '—' y una clave del contrato", () => {
+  const holes = [...html.matchAll(FACT_HOLE)];
+  assert.equal(holes.length, attrValues("data-fact").length);
+  for (const [, , key] of holes) assert.ok(FACT_KEYS.includes(key), key);
+});
+
+test("index.html: fuera de los huecos no queda ningún '—' como contenido", () => {
+  const text = html.replace(FACT_HOLE, "").replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]*>/g, " ");
+  assert.ok(!text.includes("—"));
+});
+
+test("index.html: sin 'pasivo', sin avisos de pausa o error y sin incidentes", () => {
+  assert.doesNotMatch(html, /pasiv/i);
+  assert.doesNotMatch(html, /Barridos en pausa|No pudimos cargar/i);
+  assert.doesNotMatch(html, /midinero/i);
+});
+
+test("index.html: un solo h1, ids únicos y anclas internas que existen", () => {
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+  const ids = attrValues("id");
+  assert.equal(new Set(ids).size, ids.length);
+  for (const href of attrValues("href").filter((h) => h.startsWith("#"))) {
+    assert.ok(ids.includes(href.slice(1)), href);
+  }
+});
+
+test("index.html: la FAQ responde si Zarpa muestra ciberataques", () => {
+  assert.match(html, /<summary>¿Zarpa muestra ciberataques\?<\/summary><p>No\./);
+});
+
+test("fillFacts: un null no pisa un valor presente; el hueco vacío dice 'Sin dato'", () => {
+  const node = (key, textContent) => ({ textContent, getAttribute: () => key });
+  const nodes = [node("total", "—"), node("exposed", "80"), node("critical", "—"), node("gapNote", "—")];
+  fillFacts({ total: "10", exposed: null, critical: null, gapNote: null }, { querySelectorAll: () => nodes });
+  assert.deepEqual(nodes.map((n) => n.textContent), ["10", "80", "Sin dato", ""]);
+});
+
+test("KPI críticos: con un período sin barridos de más de 7 días no compara", () => {
+  const before = [day("2026-09-01", 100, 1, { critical: 90 }), day("2026-09-02", 100, 1, { critical: 90 })];
+  const kpiAfter = (date) => L.evolutionKpis({ history: [...before, day(date, 100, 1, { critical: 5 })] }, []).critical;
+  assert.equal(kpiAfter("2026-12-12").big, "5");
+  assert.match(kpiAfter("2026-12-12").text, /No los comparamos/);
+  assert.match(kpiAfter("2026-09-09").big, /→/);
+  assert.equal(kpiAfter("2026-09-10").big, "5");
+});
+
+test("correo: una terminación de la lista blanca con 9 dominios no tiene fila; con 10, sí", () => {
+  assert.equal(hygieneOf({ "mil.uy": c(9) }).rows.length, 0);
+  assert.deepEqual(hygieneOf({ "mil.uy": c(10) }).rows.map((r) => r.key), ["mil.uy"]);
+  assert.equal(hygieneOf({ "mil.uy": c(9) }).total.total, 100);
 });
