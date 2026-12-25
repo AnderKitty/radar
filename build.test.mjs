@@ -4,7 +4,7 @@ import { cp, mkdtemp, readFile, readdir, rm, writeFile, mkdir, access } from "no
 import { tmpdir } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { build, fillFacts, enrichJsonLd, setLastmod, localImports, PUBLISHED } from "./build.mjs";
+import { build, fillFacts, enrichJsonLd, datePage, setLastmod, localImports, PUBLISHED } from "./build.mjs";
 import { sanitizeHygiene } from "./hygiene-privacy.mjs";
 
 const REPO = dirname(fileURLToPath(import.meta.url));
@@ -156,4 +156,30 @@ test("el index.html real se genera y no quedan huecos sin llenar", async (t) => 
   const out = await build({ root: await makeRoot(t, { html: null }) });
   const html = await readFile(join(out, "index.html"), "utf8");
   for (const [, text] of html.matchAll(/data-fact="[^"]*"[^<>]*>([^<]*)</g)) assert.notEqual(text, "—");
+});
+
+test("la página de ciberataques sale con cifras, fecha y límites (SPEC-2026-042)", async (t) => {
+  const root = await makeRoot(t, { html: null });
+  const out = await build({ root });
+  const stats = await readJson(root, "stats.json");
+  const html = await readFile(join(out, "ciberataques-uruguay/index.html"), "utf8");
+  const body = html.slice(html.indexOf("<main"));
+  const text = body.replace(/<[^>]+>/g, "");
+  assert.equal(body.match(/data-fact="total">([^<]*)</)[1].replace(/\./g, ""), String(stats.total_devices));
+  assert.ok(!/data-fact="[^"]*"[^<>]*>—</.test(html));
+  assert.match(body.match(/<p class="lede">([\s\S]*?)<\/p>/)[1], /^<strong>Zarpa no detecta ni cuenta ciberataques\.<\/strong>/);
+  assert.match(text, /son posibles cámaras/);
+  assert.ok(!/pasiv|\bhoy\b|midinero|casino|tendencia/i.test(text));
+  assert.equal(graphOf(html)[0].dateModified, stats.scan_date);
+  assert.ok(html.includes('rel="canonical" href="https://radar.anderkitty.com/ciberataques-uruguay/"'));
+  const sitemap = await readFile(join(out, "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes("<loc>https://radar.anderkitty.com/ciberataques-uruguay/</loc>"));
+  assert.equal(sitemap.match(/<lastmod>/g).length, 2);
+  const home = await readFile(join(out, "index.html"), "utf8");
+  assert.equal(home.match(/href="\/ciberataques-uruguay\/"/g).length, 3);
+});
+
+test("datePage exige un bloque JSON-LD con WebPage", () => {
+  assert.throws(() => datePage("<p></p>", "2026-01-02"), /único bloque/);
+  assert.throws(() => datePage(ld(), "2026-01-02"), /falta WebPage/);
 });

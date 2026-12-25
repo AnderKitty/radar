@@ -15,7 +15,9 @@ const COPIED = [
   "render-extra.js", "render-stats.js", "lib.mjs", "normalize.mjs", "facts.mjs",
   "fonts/montserrat-latin.woff2", "fonts/OFL.txt", "geo/uy-departments.js",
 ];
-export const PUBLISHED = [...COPIED, "index.html", "sitemap.xml", "uy_hygiene.json"];
+/* Páginas de texto: solo cifras y fecha, sin Dataset propio. */
+const PAGES = ["ciberataques-uruguay/index.html"];
+export const PUBLISHED = [...COPIED, ...PAGES, "index.html", "sitemap.xml", "uy_hygiene.json"];
 
 const NO_DATA_TEXT = "Sin dato";
 const DATASET_EXPOSURE = "https://radar.anderkitty.com/#dataset-exposicion";
@@ -104,6 +106,18 @@ export function enrichJsonLd(html, stats, hygiene) {
   return html.replace(JSON_LD, (_, open, __, close) => `${open}\n${json}\n${close}`);
 }
 
+/* La fecha de una página de texto es la del barrido que muestra. */
+export function datePage(html, date) {
+  const blocks = [...html.matchAll(JSON_LD)];
+  if (blocks.length !== 1) throw new Error("la página debe tener un único bloque JSON-LD");
+  const data = JSON.parse(blocks[0][2]);
+  const nodes = data["@graph"] ?? [];
+  if (!nodes.some((n) => n["@type"] === "WebPage")) throw new Error("JSON-LD: falta WebPage");
+  const graph = nodes.map((n) => (n["@type"] === "WebPage" ? { ...n, dateModified: date } : n));
+  const json = JSON.stringify({ ...data, "@graph": graph }, null, 2).replace(/</g, "\\u003c");
+  return html.replace(JSON_LD, (_, open, __, close) => `${open}\n${json}\n${close}`);
+}
+
 /* ── Sitemap ───────────────────────────────────────────────────── */
 export function setLastmod(xml, date) {
   const clean = xml.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, "");
@@ -142,8 +156,12 @@ async function render(root) {
   if (!stats.total_devices) throw new Error("stats.json sin total_devices o con total 0");
   const mail = sanitizeHygiene(JSON.parse(await read("uy_hygiene.json")));
   const hygiene = normalizeHygiene(mail);
-  const html = fillFacts(await read("index.html"), facts(stats, hygiene));
+  const values = facts(stats, hygiene);
+  const html = fillFacts(await read("index.html"), values);
+  const pages = await Promise.all(PAGES.map(async (file) => (
+    [file, datePage(fillFacts(await read(file), values), stats.scan_date)])));
   return {
+    ...Object.fromEntries(pages),
     "index.html": enrichJsonLd(html, stats, hygiene),
     "sitemap.xml": setLastmod(await read("sitemap.xml"), stats.scan_date),
     "uy_hygiene.json": `${JSON.stringify(mail, null, 2)}\n`,
@@ -156,6 +174,7 @@ async function writeSite(root, dir, generated) {
     await copyFile(join(root, file), join(dir, file));
   }
   for (const [file, content] of Object.entries(generated)) {
+    await mkdir(dirname(join(dir, file)), { recursive: true });
     await writeFile(join(dir, file), content);
   }
 }

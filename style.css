@@ -316,3 +316,11 @@ main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: au
 .logo-mark { flex: none; color: var(--mint); }
 .logo-plain { margin: 0 0 8px; }
 #unk-honey-text { color: var(--ink-2); font-size: .95rem; }
+
+/* ── Páginas de texto ──────────────────────────────────────────── */
+.article > section { padding: 60px 0; }
+.article > section:not(.hero) { content-visibility: visible; }
+.article .card { margin-top: 20px; max-width: 900px; }
+.article .card strong { color: var(--ink); }
+.article .section-lede + .section-lede { margin-top: 14px; }
+.steps { list-style: decimal; padding-left: 1.3em; }

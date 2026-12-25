@@ -6,7 +6,7 @@ import { fmtInt, fmtDateLong, normalizeStats, normalizeHygiene } from "./lib.mjs
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const KEYS = ["total", "noKey", "infoOnly", "exposed", "critical", "unknownAuthPct",
-  "scanDateLong", "firstScanLong", "sweeps", "gapNote", "possibleCameras", "camerasNoKey",
+  "scanDateLong", "firstScanLong", "sweeps", "gapNote", "recentRange", "possibleCameras", "camerasNoKey",
   "dbExposed", "dbNoCred", "hygTotal", "hygSpfPct", "hygDmarcPct", "hygDmarcEnforcedPct",
   "hygDateLong"];
 const day = (date) => ({ date, total: 1 });
@@ -65,4 +65,23 @@ test("gapNote lleva los dos años si el hueco cruza de año, y es null sin hueco
   const note = facts(normalizeStats({ history: [day("2026-12-01"), day("2027-01-15")] }), null).gapNote;
   assert.match(note, /1 de diciembre de 2026 y el 15 de enero de 2027/);
   assert.equal(facts(normalizeStats({ history: [day("2026-12-01"), day("2026-12-08")] }), null).gapNote, null);
+});
+
+const rangeOf = (rows) => facts(normalizeStats({
+  history: rows.map(([date, total]) => ({ date, total })) }), null).recentRange;
+
+test("recentRange: rango del último tramo, sin cruzar huecos de más de 7 días", () => {
+  assert.equal(rangeOf([["2026-09-07", 90000], ["2026-12-12", 68710], ["2026-12-14", 67000], ["2026-12-21", 68000]]),
+    "En los 3 barridos entre el 12 de diciembre y el 21 de diciembre de 2026, el total estuvo entre 67.000 y 68.710 direcciones.");
+});
+
+test("recentRange: con menos de 3 barridos lo dice; sin serie es null", () => {
+  assert.match(rangeOf([["2026-09-07", 5], ["2026-12-12", 6], ["2026-12-20", 7]]), /^Todavía no hay/);
+  assert.equal(rangeOf([]), null);
+});
+
+test("recentRange: ventana de 30 días y años distintos", () => {
+  const rows = ["2026-12-01", "2026-12-08", "2026-12-15", "2026-12-22", "2026-12-29", "2027-01-05"]
+    .map((date, i) => [date, 100 - i]);
+  assert.match(rangeOf(rows), /^En los 5 barridos entre el 8 de diciembre de 2026 y el 5 de enero de 2027, .* 95 y 99 /);
 });
