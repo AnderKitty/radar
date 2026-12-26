@@ -1,97 +1,97 @@
 {
-  "scan_date": "2026-12-24",
-  "generated_at": "2026-12-24T21:25:26Z",
-  "total_devices": 67354,
+  "scan_date": "2026-12-26",
+  "generated_at": "2026-12-26T21:24:08Z",
+  "total_devices": 68826,
   "by_criticality": {
-    "CRITICAL": 82,
-    "HIGH": 24930,
-    "LOW": 23974,
-    "MEDIUM": 18368
+    "CRITICAL": 65,
+    "HIGH": 24951,
+    "LOW": 25588,
+    "MEDIUM": 18222
   },
   "persistent_by_criticality": {
-    "CRITICAL": 16,
-    "HIGH": 1231,
-    "LOW": 5582,
-    "MEDIUM": 5487
+    "CRITICAL": 19,
+    "HIGH": 2222,
+    "LOW": 13628,
+    "MEDIUM": 9150
   },
   "by_auth_state": {
-    "auth-required": 2103,
-    "public-content": 7030,
-    "unauthenticated-control": 64,
-    "unauthenticated-data": 40,
-    "unauthenticated-info": 3212,
-    "unknown": 54905
+    "auth-required": 2189,
+    "public-content": 7007,
+    "unauthenticated-control": 50,
+    "unauthenticated-data": 37,
+    "unauthenticated-info": 3264,
+    "unknown": 56279
   },
   "accept_all": {
-    "segments": 45,
-    "ips": 555
+    "segments": 41,
+    "ips": 551
   },
   "by_honeypot_class": {
-    "honeypot_suspected": 20,
+    "honeypot_suspected": 17,
     "multi_service_real": 1
   },
   "by_exposure": {
-    "unauthenticated-control": 64,
-    "unauthenticated-data": 40,
-    "unauthenticated-info": 3212
+    "unauthenticated-control": 50,
+    "unauthenticated-data": 37,
+    "unauthenticated-info": 3264
   },
   "by_exposure_device": {
     "ADMIN_PANEL": 1,
-    "CAMERA": 2,
-    "EXPOSED_CAMERA": 50,
-    "EXPOSED_DATABASE": 16,
-    "EXPOSED_SERVICE": 5,
-    "ICS/SCADA": 9,
+    "CAMERA": 4,
+    "EXPOSED_CAMERA": 39,
+    "EXPOSED_DATABASE": 17,
+    "EXPOSED_SERVICE": 4,
+    "ICS/SCADA": 5,
     "IOT_DEVICE": 4,
-    "REMOTE_ACCESS": 2,
-    "WEB_SERVER": 15
+    "REMOTE_ACCESS": 1,
+    "WEB_SERVER": 12
   },
-  "db_exposed": 838,
-  "db_no_cred": 16,
+  "db_exposed": 897,
+  "db_no_cred": 17,
   "by_device_type": [
     {
       "key": "HOST",
-      "count": 23688
+      "count": 25288
     },
     {
       "key": "CAMERA",
-      "count": 22826
+      "count": 22877
     },
     {
       "key": "WEB_SERVER",
-      "count": 14123
+      "count": 14082
     },
     {
       "key": "NETWORK_DEVICE",
-      "count": 1972
-    },
-    {
-      "key": "SERVER",
-      "count": 943
-    },
-    {
-      "key": "ROUTER",
-      "count": 872
+      "count": 1909
     },
     {
       "key": "EXPOSED_DATABASE",
-      "count": 838
+      "count": 897
+    },
+    {
+      "key": "SERVER",
+      "count": 897
+    },
+    {
+      "key": "ROUTER",
+      "count": 865
     },
     {
       "key": "REMOTE_ACCESS",
-      "count": 721
+      "count": 671
     },
     {
       "key": "ADMIN_PANEL",
-      "count": 614
+      "count": 609
     },
     {
       "key": "TRANSPORT_SYSTEM",
-      "count": 204
+      "count": 205
     },
     {
       "key": "ICS/SCADA",
-      "count": 142
+      "count": 130
     },
     {
       "key": "IOT_DEVICE",
@@ -99,57 +99,53 @@
     },
     {
       "key": "EXPOSED_CAMERA",
-      "count": 50
+      "count": 39
     },
     {
       "key": "WEB_APP",
-      "count": 7
+      "count": 6
     },
     {
       "key": "EXPOSED_SERVICE",
-      "count": 5
+      "count": 4
     }
   ],
   "by_brand": [
     {
       "key": "Hikvision",
-      "count": 1773
+      "count": 1778
     },
     {
       "key": "MikroTik",
-      "count": 900
+      "count": 910
     },
     {
       "key": "TP-Link",
-      "count": 229
+      "count": 244
     },
     {
       "key": "Xiongmai",
-      "count": 210
+      "count": 190
     },
     {
       "key": "Cisco",
-      "count": 102
+      "count": 101
     },
     {
       "key": "Ubiquiti",
-      "count": 81
+      "count": 85
     },
     {
       "key": "Busmatick",
       "count": 7
     },
     {
+      "key": "Axis",
+      "count": 3
+    },
+    {
       "key": "Antel",
       "count": 2
-    },
-    {
-      "key": "Axis",
-      "count": 2
-    },
-    {
-      "key": "Canon",
-      "count": 1
     },
     {
       "key": "D-Link",
@@ -163,27 +159,27 @@
   "by_isp": [
     {
       "key": "AS6057 - Administracion Nacional de Telecomunicaciones",
-      "count": 56505
+      "count": 57794
     },
     {
       "key": "AS14234 - ZONAMERICA",
-      "count": 2980
+      "count": 2981
     },
     {
       "key": "AS19422 - Telefonica Moviles del Uruguay SA",
-      "count": 1834
-    },
-    {
-      "key": "AS20255 - Tecnowind S.A.",
-      "count": 1759
+      "count": 1758
     },
     {
       "key": "AS1797 - Uruguay",
       "count": 1757
     },
     {
+      "key": "AS20255 - Tecnowind S.A.",
+      "count": 1731
+    },
+    {
       "key": "AS273854 - TELEMAS SOCIEDAD ANONIMA",
-      "count": 282
+      "count": 273
     },
     {
       "key": "AS264845 - LACNIC - Latin American and Caribbean IP address",
@@ -191,7 +187,7 @@
     },
     {
       "key": "AS20002 - Telstar S.A.",
-      "count": 261
+      "count": 260
     },
     {
       "key": "AS272027 - LAUAM MEGARED TELECOM, S.R.L.",
@@ -203,95 +199,95 @@
     },
     {
       "key": "AS52366 - Lunamen S.A.",
-      "count": 120
+      "count": 119
     },
     {
-      "key": "AMAZON-AES - Amazon.com, Inc.",
-      "count": 80
+      "key": "AS-HOSTINGER Hostinger Operations UAB",
+      "count": 111
+    },
+    {
+      "key": "PRIVATESYSTEMS - PrivateSystems Networks",
+      "count": 86
     },
     {
       "key": "AS266886 - HOSTING EN LA WEB S.A.S.",
       "count": 79
     },
     {
-      "key": "AMAZON-02 - Amazon.com, Inc.",
-      "count": 74
-    },
-    {
-      "key": "AS28000 - LACNIC - Latin American and Caribbean IP address",
-      "count": 67
+      "key": "ORACLE-BMC-31898 - Oracle Corporation",
+      "count": 77
     }
   ],
   "by_port": [
     {
       "key": 80,
-      "count": 13593
+      "count": 13881
     },
     {
       "key": 554,
-      "count": 12374
+      "count": 12455
     },
     {
       "key": 8000,
-      "count": 11984
+      "count": 12039
     },
     {
       "key": 37777,
-      "count": 11444
+      "count": 11436
     },
     {
       "key": 443,
-      "count": 9117
+      "count": 9290
     },
     {
       "key": 8081,
-      "count": 8054
-    },
-    {
-      "key": 179,
-      "count": 7015
+      "count": 7975
     },
     {
       "key": 2000,
-      "count": 6006
+      "count": 7897
+    },
+    {
+      "key": 179,
+      "count": 6997
     },
     {
       "key": 5060,
-      "count": 3651
+      "count": 5581
     },
     {
       "key": 81,
-      "count": 3073
-    },
-    {
-      "key": 8080,
-      "count": 2942
+      "count": 3038
     },
     {
       "key": 53,
-      "count": 2905
+      "count": 3008
     },
     {
-      "key": 22,
-      "count": 2822
-    },
-    {
-      "key": 8291,
-      "count": 2672
+      "key": 8080,
+      "count": 2897
     },
     {
       "key": 25,
-      "count": 2663
+      "count": 2870
+    },
+    {
+      "key": 22,
+      "count": 2835
+    },
+    {
+      "key": 8291,
+      "count": 2595
     }
   ],
   "by_cve": [
     {
       "key": "CVE-2024-6387",
-      "count": 21
+      "count": 24
     },
     {
       "key": "CVE-2015-3306",
-      "count": 2
+      "count": 3
     },
     {
       "key": "CVE-2019-10149",
@@ -301,124 +297,124 @@
   "by_department": [
     {
       "key": "Montevideo",
-      "count": 44564
+      "count": 45400
     },
     {
       "key": "Maldonado",
-      "count": 4589
+      "count": 5314
     },
     {
       "key": "Paysandú",
-      "count": 1721
+      "count": 1809
     },
     {
       "key": "Artigas",
-      "count": 1587
+      "count": 1680
     },
     {
       "key": "Durazno",
-      "count": 1585
+      "count": 1503
     },
     {
       "key": "Cerro Largo",
-      "count": 1534
-    },
-    {
-      "key": "Soriano",
-      "count": 1320
+      "count": 1420
     },
     {
       "key": "Canelones",
-      "count": 1289
+      "count": 1336
     },
     {
       "key": "San José",
-      "count": 1258
+      "count": 1250
     },
     {
       "key": "Salto",
-      "count": 1181
+      "count": 1225
+    },
+    {
+      "key": "Soriano",
+      "count": 1140
     },
     {
       "key": "Lavalleja",
-      "count": 1135
+      "count": 1108
     },
     {
       "key": "Tacuarembó",
-      "count": 1089
+      "count": 1076
     },
     {
       "key": "Colonia",
-      "count": 849
+      "count": 838
     },
     {
       "key": "Treinta y Tres",
-      "count": 754
-    },
-    {
-      "key": "Florida",
-      "count": 644
+      "count": 735
     },
     {
       "key": "Rivera",
-      "count": 621
+      "count": 712
+    },
+    {
+      "key": "Florida",
+      "count": 673
     },
     {
       "key": "Flores",
-      "count": 575
+      "count": 561
     },
     {
       "key": "Río Negro",
-      "count": 564
+      "count": 530
     },
     {
       "key": "Rocha",
-      "count": 495
+      "count": 516
     }
   ],
   "by_web_exposure": [],
   "by_isp_detail": [
     {
       "isp": "ANTEL",
-      "total": 56505,
-      "critical": 72,
-      "high": 23855,
-      "open": 2615
+      "total": 57794,
+      "critical": 59,
+      "high": 23812,
+      "open": 2549
     },
     {
       "isp": "AS14234 - ZONAMERICA",
-      "total": 2980,
+      "total": 2981,
       "critical": 0,
       "high": 20,
       "open": 14
     },
     {
       "isp": "Movistar",
-      "total": 1837,
-      "critical": 3,
-      "high": 88,
-      "open": 70
-    },
-    {
-      "isp": "AS20255 - Tecnowind S.A.",
-      "total": 1759,
-      "critical": 2,
-      "high": 551,
-      "open": 41
+      "total": 1761,
+      "critical": 1,
+      "high": 85,
+      "open": 68
     },
     {
       "isp": "AS1797 - Uruguay",
       "total": 1757,
       "critical": 2,
       "high": 31,
-      "open": 174
+      "open": 171
+    },
+    {
+      "isp": "AS20255 - Tecnowind S.A.",
+      "total": 1731,
+      "critical": 2,
+      "high": 523,
+      "open": 41
     },
     {
       "isp": "AS273854 - TELEMAS SOCIEDAD ANONIMA",
-      "total": 282,
+      "total": 273,
       "critical": 0,
-      "high": 17,
-      "open": 3
+      "high": 8,
+      "open": 0
     },
     {
       "isp": "AS264845 - LACNIC - Latin American and Caribbean IP address",
@@ -429,10 +425,10 @@
     },
     {
       "isp": "AS20002 - Telstar S.A.",
-      "total": 261,
-      "critical": 3,
+      "total": 260,
+      "critical": 1,
       "high": 29,
-      "open": 32
+      "open": 31
     },
     {
       "isp": "AS272027 - LAUAM MEGARED TELECOM, S.R.L.",
@@ -450,17 +446,24 @@
     },
     {
       "isp": "AS52366 - Lunamen S.A.",
-      "total": 120,
+      "total": 119,
       "critical": 0,
       "high": 1,
       "open": 2
     },
     {
-      "isp": "AMAZON-AES - Amazon.com, Inc.",
-      "total": 80,
+      "isp": "AS-HOSTINGER Hostinger Operations UAB",
+      "total": 111,
       "critical": 0,
-      "high": 6,
+      "high": 32,
       "open": 1
+    },
+    {
+      "isp": "PRIVATESYSTEMS - PrivateSystems Networks",
+      "total": 86,
+      "critical": 0,
+      "high": 31,
+      "open": 45
     },
     {
       "isp": "AS266886 - HOSTING EN LA WEB S.A.S.",
@@ -470,18 +473,11 @@
       "open": 56
     },
     {
-      "isp": "AMAZON-02 - Amazon.com, Inc.",
-      "total": 74,
+      "isp": "ORACLE-BMC-31898 - Oracle Corporation",
+      "total": 77,
       "critical": 0,
-      "high": 0,
-      "open": 1
-    },
-    {
-      "isp": "AS28000 - LACNIC - Latin American and Caribbean IP address",
-      "total": 67,
-      "critical": 0,
-      "high": 4,
-      "open": 9
+      "high": 67,
+      "open": 74
     }
   ],
   "history": [
@@ -978,6 +974,14 @@
       "high": 24930,
       "medium": 18368,
       "low": 23974
+    },
+    {
+      "date": "2026-12-26",
+      "total": 68826,
+      "critical": 65,
+      "high": 24951,
+      "medium": 18222,
+      "low": 25588
     }
   ]
 }
